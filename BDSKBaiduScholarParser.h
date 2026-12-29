@@ -10,9 +10,14 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface BDSKBaiduScholarParser : BDSKAsynchronousWebParser
+@interface BDSKBaiduScholarParser : BDSKAsynchronousWebParser {
+    NSTimer *domPollTimer;
+    NSUInteger domPollAttempts;
+    BOOL waitingForDOM;
+}
 
 + (BOOL)isBaiduScholarURL:(NSURL *)url;
++ (BOOL)isDetailPageURL:(NSURL *)url;
 + (nullable BibItem *)itemFromRISString:(nullable NSString *)risString context:(nullable NSDictionary<NSString *, id> *)context;
 
 @end

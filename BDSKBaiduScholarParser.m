@@ -15,6 +15,9 @@
 #import "NSURL_BDSKExtensions.h"
 #import "NSString_BDSKExtensions.h"
 
+static const NSTimeInterval BDSKBaiduDOMPollInterval = 0.5;
+static const NSUInteger BDSKBaiduMaxDOMPollAttempts = 8; // 4s max for SPA detail page hydration
+
 @implementation BDSKBaiduScholarParser
 
 + (BOOL)isBaiduScholarURL:(NSURL *)url {
@@ -28,13 +31,51 @@
     return [self isBaiduScholarURL:url];
 }
 
++ (BOOL)isDetailPageURL:(NSURL *)url {
+    if ([self isBaiduScholarURL:url] == NO)
+        return NO;
+    NSString *path = [[url path] lowercaseString] ?: @"";
+    NSString *query = [[[url query] stringByRemovingPercentEncoding] ?: [url query] lowercaseString] ?: @"";
+    if ([path containsString:@"/paper/show"] ||
+        [path containsString:@"/browse/detail"] ||
+        [path containsString:@"/paper/detail"])
+        return YES;
+    if ([query containsString:@"paperid="] || [query containsString:@"paperuri="] || [query containsString:@"paperuri:"])
+        return YES;
+    return NO;
+}
+
++ (nullable NSString *)extractPaperIDFromURL:(NSURL *)url document:(nullable DOMDocument *)domDoc {
+    NSString *abs = [url absoluteString] ?: @"";
+    NSString *paperID = [BDSKChineseWebParserHelper firstMatchInString:abs pattern:@"[?&]paperid=([A-Za-z0-9_-]+)" groupIndex:1];
+    if ([NSString isEmptyString:paperID]) {
+        NSString *decoded = [abs stringByRemovingPercentEncoding] ?: abs;
+        paperID = [BDSKChineseWebParserHelper firstMatchInString:decoded pattern:@"paperuri[=:]\\(?([A-Za-z0-9_-]{12,})\\)?" groupIndex:1];
+    }
+    DOMElement *root = [domDoc documentElement];
+    if ([NSString isEmptyString:paperID] && root != nil) {
+        DOMNode *collectNode = [root singleNodeForXPath:@".//*[@data-paperid][1]"];
+        paperID = [[collectNode stringValueOfAttribute:@"data-paperid"] stringByRemovingSurroundingWhitespaceAndNewlines];
+    }
+    if ([NSString isEmptyString:paperID] && root != nil) {
+        NSArray<DOMNode *> *scripts = [root nodesForXPath:@".//script[contains(text(),'paperid') or contains(text(),'longSign') or contains(text(),'paper_id')]"];
+        for (DOMNode *sc in scripts) {
+            NSString *txt = [sc textContent];
+            paperID = [BDSKChineseWebParserHelper firstMatchInString:txt pattern:@"['\"]?(?:paperid|paper_id|longSign)['\"]?\\s*[:=]\\s*['\"]([A-Za-z0-9_-]{16,})['\"]" groupIndex:1];
+            if ([NSString isEmptyString:paperID] == NO)
+                break;
+        }
+    }
+    return [NSString isEmptyString:paperID] ? nil : paperID;
+}
+
 + (nullable NSString *)paperTypeCodeFromDocument:(DOMDocument *)domDocument {
     DOMElement *root = [domDocument documentElement];
     if (root == nil)
         return nil;
     NSArray<DOMNode *> *scripts = [root nodesForXPath:@".//script[contains(text(),'paperType')]"];
     for (DOMNode *sNode in scripts) {
-        NSString *code = [BDSKChineseWebParserHelper firstMatchInString:[sNode textContent] pattern:@"paperType:\\s*['\"]?(\\d+)['\"]?" groupIndex:1];
+        NSString *code = [BDSKChineseWebParserHelper firstMatchInString:[sNode textContent] pattern:@"['\"]?paperType['\"]?\\s*:\\s*['\"]?(\\d+)['\"]?" groupIndex:1];
         if ([NSString isEmptyString:code] == NO)
             return code;
     }
@@ -45,12 +86,14 @@
     DOMElement *root = [domDocument documentElement];
     if (root == nil)
         return @[];
-    return [root nodesForXPath:@".//h3/a[contains(@href,'show?paperid=') or contains(@href,'cmd=paper_forward')]"] ?: @[];
+    return [root nodesForXPath:@".//h3/a[contains(@href,'show?paperid=') or contains(@href,'detail?paperid=') or contains(@href,'cmd=paper_forward')]"] ?: @[];
 }
 
 + (BOOL)canParseDocument:(DOMDocument *)domDocument fromURL:(NSURL *)url {
     if ([self isBaiduScholarURL:url] == NO || domDocument == nil)
         return NO;
+    if ([self isDetailPageURL:url])
+        return YES;
     if ([self paperTypeCodeFromDocument:domDocument] != nil)
         return YES;
     if ([[self searchResultLinksInDocument:domDocument] count] > 0)
@@ -90,11 +133,7 @@
     if (root == nil)
         return ctx;
     
-    NSString *paperID = [BDSKChineseWebParserHelper firstMatchInString:[pageURL query] pattern:@"paperid=([A-Za-z0-9]+)" groupIndex:1];
-    if ([NSString isEmptyString:paperID]) {
-        DOMNode *collectNode = [root singleNodeForXPath:@".//*[contains(concat(' ',normalize-space(@class),' '),' paper_collect ')]"];
-        paperID = [[collectNode stringValueOfAttribute:@"data-paperid"] stringByRemovingSurroundingWhitespaceAndNewlines];
-    }
+    NSString *paperID = [[self class] extractPaperIDFromURL:pageURL document:domDoc];
     if ([NSString isEmptyString:paperID] == NO) {
         [ctx setObject:paperID forKey:@"paperID"];
         [ctx setObject:[NSString stringWithFormat:@"https://xueshu.baidu.com/usercenter/paper/show?paperid=%@", paperID] forKey:@"url"];
@@ -106,22 +145,48 @@
     if (paperTypeCode)
         [ctx setObject:paperTypeCode forKey:@"paperTypeCode"];
     
+    // Title: support classic (.main-info h3), modern SPA (h1 / .paper-title), meta tag, and document.title fallback
     NSString *title = [[[root singleNodeForXPath:@".//*[contains(concat(' ',normalize-space(@class),' '),' main-info ')]//h3"] textString] stringByRemovingSurroundingWhitespaceAndNewlines];
+    if ([NSString isEmptyString:title])
+        title = [[[root singleNodeForXPath:@".//head/meta[@name='citation_title']"] stringValueOfAttribute:@"content"] stringByRemovingSurroundingWhitespaceAndNewlines];
+    if ([NSString isEmptyString:title])
+        title = [[[root singleNodeForXPath:@".//*[contains(@class,'paper-title') or contains(@class,'paperTitle') or contains(@class,'detail-title')]"] textString] stringByRemovingSurroundingWhitespaceAndNewlines];
+    if ([NSString isEmptyString:title])
+        title = [[[root singleNodeForXPath:@".//h1"] textString] stringByRemovingSurroundingWhitespaceAndNewlines];
+    if ([NSString isEmptyString:title]) {
+        NSString *docTitle = [[domDoc title] stringByRemovingSurroundingWhitespaceAndNewlines];
+        NSRegularExpression *suffixRe = [NSRegularExpression regularExpressionWithPattern:@"\\s*[-–—_]\\s*(?:百度学术|Baidu Scholar).*$" options:NSRegularExpressionCaseInsensitive error:NULL];
+        docTitle = [suffixRe stringByReplacingMatchesInString:docTitle ?: @"" options:0 range:NSMakeRange(0, [docTitle length]) withTemplate:@""];
+        docTitle = [docTitle stringByRemovingSurroundingWhitespaceAndNewlines];
+        if ([docTitle length] > 0 && [docTitle isEqualToString:@"百度学术"] == NO)
+            title = docTitle;
+    }
     if ([NSString isEmptyString:title] == NO)
         [ctx setObject:title forKey:@"title"];
     
-    // Authors
+    // Authors (classic + modern SPA + meta)
     NSMutableArray<NSString *> *authors = [NSMutableArray array];
     NSArray<DOMNode *> *authorSpans = [root nodesForXPath:@".//*[contains(concat(' ',normalize-space(@class),' '),' author_text ')]/span | .//*[contains(concat(' ',normalize-space(@class),' '),' author_wr ')]//*[starts-with(@class,'kw_main')]/span"];
+    if ([authorSpans count] == 0)
+        authorSpans = [root nodesForXPath:@".//*[contains(@class,'author-list') or contains(@class,'authorList')]//a | .//*[contains(@class,'author-list') or contains(@class,'authorList')]//span"];
     for (DOMNode *sp in authorSpans) {
         NSString *a = [BDSKChineseWebParserHelper cleanCreatorName:[sp textString] detectedRole:NULL stripAffiliationDigits:YES];
         if ([a length] > 0 && [authors containsObject:a] == NO)
             [authors addObject:a];
     }
+    if ([authors count] == 0) {
+        for (DOMNode *mNode in [root nodesForXPath:@".//head/meta[@name='citation_author']"]) {
+            NSString *a = [BDSKChineseWebParserHelper cleanCreatorName:[mNode stringValueOfAttribute:@"content"] detectedRole:NULL stripAffiliationDigits:YES];
+            if ([a length] > 0 && [authors containsObject:a] == NO)
+                [authors addObject:a];
+        }
+    }
     if ([authors count] > 0)
         [ctx setObject:[authors componentsJoinedByString:@" and "] forKey:@"author"];
     
     NSString *abstractText = [[[root singleNodeForXPath:@".//p[contains(concat(' ',normalize-space(@class),' '),' abstract ')]"] textString] stringByRemovingSurroundingWhitespaceAndNewlines];
+    if ([NSString isEmptyString:abstractText])
+        abstractText = [[[root singleNodeForXPath:@".//*[contains(@class,'abstract-content') or contains(@class,'abstractContent')]"] textString] stringByRemovingSurroundingWhitespaceAndNewlines];
     if ([abstractText hasSuffix:@"更多"])
         abstractText = [[abstractText substringToIndex:[abstractText length] - 2] stringByRemovingSurroundingWhitespaceAndNewlines];
     if ([NSString isEmptyString:abstractText] == NO)
@@ -180,14 +245,85 @@
     return ctx;
 }
 
-- (void)startCitationDownloads {
+- (void)cancel {
+    waitingForDOM = NO;
+    [domPollTimer invalidate];
+    domPollTimer = nil;
+    [super cancel];
+}
+
+- (BOOL)canFinishWithItems:(NSArray *)items success:(BOOL *)success {
+    if (waitingForDOM) {
+        if (success) *success = NO;
+        return NO;
+    }
+    return [super canFinishWithItems:items success:success];
+}
+
+- (BOOL)dispatchBaiduScholarAllowingWait:(BOOL)allowWait {
     DOMDocument *domDoc = [self domDocument];
     NSURL *pageURL = [self URL];
+    BOOL isDetail = [[self class] isDetailPageURL:pageURL] || ([[self class] paperTypeCodeFromDocument:domDoc] != nil);
     
-    // 1. Multiple search results page
+    // 1. Single paper detail page (checked FIRST so related-paper links on detail pages do not hijack into search mode)
+    if (isDetail) {
+        NSDictionary<NSString *, id> *detailCtx = [self detailContextFromDocument:domDoc pageURL:pageURL];
+        NSString *paperID = [detailCtx objectForKey:@"paperID"];
+        NSString *domTitle = [detailCtx objectForKey:@"title"];
+        
+        // Wait briefly if SPA detail page has not yet rendered its DOM metadata
+        if (allowWait && [NSString isEmptyString:domTitle] && domPollAttempts < 4) {
+            if (domPollTimer == nil) {
+                waitingForDOM = YES;
+                __weak BDSKBaiduScholarParser *weakSelf = self;
+                domPollTimer = [NSTimer scheduledTimerWithTimeInterval:BDSKBaiduDOMPollInterval repeats:YES block:^(NSTimer *timer) {
+                    BDSKBaiduScholarParser *strongSelf = weakSelf;
+                    if (strongSelf == nil || [strongSelf delegate] == nil) { [timer invalidate]; return; }
+                    strongSelf->domPollAttempts++;
+                    BOOL more = (strongSelf->domPollAttempts < BDSKBaiduMaxDOMPollAttempts);
+                    if ([strongSelf dispatchBaiduScholarAllowingWait:more]) {
+                        [strongSelf->domPollTimer invalidate];
+                        strongSelf->domPollTimer = nil;
+                    } else if (more == NO) {
+                        [strongSelf->domPollTimer invalidate];
+                        strongSelf->domPollTimer = nil;
+                        strongSelf->waitingForDOM = NO;
+                        [[strongSelf delegate] webParser:strongSelf didFinishWithSuccess:NO error:nil];
+                    }
+                }];
+            }
+            return NO;
+        }
+        
+        NSInteger typeNum = [[detailCtx objectForKey:@"paperTypeCode"] integerValue];
+        // For standard (6) and report (7), Baidu Scholar.js scrapes DOM directly rather than RIS
+        if ([NSString isEmptyString:paperID] == NO && typeNum != 6 && typeNum != 7) {
+            waitingForDOM = NO;
+            NSURL *risURL = [NSURL URLWithString:[NSString stringWithFormat:@"https://xueshu.baidu.com/u/citation?type=ris&paperid=%@", paperID]];
+            NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:risURL cachePolicy:NSURLRequestReturnCacheDataElseLoad timeoutInterval:15.0];
+            if (pageURL)
+                [req setValue:[pageURL absoluteString] forHTTPHeaderField:@"Referer"];
+            [self addDownloadWithRequest:req contextInfo:detailCtx];
+            return YES;
+        } else {
+            BibItem *fb = [detailCtx objectForKey:@"fallbackItem"];
+            if (fb) {
+                waitingForDOM = NO;
+                NSArray<BibItem *> *items = @[fb];
+                [BDSKChineseWebParserHelper assignSuggestedCiteKeysToItems:items forParser:self];
+                [[self delegate] webParser:self didFindItems:items];
+                if ([self finishedStarting])
+                    [[self delegate] webParser:self didFinishWithSuccess:YES error:nil];
+                return YES;
+            }
+        }
+        return NO;
+    }
+    
+    // 2. Multiple search results page
     NSArray<DOMNode *> *resultLinks = [[self class] searchResultLinksInDocument:domDoc];
-    NSString *paperTypeCode = [[self class] paperTypeCodeFromDocument:domDoc];
-    if ([NSString isEmptyString:paperTypeCode] && [resultLinks count] > 0) {
+    if ([resultLinks count] > 0) {
+        waitingForDOM = NO;
         NSMutableArray<BibItem *> *immediateFallbacks = [NSMutableArray array];
         NSMutableSet<NSString *> *seenURLs = [NSMutableSet set];
         for (DOMNode *linkNode in resultLinks) {
@@ -229,7 +365,7 @@
             if (fb)
                 [rowCtx setObject:fb forKey:@"fallbackItem"];
             
-            NSString *paperID = [BDSKChineseWebParserHelper firstMatchInString:absURLStr pattern:@"paperid=([A-Za-z0-9]+)" groupIndex:1];
+            NSString *paperID = [BDSKChineseWebParserHelper firstMatchInString:absURLStr pattern:@"paperid=([A-Za-z0-9_-]+)" groupIndex:1];
             if ([NSString isEmptyString:paperID] == NO) {
                 NSString *canonical = [NSString stringWithFormat:@"https://xueshu.baidu.com/usercenter/paper/show?paperid=%@", paperID];
                 [rowCtx setObject:canonical forKey:@"url"];
@@ -245,36 +381,38 @@
             [BDSKChineseWebParserHelper assignSuggestedCiteKeysToItems:immediateFallbacks forParser:self];
             [[self delegate] webParser:self didFindItems:immediateFallbacks];
         }
-        return;
+        return YES;
     }
-    
-    // 2. Single paper detail page
-    NSDictionary<NSString *, id> *detailCtx = [self detailContextFromDocument:domDoc pageURL:pageURL];
-    NSString *paperID = [detailCtx objectForKey:@"paperID"];
-    NSInteger typeNum = [[detailCtx objectForKey:@"paperTypeCode"] integerValue];
-    // For standard (6) and report (7), Baidu Scholar.js scrapes DOM directly rather than RIS
-    if ([NSString isEmptyString:paperID] == NO && typeNum != 6 && typeNum != 7) {
-        NSURL *risURL = [NSURL URLWithString:[NSString stringWithFormat:@"https://xueshu.baidu.com/u/citation?type=ris&paperid=%@", paperID]];
-        NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:risURL cachePolicy:NSURLRequestReturnCacheDataElseLoad timeoutInterval:15.0];
-        if (pageURL)
-            [req setValue:[pageURL absoluteString] forHTTPHeaderField:@"Referer"];
-        [self addDownloadWithRequest:req contextInfo:detailCtx];
-    } else {
-        BibItem *fb = [detailCtx objectForKey:@"fallbackItem"];
-        if (fb) {
-            NSArray<BibItem *> *items = @[fb];
-            [BDSKChineseWebParserHelper assignSuggestedCiteKeysToItems:items forParser:self];
-            [[self delegate] webParser:self didFindItems:items];
-        }
-    }
+    return NO;
+}
+
+- (void)startCitationDownloads {
+    domPollAttempts = 0;
+    [self dispatchBaiduScholarAllowingWait:YES];
 }
 
 #pragma mark - RIS + DOM Enrichment
 
++ (nullable NSString *)normalizedRISString:(nullable NSString *)rawRIS {
+    if ([NSString isEmptyString:rawRIS])
+        return nil;
+    NSString *s = rawRIS;
+    if ([s hasPrefix:@"\uFEFF"])
+        s = [s substringFromIndex:1];
+    NSMutableArray<NSString *> *cleanLines = [NSMutableArray array];
+    for (NSString *line in [s componentsSeparatedByCharactersInSet:[NSCharacterSet newlineCharacterSet]]) {
+        NSString *trimmed = [line stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+        if ([trimmed length] > 0)
+            [cleanLines addObject:trimmed];
+    }
+    return [cleanLines count] > 0 ? [cleanLines componentsJoinedByString:@"\n"] : nil;
+}
+
 + (nullable BibItem *)itemFromRISString:(nullable NSString *)risString context:(nullable NSDictionary<NSString *, id> *)context {
+    NSString *cleanRIS = [self normalizedRISString:risString];
     BibItem *risItem = nil;
-    if ([NSString isEmptyString:risString] == NO && [BDSKRISParser canParseString:risString]) {
-        NSArray<BibItem *> *parsed = [BDSKRISParser itemsFromString:risString error:NULL];
+    if ([NSString isEmptyString:cleanRIS] == NO && [BDSKRISParser canParseString:cleanRIS]) {
+        NSArray<BibItem *> *parsed = [BDSKRISParser itemsFromString:cleanRIS error:NULL];
         risItem = [parsed firstObject];
     }
     
@@ -288,6 +426,42 @@
             if ([NSString isEmptyString:val] == NO)
                 [fields setObject:val forKey:fieldName];
         }
+    } else if ([NSString isEmptyString:cleanRIS] == NO && [cleanRIS containsString:@"TY  - "]) {
+        // Lenient RIS line fallback in case Baidu Scholar returns slightly non-standard RIS header spacing
+        NSMutableArray<NSString *> *risAuthors = [NSMutableArray array];
+        NSString *sp = nil, *ep = nil;
+        for (NSString *line in [cleanRIS componentsSeparatedByString:@"\n"]) {
+            if ([line length] < 6 || [[line substringWithRange:NSMakeRange(2, 4)] isEqualToString:@"  - "] == NO)
+                continue;
+            NSString *tag = [line substringToIndex:2];
+            NSString *val = [[line substringFromIndex:6] stringByRemovingSurroundingWhitespaceAndNewlines];
+            if ([val length] == 0) continue;
+            if ([tag isEqualToString:@"TY"]) {
+                if ([val containsString:@"THES"]) pubType = BDSKPhDThesisString;
+                else if ([val containsString:@"CONF"] || [val containsString:@"CPAPER"]) pubType = BDSKInproceedingsString;
+                else if ([val containsString:@"BOOK"]) pubType = BDSKBookString;
+                else if ([val containsString:@"RPRT"]) pubType = BDSKTechreportString;
+                else if ([val containsString:@"JOUR"]) pubType = BDSKArticleString;
+            } else if ([tag isEqualToString:@"T1"] || [tag isEqualToString:@"TI"]) [fields setObject:val forKey:BDSKTitleString];
+            else if ([tag isEqualToString:@"A1"] || [tag isEqualToString:@"AU"]) [risAuthors addObject:val];
+            else if ([tag isEqualToString:@"JO"] || [tag isEqualToString:@"JF"] || [tag isEqualToString:@"T2"]) [fields setObject:val forKey:BDSKJournalString];
+            else if ([tag isEqualToString:@"PB"]) [fields setObject:val forKey:BDSKPublisherString];
+            else if ([tag isEqualToString:@"Y1"] || [tag isEqualToString:@"PY"]) {
+                NSString *yr = [BDSKChineseWebParserHelper extractYearFromString:val];
+                if (yr) [fields setObject:yr forKey:BDSKYearString];
+            } else if ([tag isEqualToString:@"VL"]) [fields setObject:val forKey:BDSKVolumeString];
+            else if ([tag isEqualToString:@"IS"]) [fields setObject:val forKey:BDSKNumberString];
+            else if ([tag isEqualToString:@"SP"]) sp = val;
+            else if ([tag isEqualToString:@"EP"]) ep = val;
+            else if ([tag isEqualToString:@"AB"]) [fields setObject:val forKey:BDSKAbstractString];
+            else if ([tag isEqualToString:@"DO"]) [fields setObject:val forKey:BDSKDoiString];
+        }
+        if ([risAuthors count] > 0)
+            [fields setObject:[risAuthors componentsJoinedByString:@" and "] forKey:BDSKAuthorString];
+        if (sp && ep)
+            [fields setObject:[NSString stringWithFormat:@"%@--%@", sp, ep] forKey:BDSKPagesString];
+        else if (sp)
+            [fields setObject:sp forKey:BDSKPagesString];
     }
     
     // Refine pubType using paperTypeCode & degree info (matching Baidu Scholar.js lines 40-50 & 164-180)
