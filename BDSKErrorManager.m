@@ -1,0 +1,195 @@
+//
+//  BDSKErrorManager.m
+//  Bibdesk
+//
+//  Created by Christiaan Hofman on 8/30/06.
+/*
+ This software is Copyright (c) 2006
+ Christiaan Hofman. All rights reserved.
+
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+
+ - Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+ - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+ - Neither the name of Christiaan Hofman nor the names of any
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#import "BDSKErrorManager.h"
+#import "BDSKErrorObjectController.h"
+#import "BDSKErrorObject.h"
+#import "BDSKErrorEditor.h"
+#import "BibDocument.h"
+#import "NSWindowController_BDSKExtensions.h"
+
+
+static char BDSKErrorManagerObservationContext;
+
+
+@interface BDSKErrorManager ()
+
+@property (nonatomic, strong) NSString *documentDisplayName;
+@property (nonatomic, readonly) NSInteger uniqueNumber;
+
+- (void)updateDisplayName;
+
+@end
+
+@implementation BDSKErrorManager 
+
+@synthesize errorController, sourceDocument=document, uniqueNumber, documentDisplayName, mainEditor, editors;
+@dynamic displayName, documentStringEncoding;
+
+- (instancetype)initWithDocument:(BibDocument *)aDocument;
+{
+    if(self = [super init]){
+        errorController = nil;
+        editors = [[NSMutableArray alloc] init];
+        if (aDocument) {
+            [self setSourceDocument:aDocument];
+            documentStringEncoding = [aDocument documentStringEncoding];
+        } else {
+            documentDisplayName = NSLocalizedString(@"All", @"Popup menu item for error window");
+            documentStringEncoding = [NSString defaultCStringEncoding];
+        }
+    }
+    return self;
+}
+
+// should be used only for allItemsManager
+- (instancetype)init;
+{
+    return [self initWithDocument:nil];
+}
+
+- (void)dealloc;
+{
+    if (document)
+        BDSKENSURE_MAIN_THREAD(
+            [document removeObserver:self forKeyPath:@"fileURL" context:&BDSKErrorManagerObservationContext];
+            [document removeObserver:self forKeyPath:@"documentStringEncoding" context:&BDSKErrorManagerObservationContext];
+        );
+}
+
+- (void)setErrorController:(BDSKErrorObjectController *)newController;
+{
+    if(errorController != newController){
+        errorController = newController;
+        [self updateDisplayName];
+    }
+}
+
+- (void)setSourceDocument:(BibDocument *)newDocument;
+{
+    if (document != newDocument) {
+        if(document){
+            [document removeObserver:self forKeyPath:@"fileURL" context:&BDSKErrorManagerObservationContext];
+            [document removeObserver:self forKeyPath:@"documentStringEncoding" context:&BDSKErrorManagerObservationContext];
+        }
+        document = newDocument;
+        [self updateDisplayName];
+        if(document){
+            [document addObserver:self forKeyPath:@"fileURL" options:0 context:&BDSKErrorManagerObservationContext];
+            [document addObserver:self forKeyPath:@"documentStringEncoding" options:0 context:&BDSKErrorManagerObservationContext];
+        }
+    }
+}
+
+- (NSString *)displayName;
+{
+    return (uniqueNumber == 0) ? documentDisplayName : [NSString stringWithFormat:@"%@ (%ld)", documentDisplayName, (long)uniqueNumber];
+}
+
+
+- (void)updateDisplayName;
+{
+    // if the document closes, we want to keep the display name
+    if(document == nil)
+        return;
+    
+    [self willChangeValueForKey:@"displayName"];
+    
+    NSString *name = [document displayName];
+    [self setDocumentDisplayName:name ?: @"?"];
+    
+    uniqueNumber = 0;
+    
+    for (BDSKErrorManager *manager in [errorController managers]){
+        if(manager != self && [[manager documentDisplayName] isEqualToString:documentDisplayName])
+            uniqueNumber = MAX(uniqueNumber, [manager uniqueNumber] + 1);
+    }
+    
+    [self didChangeValueForKey:@"displayName"];
+    
+    [editors makeObjectsPerformSelector:@selector(updateDisplayName)];
+}
+
+- (NSStringEncoding)documentStringEncoding;
+{
+    return documentStringEncoding;
+}
+
+- (void)observeValueForKeyPath:(NSString *)keyPath ofObject:(id)object change:(NSDictionary *)change context:(void *)context{
+    if (context == &BDSKErrorManagerObservationContext) {
+        if(object == document && [keyPath isEqualToString:@"fileURL"])
+            [self updateDisplayName];
+        else if(object == document && document && [keyPath isEqualToString:@"documentStringEncoding"])
+            documentStringEncoding = [document documentStringEncoding];
+    } else {
+        [super observeValueForKeyPath:keyPath ofObject:object change:change context:context];
+    }
+}
+
+- (void)addEditor:(BDSKErrorEditor *)editor;
+{
+    [editor setManager:self];
+    [editors addObject:editor];
+    if([editor isPasteDrag] == NO)
+        mainEditor = editor;
+}
+
+- (void)removeEditor:(BDSKErrorEditor *)editor;
+{
+    [errorController removeErrorsForEditor:editor];
+    if(mainEditor == editor)
+        mainEditor = nil;
+    [editor setManager:nil];
+    [editors removeObject:editor];
+    if([editors count] == 0)
+        [errorController removeManager:self];
+}
+
+- (void)removeClosedEditors;
+{
+    NSUInteger idx = [editors count];
+    BDSKErrorEditor *editor;
+    
+    while(idx--){
+        editor = [editors objectAtIndex:idx];
+        if([editor isWindowVisible] == NO)
+            [self removeEditor:editor];
+    }
+}
+
+@end

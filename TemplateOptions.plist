@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>appending</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>None</string>
+			<key>key</key>
+			<string>&lt;None&gt;</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Append space</string>
+			<key>key</key>
+			<string>stringByAppendingSpaceIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Append double space</string>
+			<key>key</key>
+			<string>stringByAppendingDoubleSpaceIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Append comma and space</string>
+			<key>key</key>
+			<string>stringByAppendingCommaAndSpaceIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Append period and space</string>
+			<key>key</key>
+			<string>stringByAppendingFullStopAndSpaceIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Append comma</string>
+			<key>key</key>
+			<string>stringByAppendingCommaIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Append period</string>
+			<key>key</key>
+			<string>stringByAppendingFullStopIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Prepend space</string>
+			<key>key</key>
+			<string>stringByPrependingSpaceIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Prepend comma and space</string>
+			<key>key</key>
+			<string>stringByPrependingCommaAndSpaceIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Prepend period and space</string>
+			<key>key</key>
+			<string>stringByPrependingFullStopAndSpaceIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Parenthesize</string>
+			<key>key</key>
+			<string>parenthesizedStringIfNotEmpty</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Surround with space</string>
+			<key>key</key>
+			<string>stringBySurroundingWithSpacesIfNotEmpty</string>
+		</dict>
+	</array>
+	<key>casing</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>None</string>
+			<key>key</key>
+			<string>&lt;None&gt;</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Capitalized</string>
+			<key>key</key>
+			<string>capitalizedString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Lowercase</string>
+			<key>key</key>
+			<string>lowercaseString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Uppercase</string>
+			<key>key</key>
+			<string>uppercaseString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Uppercase First</string>
+			<key>key</key>
+			<string>uppercaseFirst</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Lowercase First</string>
+			<key>key</key>
+			<string>lowercaseFirst</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Title Capitalize</string>
+			<key>key</key>
+			<string>titleCapitalizedString</string>
+		</dict>
+	</array>
+	<key>cleaning</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>None</string>
+			<key>key</key>
+			<string>&lt;None&gt;</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Remove TeX</string>
+			<key>key</key>
+			<string>stringByRemovingTeX</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Remove curly braces</string>
+			<key>key</key>
+			<string>stringByRemovingCurlyBraces</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Remove surrounding spaces</string>
+			<key>key</key>
+			<string>stringByRemovingSurroundingWhitespace</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Collapse spaces</string>
+			<key>key</key>
+			<string>stringByCollapsingWhitespaceAndRemovingSurroundingWhitespace</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Remove spaces</string>
+			<key>key</key>
+			<string>stringByRemovingWhitespace</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Remove newlines</string>
+			<key>key</key>
+			<string>stringByRemovingReturns</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>TeXify</string>
+			<key>key</key>
+			<string>stringByTeXifyingString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>DeteXify</string>
+			<key>key</key>
+			<string>stringByDeTeXifyingString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>HTML escape</string>
+			<key>key</key>
+			<string>htmlString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>XML escape</string>
+			<key>key</key>
+			<string>xmlString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>CSV escape</string>
+			<key>key</key>
+			<string>csvString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>TSV escape</string>
+			<key>key</key>
+			<string>tsvString</string>
+		</dict>
+	</array>
+	<key>counterCasing</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>Lowercase</string>
+			<key>key</key>
+			<string>&lt;None&gt;</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Uppercase</string>
+			<key>key</key>
+			<string>uppercaseString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Capitalized</string>
+			<key>key</key>
+			<string>capitalizedString</string>
+		</dict>
+	</array>
+	<key>counterStyle</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>Number</string>
+			<key>key</key>
+			<string>&lt;None&gt;</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Roman</string>
+			<key>key</key>
+			<string>romanNumeralValue</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Alpha</string>
+			<key>key</key>
+			<string>alphaCounterValue</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Greek</string>
+			<key>key</key>
+			<string>greekCounterValue</string>
+		</dict>
+	</array>
+	<key>dateFormat</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>Standard</string>
+			<key>key</key>
+			<string>description</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Default</string>
+			<key>key</key>
+			<string>dateDescription</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Long Default</string>
+			<key>key</key>
+			<string>longDateDescription</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Medium Default</string>
+			<key>key</key>
+			<string>mediumDateDescription</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Short Default</string>
+			<key>key</key>
+			<string>shortDateDescription</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>RSS</string>
+			<key>key</key>
+			<string>rssDescription</string>
+		</dict>
+	</array>
+	<key>joinStyle</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, C</string>
+			<key>key</key>
+			<string>@componentsJoinedByComma</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, and C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAnd</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B and C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndOnlyAnd</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, &amp; C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAmpersand</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B &amp; C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndOnlyAmpersand</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A and B and C</string>
+			<key>key</key>
+			<string>@componentsJoinedByAnd</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A; B; C</string>
+			<key>key</key>
+			<string>@componentsJoinedBySemicolon</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A/B/C</string>
+			<key>key</key>
+			<string>@componentsJoinedByForwardSlash</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Default separator</string>
+			<key>key</key>
+			<string>@componentsJoinedByDefaultJoinString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A; A et al.</string>
+			<key>key</key>
+			<string>@componentsWithEtAlAfterOne</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A and B; A et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByAndWithSingleEtAlAfterTwo</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, and C; A et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAndWithSingleEtAlAfterThree</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B and C; A et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndOnlyAndWithSingleEtAlAfterThree</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A and B; A, B, et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByAndWithEtAlAfterTwo</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, and C; A, B, C, et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAndWithEtAlAfterThree</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B and C; A, B, C et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndOnlyAndWithEtAlAfterThree</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A &amp; B; A et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByAmpersandWithSingleEtAlAfterTwo</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, C, D, &amp; E; A et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAmpersandWithSingleEtAlAfterFive</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, …, E, &amp; F; A, …, F, et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAmpersandWithEtAlAfterSix</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, …, E, F; A, …, F, et al.</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaWithEtAlAfterSix</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>ABC; ABC+</string>
+			<key>key</key>
+			<string>@prefixesJoinedWithPlusAfterThree</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>First name only</string>
+			<key>key</key>
+			<string>@firstObject</string>
+		</dict>
+	</array>
+	<key>linkedFileFormat</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>URL</string>
+			<key>key</key>
+			<string>URL.absoluteString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Path</string>
+			<key>key</key>
+			<string>path</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>File name</string>
+			<key>key</key>
+			<string>path.lastPathComponent</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Container path</string>
+			<key>key</key>
+			<string>path.stringByDeletingLastPathComponent</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Path extension</string>
+			<key>key</key>
+			<string>path.pathExtension</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Tilde abbreviated path</string>
+			<key>key</key>
+			<string>path.stringByAbbreviatingWithTildeInPath</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Path without extension</string>
+			<key>key</key>
+			<string>path.stringByDeletingPathExtension</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>File name without extension</string>
+			<key>key</key>
+			<string>path.lastPathComponent.stringByDeletingPathExtension</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Resolved path</string>
+			<key>key</key>
+			<string>path.stringByResolvingSymlinksInPath</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Standardized path</string>
+			<key>key</key>
+			<string>path.stringByStandardizingPath</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Normalized path</string>
+			<key>key</key>
+			<string>path.stringByNormalizingPath</string>
+		</dict>
+	</array>
+	<key>linkedFileJoinStyle</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, C</string>
+			<key>key</key>
+			<string>@componentsJoinedByComma</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, and C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAnd</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B and C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndOnlyAnd</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B, &amp; C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndAmpersand</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A, B &amp; C</string>
+			<key>key</key>
+			<string>@componentsJoinedByCommaAndOnlyAmpersand</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>A; B; C</string>
+			<key>key</key>
+			<string>@componentsJoinedBySemicolon</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>First only</string>
+			<key>key</key>
+			<string>@firstObject</string>
+		</dict>
+	</array>
+	<key>nameStyle</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>First Middle von Last, Jr</string>
+			<key>key</key>
+			<string>name</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>von Last, Jr, First Middle</string>
+			<key>key</key>
+			<string>normalizedName</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>F. M. von Last, Jr</string>
+			<key>key</key>
+			<string>abbreviatedName</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>von Last, Jr, F. M.</string>
+			<key>key</key>
+			<string>abbreviatedNormalizedName</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>von Last FM Jr</string>
+			<key>key</key>
+			<string>unpunctuatedAbbreviatedNormalizedName</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>von Last, Jr</string>
+			<key>key</key>
+			<string>fullLastName</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Last</string>
+			<key>key</key>
+			<string>lastName</string>
+		</dict>
+	</array>
+	<key>urlFormat</key>
+	<array>
+		<dict>
+			<key>displayName</key>
+			<string>URL</string>
+			<key>key</key>
+			<string>absoluteString</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Path</string>
+			<key>key</key>
+			<string>path</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>File name</string>
+			<key>key</key>
+			<string>path.lastPathComponent</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Container path</string>
+			<key>key</key>
+			<string>path.stringByDeletingLastPathComponent</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Path extension</string>
+			<key>key</key>
+			<string>path.pathExtension</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Tilde abbreviated path</string>
+			<key>key</key>
+			<string>path.stringByAbbreviatingWithTildeInPath</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Path without extension</string>
+			<key>key</key>
+			<string>path.stringByDeletingPathExtension</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>File name without extension</string>
+			<key>key</key>
+			<string>path.lastPathComponent.stringByDeletingPathExtension</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Resolved path</string>
+			<key>key</key>
+			<string>path.stringByResolvingSymlinksInPath</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Standardized path</string>
+			<key>key</key>
+			<string>path.stringByStandardizingPath</string>
+		</dict>
+		<dict>
+			<key>displayName</key>
+			<string>Normalized path</string>
+			<key>key</key>
+			<string>path.stringByNormalizingPath</string>
+		</dict>
+	</array>
+</dict>
+</plist>

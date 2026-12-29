@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKConditionController">
+            <connections>
+                <outlet property="addButton" destination="271" id="287"/>
+                <outlet property="agoText" destination="183" id="245"/>
+                <outlet property="andNumberTextField" destination="179" id="243"/>
+                <outlet property="attachmentComparisonPopUp" destination="359" id="373"/>
+                <outlet property="booleanButton" destination="312" id="316"/>
+                <outlet property="colorWell" destination="bjW-G5-P4U" id="Ggu-7C-DOu"/>
+                <outlet property="comparisonPopUp" destination="225" id="238"/>
+                <outlet property="comparisonView" destination="0gC-VL-mI4" id="fa2-qW-DRm"/>
+                <outlet property="comparisonWidthConstraint" destination="YRk-AL-o36" id="4pI-zP-IuT"/>
+                <outlet property="countTextField" destination="371" id="374"/>
+                <outlet property="dateComparisonPopUp" destination="208" id="237"/>
+                <outlet property="dateTextField" destination="201" id="240"/>
+                <outlet property="heightConstraint" destination="uJt-lu-0lf" id="9ZR-au-Bhd"/>
+                <outlet property="keyComboBox" destination="272" id="285"/>
+                <outlet property="numberTextField" destination="185" id="242"/>
+                <outlet property="periodPopUp" destination="188" id="244"/>
+                <outlet property="ratingButton" destination="320" id="321"/>
+                <outlet property="removeButton" destination="270" id="288"/>
+                <outlet property="stringvalueWidthConstraint" destination="oVe-Bn-vmA" id="lZN-4U-6zD"/>
+                <outlet property="toDateTextField" destination="197" id="241"/>
+                <outlet property="triStateButton" destination="315" id="318"/>
+                <outlet property="valueTextField" destination="206" id="239"/>
+                <outlet property="valueView" destination="z1V-0e-oWA" id="yNt-gu-Zmr"/>
+                <outlet property="valueWidthConstraint" destination="khh-IA-HtI" id="EOg-9E-mDV"/>
+                <outlet property="view" destination="1Np-fm-P1q" id="6Hv-v3-PMP"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="jel-H7-HfV" userLabel="Comparison Views">
+            <rect key="frame" x="0.0" y="0.0" width="163" height="147"/>
+            <subviews>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="224" userLabel="Comparison View">
+                    <rect key="frame" x="0.0" y="99" width="163" height="28"/>
+                    <subviews>
+                        <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="225">
+                            <rect key="frame" x="4" y="4" width="155" height="19"/>
+                            <popUpButtonCell key="cell" type="roundRect" title="is" bezelStyle="roundedRect" alignment="left" lineBreakMode="clipping" state="on" borderStyle="border" tag="4" inset="2" selectedItem="231" id="448">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="cellTitle"/>
+                                <menu key="menu" id="226">
+                                    <items>
+                                        <menuItem title="is" state="on" tag="4" id="231"/>
+                                        <menuItem title="is not" tag="5" id="236"/>
+                                        <menuItem title="contains part" id="235"/>
+                                        <menuItem title="does not contain part" tag="1" id="232"/>
+                                        <menuItem title="contains" tag="2" id="234">
+                                            <connections>
+                                                <binding destination="-2" name="enabled" keyPath="representedObject.keyType" id="d5l-6J-O6L">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">BDSKIsTwo</string>
+                                                    </dictionary>
+                                                </binding>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="does not contain" tag="3" id="228">
+                                            <connections>
+                                                <binding destination="-2" name="enabled" keyPath="representedObject.keyType" id="ah0-A3-Exf">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">BDSKIsTwo</string>
+                                                    </dictionary>
+                                                </binding>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="starts with" tag="6" id="227">
+                                            <connections>
+                                                <binding destination="-2" name="enabled" keyPath="representedObject.keyType" id="6HM-Z7-Vj8">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">BDSKIsTwo</string>
+                                                    </dictionary>
+                                                </binding>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="ends with" tag="7" id="229">
+                                            <connections>
+                                                <binding destination="-2" name="enabled" keyPath="representedObject.keyType" id="cwH-re-Qjs">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">BDSKIsTwo</string>
+                                                    </dictionary>
+                                                </binding>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="comes before" tag="8" id="230"/>
+                                        <menuItem title="comes after" tag="9" id="233"/>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <connections>
+                                <binding destination="-2" name="selectedTag" keyPath="representedObject.stringComparison" id="2yA-Ri-876"/>
+                            </connections>
+                        </popUpButton>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="HFU-2A-Ogw"/>
+                        <constraint firstItem="225" firstAttribute="leading" secondItem="224" secondAttribute="leading" constant="4" id="SF7-St-kNK"/>
+                        <constraint firstItem="225" firstAttribute="centerY" secondItem="224" secondAttribute="centerY" id="abM-uT-GCh"/>
+                        <constraint firstAttribute="trailing" secondItem="225" secondAttribute="trailing" constant="4" id="eQA-g2-qc6"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="358" userLabel="Attachment Comparison View">
+                    <rect key="frame" x="0.0" y="63" width="163" height="28"/>
+                    <subviews>
+                        <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="359">
+                            <rect key="frame" x="4" y="5" width="155" height="17"/>
+                            <popUpButtonCell key="cell" type="roundRect" title="count is" bezelStyle="roundedRect" alignment="left" controlSize="small" lineBreakMode="clipping" state="on" borderStyle="border" inset="2" selectedItem="361" id="453">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="smallSystem"/>
+                                <menu key="menu" id="360">
+                                    <items>
+                                        <menuItem title="count is" state="on" id="361"/>
+                                        <menuItem title="count is not" tag="1" id="377"/>
+                                        <menuItem title="count larger than" tag="2" id="365"/>
+                                        <menuItem title="count smaller than" tag="3" id="366"/>
+                                        <menuItem isSeparatorItem="YES" id="I7N-az-pqS"/>
+                                        <menuItem title="contains" tag="4" id="378"/>
+                                        <menuItem title="does not contain" tag="5" id="379"/>
+                                        <menuItem title="starts with" tag="6" id="380"/>
+                                        <menuItem title="ends with" tag="7" id="381"/>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <connections>
+                                <binding destination="-2" name="selectedTag" keyPath="representedObject.attachmentComparison" id="yiT-ja-NHF"/>
+                            </connections>
+                        </popUpButton>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="359" firstAttribute="centerY" secondItem="358" secondAttribute="centerY" id="0WH-OY-9QW"/>
+                        <constraint firstItem="359" firstAttribute="leading" secondItem="358" secondAttribute="leading" constant="4" id="7nk-Uc-Hxw"/>
+                        <constraint firstAttribute="trailing" secondItem="359" secondAttribute="trailing" constant="4" id="UEk-dp-pTg"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="UY2-bS-yva"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="207" userLabel="Date Comparison View">
+                    <rect key="frame" x="0.0" y="27" width="163" height="28"/>
+                    <subviews>
+                        <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="208">
+                            <rect key="frame" x="4" y="5" width="155" height="17"/>
+                            <popUpButtonCell key="cell" type="roundRect" title="is today" bezelStyle="roundedRect" alignment="left" controlSize="small" scrollable="YES" lineBreakMode="clipping" state="on" borderStyle="border" inset="2" selectedItem="217" id="447">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="smallSystem"/>
+                                <menu key="menu" id="209">
+                                    <items>
+                                        <menuItem title="is today" state="on" id="217"/>
+                                        <menuItem title="is yesterday" tag="1" id="219"/>
+                                        <menuItem title="is this week" tag="2" id="214"/>
+                                        <menuItem title="is last week" tag="3" id="221"/>
+                                        <menuItem title="is this session" tag="12" id="vns-I0-HQr"/>
+                                        <menuItem isSeparatorItem="YES" id="216">
+                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                        </menuItem>
+                                        <menuItem title="is exactly" tag="4" id="223"/>
+                                        <menuItem title="is in last" tag="5" id="222"/>
+                                        <menuItem title="is not in last" tag="6" id="213"/>
+                                        <menuItem title="is between" tag="7" id="215"/>
+                                        <menuItem isSeparatorItem="YES" id="211">
+                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                        </menuItem>
+                                        <menuItem title="is date" tag="8" id="220"/>
+                                        <menuItem title="is after date" tag="9" id="210"/>
+                                        <menuItem title="is before date" tag="10" id="218"/>
+                                        <menuItem title="is in date range" tag="11" id="212"/>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <connections>
+                                <binding destination="-2" name="selectedTag" keyPath="representedObject.dateComparison" id="2tp-Ua-V9f"/>
+                            </connections>
+                        </popUpButton>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="trailing" secondItem="208" secondAttribute="trailing" constant="4" id="067-SO-ISN"/>
+                        <constraint firstItem="208" firstAttribute="leading" secondItem="207" secondAttribute="leading" constant="4" id="1ug-fr-L6c"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="7d6-2a-YDG"/>
+                        <constraint firstItem="208" firstAttribute="centerY" secondItem="207" secondAttribute="centerY" id="Msa-Xx-rXp"/>
+                    </constraints>
+                </customView>
+            </subviews>
+            <constraints>
+                <constraint firstItem="224" firstAttribute="top" secondItem="jel-H7-HfV" secondAttribute="top" constant="20" symbolic="YES" id="G9p-Jp-Lcr"/>
+                <constraint firstItem="207" firstAttribute="leading" secondItem="jel-H7-HfV" secondAttribute="leading" id="Kdu-6A-3dH"/>
+                <constraint firstAttribute="trailing" secondItem="224" secondAttribute="trailing" id="Qrz-o6-bg2"/>
+                <constraint firstAttribute="trailing" secondItem="207" secondAttribute="trailing" id="S5f-we-zaR"/>
+                <constraint firstItem="358" firstAttribute="top" secondItem="224" secondAttribute="bottom" constant="8" symbolic="YES" id="VUW-0w-ZMp"/>
+                <constraint firstItem="207" firstAttribute="top" secondItem="358" secondAttribute="bottom" constant="8" symbolic="YES" id="bbJ-dX-eJw"/>
+                <constraint firstAttribute="trailing" secondItem="358" secondAttribute="trailing" id="eS6-Cv-DW6"/>
+                <constraint firstItem="358" firstAttribute="leading" secondItem="jel-H7-HfV" secondAttribute="leading" id="gdQ-35-LUN"/>
+                <constraint firstItem="224" firstAttribute="leading" secondItem="jel-H7-HfV" secondAttribute="leading" id="n23-Qq-CLn"/>
+            </constraints>
+            <point key="canvasLocation" x="-9.5" y="-154.5"/>
+        </customView>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="175" userLabel="Value Views">
+            <rect key="frame" x="0.0" y="0.0" width="198" height="352"/>
+            <subviews>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="205" userLabel="Value View">
+                    <rect key="frame" x="0.0" y="304" width="100" height="28"/>
+                    <subviews>
+                        <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="206">
+                            <rect key="frame" x="4" y="5" width="92" height="19"/>
+                            <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="446">
+                                <font key="font" metaFont="smallSystem"/>
+                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                            <connections>
+                                <binding destination="-2" name="value" keyPath="representedObject.stringValue" id="RZc-Kc-8NA"/>
+                            </connections>
+                        </textField>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="206" firstAttribute="centerY" secondItem="205" secondAttribute="centerY" id="NBq-aB-74q"/>
+                        <constraint firstItem="206" firstAttribute="leading" secondItem="205" secondAttribute="leading" constant="4" id="NUP-YG-kzQ"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="bYn-zD-zDr"/>
+                        <constraint firstAttribute="trailing" secondItem="206" secondAttribute="trailing" constant="4" id="hBw-am-bJq"/>
+                        <constraint firstAttribute="width" constant="100" id="oVe-Bn-vmA"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="356" userLabel="Count View">
+                    <rect key="frame" x="0.0" y="268" width="40" height="28"/>
+                    <subviews>
+                        <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="371">
+                            <rect key="frame" x="4" y="5" width="32" height="19"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="32" id="1bT-7n-y2B"/>
+                            </constraints>
+                            <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="452">
+                                <numberFormatter key="formatter" formatterBehavior="custom10_4" positiveFormat="0" negativeFormat="-0" usesGroupingSeparator="NO" formatWidth="-1" groupingSize="0" minimumIntegerDigits="1" maximumIntegerDigits="10" decimalSeparator="," groupingSeparator="." nilSymbol="-" id="372">
+                                    <real key="minimum" value="0.0"/>
+                                </numberFormatter>
+                                <font key="font" metaFont="smallSystem"/>
+                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                            <connections>
+                                <binding destination="-2" name="value" keyPath="representedObject.countValue" id="ROq-p3-4eS"/>
+                            </connections>
+                        </textField>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="371" firstAttribute="leading" secondItem="356" secondAttribute="leading" constant="4" id="WUR-Xu-0fG"/>
+                        <constraint firstAttribute="trailing" secondItem="371" secondAttribute="trailing" constant="4" id="fpn-rG-Ow7"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="tiE-U1-ML1"/>
+                        <constraint firstItem="371" firstAttribute="centerY" secondItem="356" secondAttribute="centerY" id="zNO-PV-iDG"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="Mno-Ob-CLN">
+                    <rect key="frame" x="0.0" y="232" width="198" height="28"/>
+                    <subviews>
+                        <customView translatesAutoresizingMaskIntoConstraints="NO" id="184" userLabel="Number View">
+                            <rect key="frame" x="0.0" y="0.0" width="40" height="28"/>
+                            <subviews>
+                                <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="185">
+                                    <rect key="frame" x="4" y="5" width="32" height="19"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="32" id="Bv8-3H-zvN"/>
+                                    </constraints>
+                                    <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="441">
+                                        <numberFormatter key="formatter" formatterBehavior="custom10_4" allowsFloats="NO" usesGroupingSeparator="NO" lenient="YES" formatWidth="-1" groupingSize="0" minimumIntegerDigits="1" maximumIntegerDigits="10" nilSymbol="-" id="186">
+                                            <nil key="negativeInfinitySymbol"/>
+                                            <nil key="positiveInfinitySymbol"/>
+                                            <real key="minimum" value="0.0"/>
+                                        </numberFormatter>
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                    <connections>
+                                        <binding destination="-2" name="value" keyPath="representedObject.numberValue" id="jaq-x7-XUF"/>
+                                    </connections>
+                                </textField>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="185" firstAttribute="centerY" secondItem="184" secondAttribute="centerY" id="KTT-pe-yF4"/>
+                                <constraint firstItem="185" firstAttribute="leading" secondItem="184" secondAttribute="leading" constant="4" id="VU5-FG-Cac"/>
+                                <constraint firstAttribute="trailing" secondItem="185" secondAttribute="trailing" constant="4" id="cdt-MV-UB1"/>
+                                <constraint firstAttribute="height" constant="28" placeholder="YES" id="i3h-1n-cc9"/>
+                            </constraints>
+                        </customView>
+                        <customView translatesAutoresizingMaskIntoConstraints="NO" id="178" userLabel="And Number View">
+                            <rect key="frame" x="40" y="0.0" width="68" height="28"/>
+                            <subviews>
+                                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="181">
+                                    <rect key="frame" x="2" y="7" width="24" height="14"/>
+                                    <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="and" id="439">
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                </textField>
+                                <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="179">
+                                    <rect key="frame" x="32" y="5" width="32" height="19"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="32" id="EWT-ch-Fnk"/>
+                                    </constraints>
+                                    <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="438">
+                                        <numberFormatter key="formatter" formatterBehavior="custom10_4" positiveFormat="0" negativeFormat="-0" usesGroupingSeparator="NO" formatWidth="-1" groupingSize="0" minimumIntegerDigits="1" maximumIntegerDigits="10" decimalSeparator="," groupingSeparator="." nilSymbol="-" id="180">
+                                            <real key="minimum" value="0.0"/>
+                                        </numberFormatter>
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                    <connections>
+                                        <binding destination="-2" name="value" keyPath="representedObject.andNumberValue" id="Ccc-On-nhP"/>
+                                    </connections>
+                                </textField>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="28" placeholder="YES" id="6B5-rS-Uqh"/>
+                                <constraint firstItem="181" firstAttribute="leading" secondItem="178" secondAttribute="leading" constant="4" id="Dnn-Bc-2Xp"/>
+                                <constraint firstItem="181" firstAttribute="centerY" secondItem="178" secondAttribute="centerY" id="fJN-hE-fJJ"/>
+                                <constraint firstItem="179" firstAttribute="leading" secondItem="181" secondAttribute="trailing" constant="8" symbolic="YES" id="fSL-Dz-8bs"/>
+                                <constraint firstAttribute="trailing" secondItem="179" secondAttribute="trailing" constant="4" id="msQ-bO-VgK"/>
+                                <constraint firstItem="179" firstAttribute="centerY" secondItem="178" secondAttribute="centerY" id="x8Y-IL-4ZF"/>
+                            </constraints>
+                        </customView>
+                        <customView translatesAutoresizingMaskIntoConstraints="NO" id="187" userLabel="Period View">
+                            <rect key="frame" x="108" y="0.0" width="62" height="28"/>
+                            <subviews>
+                                <popUpButton horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="188">
+                                    <rect key="frame" x="4" y="5" width="54" height="17"/>
+                                    <popUpButtonCell key="cell" type="roundRect" title="days" bezelStyle="roundedRect" alignment="left" controlSize="small" scrollable="YES" lineBreakMode="clipping" state="on" borderStyle="border" tag="1" inset="2" selectedItem="192" id="442">
+                                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <menu key="menu" id="189">
+                                            <items>
+                                                <menuItem title="days" state="on" tag="1" id="192"/>
+                                                <menuItem title="weeks" tag="2" id="191"/>
+                                                <menuItem title="month" tag="3" id="190"/>
+                                                <menuItem title="years" tag="4" id="193"/>
+                                            </items>
+                                        </menu>
+                                    </popUpButtonCell>
+                                    <connections>
+                                        <binding destination="-2" name="selectedTag" keyPath="representedObject.periodValue" id="6G3-CZ-TBq"/>
+                                    </connections>
+                                </popUpButton>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="28" placeholder="YES" id="JJo-ha-fRo"/>
+                                <constraint firstItem="188" firstAttribute="centerY" secondItem="187" secondAttribute="centerY" id="fFD-2q-esY"/>
+                                <constraint firstItem="188" firstAttribute="leading" secondItem="187" secondAttribute="leading" constant="4" id="gPJ-Ho-MwR"/>
+                                <constraint firstAttribute="trailing" secondItem="188" secondAttribute="trailing" constant="4" id="ntg-UE-41n"/>
+                            </constraints>
+                        </customView>
+                        <customView translatesAutoresizingMaskIntoConstraints="NO" id="182" userLabel="Ago View">
+                            <rect key="frame" x="170" y="0.0" width="28" height="28"/>
+                            <subviews>
+                                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="183">
+                                    <rect key="frame" x="2" y="7" width="24" height="14"/>
+                                    <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="ago" id="440">
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                </textField>
+                            </subviews>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="28" placeholder="YES" id="ASp-lW-FUd"/>
+                                <constraint firstItem="183" firstAttribute="leading" secondItem="182" secondAttribute="leading" constant="4" id="LHX-ky-zBs"/>
+                                <constraint firstItem="183" firstAttribute="centerY" secondItem="182" secondAttribute="centerY" id="SWf-lq-YXS"/>
+                                <constraint firstAttribute="trailing" secondItem="183" secondAttribute="trailing" constant="4" id="WY2-Ks-cRl"/>
+                            </constraints>
+                        </customView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="178" firstAttribute="leading" secondItem="184" secondAttribute="trailing" id="0TF-Ep-Tml"/>
+                        <constraint firstItem="187" firstAttribute="centerY" secondItem="Mno-Ob-CLN" secondAttribute="centerY" id="Bq8-fw-Yqu"/>
+                        <constraint firstItem="182" firstAttribute="centerY" secondItem="Mno-Ob-CLN" secondAttribute="centerY" id="HT3-aD-Y8Z"/>
+                        <constraint firstItem="184" firstAttribute="leading" secondItem="Mno-Ob-CLN" secondAttribute="leading" id="K0g-fW-HDW"/>
+                        <constraint firstItem="182" firstAttribute="leading" secondItem="187" secondAttribute="trailing" id="VsI-PE-ZbS"/>
+                        <constraint firstItem="184" firstAttribute="centerY" secondItem="Mno-Ob-CLN" secondAttribute="centerY" id="lxJ-gr-5L9"/>
+                        <constraint firstItem="187" firstAttribute="leading" secondItem="178" secondAttribute="trailing" id="mzE-hd-gZp"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="plg-bD-cGL"/>
+                        <constraint firstAttribute="trailing" secondItem="182" secondAttribute="trailing" id="qCP-Ij-zdj"/>
+                        <constraint firstItem="178" firstAttribute="centerY" secondItem="Mno-Ob-CLN" secondAttribute="centerY" id="qQa-q2-8bm"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="0VI-XT-GZ1">
+                    <rect key="frame" x="0.0" y="196" width="195" height="28"/>
+                    <subviews>
+                        <customView translatesAutoresizingMaskIntoConstraints="NO" id="200" userLabel="Date View">
+                            <rect key="frame" x="0.0" y="0.0" width="88" height="28"/>
+                            <subviews>
+                                <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="201">
+                                    <rect key="frame" x="4" y="5" width="80" height="19"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="80" id="Yfh-fq-wKL"/>
+                                    </constraints>
+                                    <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="445">
+                                        <dateFormatter key="formatter" dateStyle="short" id="202"/>
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                    <connections>
+                                        <binding destination="-2" name="value" keyPath="representedObject.dateValue" id="NK2-uU-SsK"/>
+                                    </connections>
+                                </textField>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="201" firstAttribute="leading" secondItem="200" secondAttribute="leading" constant="4" id="IOm-A1-As1"/>
+                                <constraint firstAttribute="height" constant="28" placeholder="YES" id="XYe-KK-TZU"/>
+                                <constraint firstItem="201" firstAttribute="centerY" secondItem="200" secondAttribute="centerY" id="ZsH-FC-T5z"/>
+                                <constraint firstAttribute="trailing" secondItem="201" secondAttribute="trailing" constant="4" id="fq3-nZ-M3a"/>
+                            </constraints>
+                        </customView>
+                        <customView translatesAutoresizingMaskIntoConstraints="NO" id="196" userLabel="To Date View">
+                            <rect key="frame" x="88" y="0.0" width="107" height="28"/>
+                            <subviews>
+                                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="199">
+                                    <rect key="frame" x="2" y="7" width="15" height="14"/>
+                                    <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="to" id="444">
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                </textField>
+                                <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="197">
+                                    <rect key="frame" x="23" y="5" width="80" height="19"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="80" id="SZ7-4I-2Uc"/>
+                                    </constraints>
+                                    <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="443">
+                                        <dateFormatter key="formatter" dateStyle="short" id="198"/>
+                                        <font key="font" metaFont="smallSystem"/>
+                                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                    <connections>
+                                        <binding destination="-2" name="value" keyPath="representedObject.toDateValue" id="YM8-np-ggo"/>
+                                    </connections>
+                                </textField>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="197" firstAttribute="leading" secondItem="199" secondAttribute="trailing" constant="8" symbolic="YES" id="16w-Me-C3n"/>
+                                <constraint firstItem="199" firstAttribute="leading" secondItem="196" secondAttribute="leading" constant="4" id="6x3-eg-uvG"/>
+                                <constraint firstItem="197" firstAttribute="centerY" secondItem="196" secondAttribute="centerY" id="Kuk-N2-yZh"/>
+                                <constraint firstAttribute="trailing" secondItem="197" secondAttribute="trailing" constant="4" id="XGx-qc-ojN"/>
+                                <constraint firstItem="199" firstAttribute="centerY" secondItem="196" secondAttribute="centerY" id="cVb-aY-uM1"/>
+                                <constraint firstAttribute="height" constant="28" placeholder="YES" id="wwd-NL-7ub"/>
+                            </constraints>
+                        </customView>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="200" firstAttribute="leading" secondItem="0VI-XT-GZ1" secondAttribute="leading" id="3gt-0R-Fwf"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="QPX-fy-epZ"/>
+                        <constraint firstItem="196" firstAttribute="leading" secondItem="200" secondAttribute="trailing" id="kYN-zc-XAB"/>
+                        <constraint firstAttribute="trailing" secondItem="196" secondAttribute="trailing" id="mza-3R-uxF"/>
+                        <constraint firstItem="200" firstAttribute="centerY" secondItem="0VI-XT-GZ1" secondAttribute="centerY" id="rt4-AY-fbG"/>
+                        <constraint firstItem="196" firstAttribute="centerY" secondItem="0VI-XT-GZ1" secondAttribute="centerY" id="vTW-dZ-EZy"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="299" userLabel="Boolean View">
+                    <rect key="frame" x="0.0" y="160" width="20" height="28"/>
+                    <subviews>
+                        <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="312">
+                            <rect key="frame" x="3" y="6" width="14" height="16"/>
+                            <buttonCell key="cell" type="check" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="449">
+                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                <font key="font" metaFont="smallSystem"/>
+                            </buttonCell>
+                            <connections>
+                                <binding destination="-2" name="value" keyPath="representedObject.stringValue" id="eXY-UC-BA4">
+                                    <dictionary key="options">
+                                        <string key="NSValueTransformerName">BDSKBooleanFromString</string>
+                                    </dictionary>
+                                </binding>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="312" firstAttribute="centerY" secondItem="299" secondAttribute="centerY" id="4ft-6v-PCd"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="pRG-hA-Fmj"/>
+                        <constraint firstItem="312" firstAttribute="leading" secondItem="299" secondAttribute="leading" constant="4" id="rah-xL-3tq"/>
+                        <constraint firstAttribute="trailing" secondItem="312" secondAttribute="trailing" constant="4" id="uig-6b-Oy6"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="314" userLabel="Tri State View">
+                    <rect key="frame" x="0.0" y="124" width="20" height="28"/>
+                    <subviews>
+                        <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="315">
+                            <rect key="frame" x="3" y="6" width="14" height="16"/>
+                            <buttonCell key="cell" type="check" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" allowsMixedState="YES" inset="2" id="450">
+                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                <font key="font" metaFont="smallSystem"/>
+                            </buttonCell>
+                            <connections>
+                                <binding destination="-2" name="value" keyPath="representedObject.stringValue" id="H3g-XM-FNO">
+                                    <dictionary key="options">
+                                        <string key="NSValueTransformerName">BDSKTriStateFromString</string>
+                                    </dictionary>
+                                </binding>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="315" firstAttribute="centerY" secondItem="314" secondAttribute="centerY" id="BCu-Ub-Eki"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="I4K-H1-LrT"/>
+                        <constraint firstItem="315" firstAttribute="leading" secondItem="314" secondAttribute="leading" constant="4" id="R5T-mD-I4d"/>
+                        <constraint firstAttribute="trailing" secondItem="315" secondAttribute="trailing" constant="4" id="fBk-T9-TtY"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="319" userLabel="Rating View">
+                    <rect key="frame" x="0.0" y="88" width="62" height="28"/>
+                    <subviews>
+                        <button horizontalHuggingPriority="750" verticalHuggingPriority="750" placeholderIntrinsicWidth="54" placeholderIntrinsicHeight="14" translatesAutoresizingMaskIntoConstraints="NO" id="320" customClass="BDSKRatingButton">
+                            <rect key="frame" x="4" y="7" width="54" height="14"/>
+                            <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="buttonCell:451:image" imagePosition="only" alignment="left" controlSize="small" borderStyle="border" inset="2" id="451" customClass="BDSKRatingButtonCell">
+                                <behavior key="behavior" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="smallSystem"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="changeRating:" target="-2" id="341"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="4wP-TN-wrL"/>
+                        <constraint firstItem="320" firstAttribute="leading" secondItem="319" secondAttribute="leading" constant="4" id="8AB-7M-cq7"/>
+                        <constraint firstItem="320" firstAttribute="centerY" secondItem="319" secondAttribute="centerY" id="aqL-P9-E9V"/>
+                        <constraint firstAttribute="trailing" secondItem="320" secondAttribute="trailing" constant="4" id="zh2-LR-FqQ"/>
+                    </constraints>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="czt-Cv-T8F" userLabel="Color Label View">
+                    <rect key="frame" x="0.0" y="52" width="168" height="28"/>
+                    <subviews>
+                        <colorWell horizontalHuggingPriority="750" verticalHuggingPriority="750" placeholderIntrinsicWidth="160" placeholderIntrinsicHeight="16" translatesAutoresizingMaskIntoConstraints="NO" id="bjW-G5-P4U" customClass="BDSKColorLabelWell">
+                            <rect key="frame" x="4" y="6" width="160" height="16"/>
+                            <color key="color" red="0.0" green="0.0" blue="0.0" alpha="0.0" colorSpace="custom" customColorSpace="sRGB"/>
+                            <connections>
+                                <binding destination="-2" name="value" keyPath="representedObject.stringValue" id="dRe-gq-Qrs">
+                                    <dictionary key="options">
+                                        <string key="NSValueTransformerName">BDSKColorFromString</string>
+                                    </dictionary>
+                                </binding>
+                            </connections>
+                        </colorWell>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="bjW-G5-P4U" firstAttribute="leading" secondItem="czt-Cv-T8F" secondAttribute="leading" constant="4" id="ARg-tn-cd0"/>
+                        <constraint firstAttribute="trailing" secondItem="bjW-G5-P4U" secondAttribute="trailing" constant="4" id="goq-oX-ii7"/>
+                        <constraint firstItem="bjW-G5-P4U" firstAttribute="centerY" secondItem="czt-Cv-T8F" secondAttribute="centerY" id="l0n-4t-hzc"/>
+                        <constraint firstAttribute="height" constant="28" placeholder="YES" id="uMp-HU-OS6"/>
+                    </constraints>
+                </customView>
+            </subviews>
+            <constraints>
+                <constraint firstItem="0VI-XT-GZ1" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="4Db-Bj-K8W"/>
+                <constraint firstItem="319" firstAttribute="top" secondItem="314" secondAttribute="bottom" constant="8" symbolic="YES" id="69y-t1-rwL"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="299" secondAttribute="trailing" id="6Bc-Bb-Gqb"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Mno-Ob-CLN" secondAttribute="trailing" id="9f1-20-J9l"/>
+                <constraint firstItem="319" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="AcK-5Z-NW8"/>
+                <constraint firstItem="299" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="EHk-q6-kw9"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="314" secondAttribute="trailing" id="Hf0-Dw-jJl"/>
+                <constraint firstItem="Mno-Ob-CLN" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="NqB-6Y-7Ye"/>
+                <constraint firstItem="Mno-Ob-CLN" firstAttribute="top" secondItem="356" secondAttribute="bottom" constant="8" symbolic="YES" id="Phf-8d-CwY"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="319" secondAttribute="trailing" id="V58-8a-Gvd"/>
+                <constraint firstItem="356" firstAttribute="top" secondItem="205" secondAttribute="bottom" constant="8" symbolic="YES" id="WNm-px-6E3"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="356" secondAttribute="trailing" id="WOW-wb-Law"/>
+                <constraint firstItem="356" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="Xmm-6C-uso"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="0VI-XT-GZ1" secondAttribute="trailing" id="ZaG-71-bFa"/>
+                <constraint firstItem="314" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="ayT-a3-z7n"/>
+                <constraint firstItem="czt-Cv-T8F" firstAttribute="top" secondItem="319" secondAttribute="bottom" constant="8" symbolic="YES" id="bbT-Gi-h1B"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="czt-Cv-T8F" secondAttribute="trailing" id="dR2-vk-1gh"/>
+                <constraint firstItem="0VI-XT-GZ1" firstAttribute="top" secondItem="Mno-Ob-CLN" secondAttribute="bottom" constant="8" symbolic="YES" id="fwY-yz-26z"/>
+                <constraint firstItem="205" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="iSL-ao-yxl"/>
+                <constraint firstItem="314" firstAttribute="top" secondItem="299" secondAttribute="bottom" constant="8" symbolic="YES" id="k6v-ea-lKc"/>
+                <constraint firstItem="299" firstAttribute="top" secondItem="0VI-XT-GZ1" secondAttribute="bottom" constant="8" symbolic="YES" id="klZ-HU-q2c"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="205" secondAttribute="trailing" id="pZ0-fo-oJq"/>
+                <constraint firstItem="205" firstAttribute="top" secondItem="175" secondAttribute="top" constant="20" symbolic="YES" id="smf-sw-LQ3"/>
+                <constraint firstItem="czt-Cv-T8F" firstAttribute="leading" secondItem="175" secondAttribute="leading" id="z3u-4S-s9J"/>
+                <constraint firstAttribute="trailing" secondItem="0VI-XT-GZ1" secondAttribute="trailing" priority="250" id="zPQ-gx-Blo"/>
+            </constraints>
+            <point key="canvasLocation" x="62" y="150"/>
+        </customView>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="1Np-fm-P1q" userLabel="View">
+            <rect key="frame" x="0.0" y="0.0" width="583" height="28"/>
+            <subviews>
+                <button verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="270" userLabel="Remove Button">
+                    <rect key="frame" x="545" y="5" width="16" height="17"/>
+                    <constraints>
+                        <constraint firstAttribute="width" secondItem="270" secondAttribute="height" multiplier="1:1" id="TZA-Ic-0zn"/>
+                    </constraints>
+                    <buttonCell key="cell" type="roundRect" bezelStyle="roundedRect" image="NSRemoveTemplate" imagePosition="overlaps" alignment="center" controlSize="small" borderStyle="border" id="454">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="smallSystem"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="-2" name="target" keyPath="filterController" previousBinding="xFP-Wv-mLY" id="pL6-yR-qIn">
+                            <dictionary key="options">
+                                <string key="NSSelectorName">removeConditionController:</string>
+                            </dictionary>
+                        </binding>
+                        <binding destination="-2" name="enabled" keyPath="filterController.hasMultipleConditions" id="Y5g-N1-RJs"/>
+                        <binding destination="-2" name="hidden" keyPath="representedObject" previousBinding="Y5g-N1-RJs" id="p6j-9f-AqN">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">NSIsNil</string>
+                            </dictionary>
+                        </binding>
+                        <binding destination="-2" name="argument" keyPath="self" id="xFP-Wv-mLY">
+                            <dictionary key="options">
+                                <string key="NSSelectorName">removeConditionController:</string>
+                            </dictionary>
+                        </binding>
+                        <outlet property="nextKeyView" destination="271" id="277"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="271" userLabel="Add Button">
+                    <rect key="frame" x="565" y="5" width="16" height="17"/>
+                    <constraints>
+                        <constraint firstAttribute="width" secondItem="271" secondAttribute="height" multiplier="1:1" id="HOv-hg-yPq"/>
+                    </constraints>
+                    <buttonCell key="cell" type="roundRect" bezelStyle="roundedRect" image="NSAddTemplate" imagePosition="overlaps" alignment="center" controlSize="small" borderStyle="border" id="455">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="smallSystem"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="-2" name="target" keyPath="filterController" previousBinding="u7B-Vl-GWc" id="CQn-W9-XcQ">
+                            <dictionary key="options">
+                                <string key="NSSelectorName">insertNewConditionAfter:</string>
+                            </dictionary>
+                        </binding>
+                        <binding destination="-2" name="argument" keyPath="self" id="u7B-Vl-GWc">
+                            <dictionary key="options">
+                                <string key="NSSelectorName">insertNewConditionAfter:</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <comboBox verticalHuggingPriority="750" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="272">
+                    <rect key="frame" x="10" y="2" width="123" height="22"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="120" id="a3h-dq-jbs"/>
+                    </constraints>
+                    <comboBoxCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" numberOfVisibleItems="5" id="456" customClass="BDSKComboBoxCell">
+                        <font key="font" metaFont="smallSystem"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </comboBoxCell>
+                    <connections>
+                        <binding destination="-2" name="contentValues" keyPath="keys" id="278"/>
+                        <binding destination="-2" name="hidden" keyPath="representedObject" id="HZB-Ds-rJG">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">NSIsNil</string>
+                            </dictionary>
+                        </binding>
+                        <binding destination="-2" name="value" keyPath="representedObject.key" previousBinding="278" id="wUW-G1-Keo"/>
+                    </connections>
+                </comboBox>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="0gC-VL-mI4" userLabel="Comparison View">
+                    <rect key="frame" x="134" y="0.0" width="163" height="28"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="28" id="OMd-Cu-LTZ"/>
+                        <constraint firstAttribute="width" constant="163" id="YRk-AL-o36"/>
+                    </constraints>
+                    <connections>
+                        <binding destination="-2" name="hidden" keyPath="representedObject" id="dy4-gO-Vyn">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">NSIsNil</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </customView>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="z1V-0e-oWA" userLabel="Value View">
+                    <rect key="frame" x="297" y="0.0" width="240" height="28"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="28" id="fnK-xP-Wvx"/>
+                        <constraint firstAttribute="width" constant="240" id="khh-IA-HtI"/>
+                    </constraints>
+                    <connections>
+                        <binding destination="-2" name="hidden" keyPath="representedObject" id="uAl-I9-rO2">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">NSIsNil</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </customView>
+            </subviews>
+            <constraints>
+                <constraint firstItem="272" firstAttribute="centerY" secondItem="1Np-fm-P1q" secondAttribute="centerY" id="41r-bh-wfq"/>
+                <constraint firstItem="272" firstAttribute="leading" secondItem="1Np-fm-P1q" secondAttribute="leading" constant="10" id="5HK-wS-0hV"/>
+                <constraint firstItem="z1V-0e-oWA" firstAttribute="centerY" secondItem="1Np-fm-P1q" secondAttribute="centerY" id="GCr-qg-IIZ"/>
+                <constraint firstItem="271" firstAttribute="centerY" secondItem="1Np-fm-P1q" secondAttribute="centerY" id="HD4-3G-2Ao"/>
+                <constraint firstAttribute="trailing" secondItem="271" secondAttribute="trailing" constant="2" id="Hbz-4S-pFW"/>
+                <constraint firstItem="271" firstAttribute="leading" secondItem="270" secondAttribute="trailing" constant="4" id="Lo0-be-pzZ"/>
+                <constraint firstItem="270" firstAttribute="leading" secondItem="z1V-0e-oWA" secondAttribute="trailing" constant="8" id="OM2-u4-H34"/>
+                <constraint firstItem="0gC-VL-mI4" firstAttribute="leading" secondItem="272" secondAttribute="trailing" constant="4" id="bqW-Gd-tO8"/>
+                <constraint firstItem="0gC-VL-mI4" firstAttribute="centerY" secondItem="1Np-fm-P1q" secondAttribute="centerY" id="dK3-Eh-xuh"/>
+                <constraint firstItem="z1V-0e-oWA" firstAttribute="leading" secondItem="0gC-VL-mI4" secondAttribute="trailing" id="hlR-d4-WAa"/>
+                <constraint firstItem="270" firstAttribute="centerY" secondItem="1Np-fm-P1q" secondAttribute="centerY" id="kpF-ek-621"/>
+                <constraint firstAttribute="height" constant="28" id="uJt-lu-0lf"/>
+            </constraints>
+            <point key="canvasLocation" x="191" y="-306"/>
+        </customView>
+    </objects>
+    <resources>
+        <image name="NSAddTemplate" width="14" height="13"/>
+        <image name="NSRemoveTemplate" width="14" height="4"/>
+        <image name="buttonCell:451:image" width="1" height="1">
+            <mutableData key="keyedArchiveRepresentation">
+YnBsaXN0MDDUAQIDBAUGBwpYJHZlcnNpb25ZJGFyY2hpdmVyVCR0b3BYJG9iamVjdHMSAAGGoF8QD05T
+S2V5ZWRBcmNoaXZlctEICVRyb290gAGuCwwZGh8UJCkqMTQ3PUBVJG51bGzWDQ4PEBESExQVFhcYVk5T
+U2l6ZV5OU1Jlc2l6aW5nTW9kZVYkY2xhc3NcTlNJbWFnZUZsYWdzVk5TUmVwc1dOU0NvbG9ygAIQAIAN
+EiDDAACAA4ALVnsxLCAxfdIbDxweWk5TLm9iamVjdHOhHYAEgArSGw8gI6IhIoAFgAaACdMPJSYnKBRf
+EBROU1RJRkZSZXByZXNlbnRhdGlvbl8QGU5TSW50ZXJuYWxMYXlvdXREaXJlY3Rpb26ACIAHTxESbE1N
+ACoAAAAKAAAAEAEAAAMAAAABAAEAAAEBAAMAAAABAAEAAAECAAMAAAACAAgACAEDAAMAAAABAAEAAAEG
+AAMAAAABAAEAAAEKAAMAAAABAAEAAAERAAQAAAABAAAACAESAAMAAAABAAEAAAEVAAMAAAABAAIAAAEW
+AAMAAAABAAEAAAEXAAQAAAABAAAAAgEcAAMAAAABAAEAAAEoAAMAAAABAAIAAAFSAAMAAAABAAEAAAFT
+AAMAAAACAAEAAYdzAAcAABGcAAAA0AAAAAAAABGcYXBwbAIAAABtbnRyR1JBWVhZWiAH3AAIABcADwAu
+AA9hY3NwQVBQTAAAAABub25lAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWFwcGwAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVkZXNjAAAAwAAAAHlkc2NtAAABPAAA
+CBpjcHJ0AAAJWAAAACN3dHB0AAAJfAAAABRrVFJDAAAJkAAACAxkZXNjAAAAAAAAAB9HZW5lcmljIEdy
+YXkgR2FtbWEgMi4yIFByb2ZpbGUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbWx1YwAAAAAAAAAfAAAADHNr
+U0sAAAAuAAABhGRhREsAAAA6AAABsmNhRVMAAAA4AAAB7HZpVk4AAABAAAACJHB0QlIAAABKAAACZHVr
+VUEAAAAsAAACrmZyRlUAAAA+AAAC2mh1SFUAAAA0AAADGHpoVFcAAAAaAAADTGtvS1IAAAAiAAADZm5i
+Tk8AAAA6AAADiGNzQ1oAAAAoAAADwmhlSUwAAAAkAAAD6nJvUk8AAAAqAAAEDmRlREUAAABOAAAEOGl0
+SVQAAABOAAAEhnN2U0UAAAA4AAAE1HpoQ04AAAAaAAAFDGphSlAAAAAmAAAFJmVsR1IAAAAqAAAFTHB0
+UE8AAABSAAAFdm5sTkwAAABAAAAFyGVzRVMAAABMAAAGCHRoVEgAAAAyAAAGVHRyVFIAAAAkAAAGhmZp
+RkkAAABGAAAGqmhySFIAAAA+AAAG8HBsUEwAAABKAAAHLmFyRUcAAAAsAAAHeHJ1UlUAAAA6AAAHpGVu
+VVMAAAA8AAAH3gBWAWEAZQBvAGIAZQBjAG4A4QAgAHMAaQB2AOEAIABnAGEAbQBhACAAMgAsADIARwBl
+AG4AZQByAGkAcwBrACAAZwByAOUAIAAyACwAMgAgAGcAYQBtAG0AYQAtAHAAcgBvAGYAaQBsAEcAYQBt
+AG0AYQAgAGQAZQAgAGcAcgBpAHMAbwBzACAAZwBlAG4A6AByAGkAYwBhACAAMgAuADIAQx6lAHUAIABo
+AOwAbgBoACAATQDgAHUAIAB4AOEAbQAgAEMAaAB1AG4AZwAgAEcAYQBtAG0AYQAgADIALgAyAFAAZQBy
+AGYAaQBsACAARwBlAG4A6QByAGkAYwBvACAAZABhACAARwBhAG0AYQAgAGQAZQAgAEMAaQBuAHoAYQBz
+ACAAMgAsADIEFwQwBDMEMAQ7BEwEPQQwACAARwByAGEAeQAtBDMEMAQ8BDAAIAAyAC4AMgBQAHIAbwBm
+AGkAbAAgAGcA6QBuAOkAcgBpAHEAdQBlACAAZwByAGkAcwAgAGcAYQBtAG0AYQAgADIALAAyAMEAbAB0
+AGEAbADhAG4AbwBzACAAcwB6APwAcgBrAGUAIABnAGEAbQBtAGEAIAAyAC4AMpAadShwcJaOUUlepgAy
+AC4AMoJyX2ljz4/wx3y8GAAg1ozAyQAgrBC5yAAgADIALgAyACDVBLhc0wzHfABHAGUAbgBlAHIAaQBz
+AGsAIABnAHIA5QAgAGcAYQBtAG0AYQAgADIALAAyAC0AcAByAG8AZgBpAGwATwBiAGUAYwBuAOEAIAFh
+AGUAZADhACAAZwBhAG0AYQAgADIALgAyBdIF0AXeBdQAIAXQBeQF1QXoACAF2wXcBdwF2QAgADIALgAy
+AEcAYQBtAGEAIABnAHIAaQAgAGcAZQBuAGUAcgBpAGMBAwAgADIALAAyAEEAbABsAGcAZQBtAGUAaQBu
+AGUAcwAgAEcAcgBhAHUAcwB0AHUAZgBlAG4ALQBQAHIAbwBmAGkAbAAgAEcAYQBtAG0AYQAgADIALAAy
+AFAAcgBvAGYAaQBsAG8AIABnAHIAaQBnAGkAbwAgAGcAZQBuAGUAcgBpAGMAbwAgAGQAZQBsAGwAYQAg
+AGcAYQBtAG0AYQAgADIALAAyAEcAZQBuAGUAcgBpAHMAawAgAGcAcgDlACAAMgAsADIAIABnAGEAbQBt
+AGEAcAByAG8AZgBpAGxmbpAacHBepnz7ZXAAMgAuADJjz4/wZYdO9k4AgiwwsDDsMKQwrDDzMN4AIAAy
+AC4AMgAgMNcw7TDVMKEwpDDrA5MDtQO9A7kDugPMACADkwO6A8EDuQAgA5MDrAO8A7wDsQAgADIALgAy
+AFAAZQByAGYAaQBsACAAZwBlAG4A6QByAGkAYwBvACAAZABlACAAYwBpAG4AegBlAG4AdABvAHMAIABk
+AGEAIABHAGEAbQBtAGEAIAAyACwAMgBBAGwAZwBlAG0AZQBlAG4AIABnAHIAaQBqAHMAIABnAGEAbQBt
+AGEAIAAyACwAMgAtAHAAcgBvAGYAaQBlAGwAUABlAHIAZgBpAGwAIABnAGUAbgDpAHIAaQBjAG8AIABk
+AGUAIABnAGEAbQBtAGEAIABkAGUAIABnAHIAaQBzAGUAcwAgADIALAAyDiMOMQ4HDioONQ5BDgEOIQ4h
+DjIOQA4BDiMOIg5MDhcOMQ5IDicORA4bACAAMgAuADIARwBlAG4AZQBsACAARwByAGkAIABHAGEAbQBh
+ACAAMgAsADIAWQBsAGUAaQBuAGUAbgAgAGgAYQByAG0AYQBhAG4AIABnAGEAbQBtAGEAIAAyACwAMgAg
+AC0AcAByAG8AZgBpAGkAbABpAEcAZQBuAGUAcgBpAQ0AawBpACAARwByAGEAeQAgAEcAYQBtAG0AYQAg
+ADIALgAyACAAcAByAG8AZgBpAGwAVQBuAGkAdwBlAHIAcwBhAGwAbgB5ACAAcAByAG8AZgBpAGwAIABz
+AHoAYQByAG8BWwBjAGkAIABnAGEAbQBtAGEAIAAyACwAMgY6BicGRQYnACAAMgAuADIAIAZEBkgGRgAg
+BjEGRQYnBi8GSgAgBjkGJwZFBB4EMQRJBDAETwAgBEEENQRABDAETwAgBDMEMAQ8BDwEMAAgADIALAAy
+AC0EPwRABD4ERAQ4BDsETABHAGUAbgBlAHIAaQBjACAARwByAGEAeQAgAEcAYQBtAG0AYQAgADIALgAy
+ACAAUAByAG8AZgBpAGwAZQAAdGV4dAAAAABDb3B5cmlnaHQgQXBwbGUgSW5jLiwgMjAxMgAAWFlaIAAA
+AAAAAPNRAAEAAAABFsxjdXJ2AAAAAAAABAAAAAAFAAoADwAUABkAHgAjACgALQAyADcAOwBAAEUASgBP
+AFQAWQBeAGMAaABtAHIAdwB8AIEAhgCLAJAAlQCaAJ8ApACpAK4AsgC3ALwAwQDGAMsA0ADVANsA4ADl
+AOsA8AD2APsBAQEHAQ0BEwEZAR8BJQErATIBOAE+AUUBTAFSAVkBYAFnAW4BdQF8AYMBiwGSAZoBoQGp
+AbEBuQHBAckB0QHZAeEB6QHyAfoCAwIMAhQCHQImAi8COAJBAksCVAJdAmcCcQJ6AoQCjgKYAqICrAK2
+AsECywLVAuAC6wL1AwADCwMWAyEDLQM4A0MDTwNaA2YDcgN+A4oDlgOiA64DugPHA9MD4APsA/kEBgQT
+BCAELQQ7BEgEVQRjBHEEfgSMBJoEqAS2BMQE0wThBPAE/gUNBRwFKwU6BUkFWAVnBXcFhgWWBaYFtQXF
+BdUF5QX2BgYGFgYnBjcGSAZZBmoGewaMBp0GrwbABtEG4wb1BwcHGQcrBz0HTwdhB3QHhgeZB6wHvwfS
+B+UH+AgLCB8IMghGCFoIbgiCCJYIqgi+CNII5wj7CRAJJQk6CU8JZAl5CY8JpAm6Cc8J5Qn7ChEKJwo9
+ClQKagqBCpgKrgrFCtwK8wsLCyILOQtRC2kLgAuYC7ALyAvhC/kMEgwqDEMMXAx1DI4MpwzADNkM8w0N
+DSYNQA1aDXQNjg2pDcMN3g34DhMOLg5JDmQOfw6bDrYO0g7uDwkPJQ9BD14Peg+WD7MPzw/sEAkQJhBD
+EGEQfhCbELkQ1xD1ERMRMRFPEW0RjBGqEckR6BIHEiYSRRJkEoQSoxLDEuMTAxMjE0MTYxODE6QTxRPl
+FAYUJxRJFGoUixStFM4U8BUSFTQVVhV4FZsVvRXgFgMWJhZJFmwWjxayFtYW+hcdF0EXZReJF64X0hf3
+GBsYQBhlGIoYrxjVGPoZIBlFGWsZkRm3Gd0aBBoqGlEadxqeGsUa7BsUGzsbYxuKG7Ib2hwCHCocUhx7
+HKMczBz1HR4dRx1wHZkdwx3sHhYeQB5qHpQevh7pHxMfPh9pH5Qfvx/qIBUgQSBsIJggxCDwIRwhSCF1
+IaEhziH7IiciVSKCIq8i3SMKIzgjZiOUI8Ij8CQfJE0kfCSrJNolCSU4JWgllyXHJfcmJyZXJocmtybo
+JxgnSSd6J6sn3CgNKD8ocSiiKNQpBik4KWspnSnQKgIqNSpoKpsqzysCKzYraSudK9EsBSw5LG4soizX
+LQwtQS12Last4S4WLkwugi63Lu4vJC9aL5Evxy/+MDUwbDCkMNsxEjFKMYIxujHyMioyYzKbMtQzDTNG
+M38zuDPxNCs0ZTSeNNg1EzVNNYc1wjX9Njc2cjauNuk3JDdgN5w31zgUOFA4jDjIOQU5Qjl/Obw5+To2
+OnQ6sjrvOy07azuqO+g8JzxlPKQ84z0iPWE9oT3gPiA+YD6gPuA/IT9hP6I/4kAjQGRApkDnQSlBakGs
+Qe5CMEJyQrVC90M6Q31DwEQDREdEikTORRJFVUWaRd5GIkZnRqtG8Ec1R3tHwEgFSEtIkUjXSR1JY0mp
+SfBKN0p9SsRLDEtTS5pL4kwqTHJMuk0CTUpNk03cTiVObk63TwBPSU+TT91QJ1BxULtRBlFQUZtR5lIx
+UnxSx1MTU19TqlP2VEJUj1TbVShVdVXCVg9WXFapVvdXRFeSV+BYL1h9WMtZGllpWbhaB1pWWqZa9VtF
+W5Vb5Vw1XIZc1l0nXXhdyV4aXmxevV8PX2Ffs2AFYFdgqmD8YU9homH1YklinGLwY0Njl2PrZEBklGTp
+ZT1lkmXnZj1mkmboZz1nk2fpaD9olmjsaUNpmmnxakhqn2r3a09rp2v/bFdsr20IbWBtuW4SbmtuxG8e
+b3hv0XArcIZw4HE6cZVx8HJLcqZzAXNdc7h0FHRwdMx1KHWFdeF2Pnabdvh3VnezeBF4bnjMeSp5iXnn
+ekZ6pXsEe2N7wnwhfIF84X1BfaF+AX5ifsJ/I3+Ef+WAR4CogQqBa4HNgjCCkoL0g1eDuoQdhICE44VH
+hauGDoZyhteHO4efiASIaYjOiTOJmYn+imSKyoswi5aL/IxjjMqNMY2Yjf+OZo7OjzaPnpAGkG6Q1pE/
+kaiSEZJ6kuOTTZO2lCCUipT0lV+VyZY0lp+XCpd1l+CYTJi4mSSZkJn8mmia1ZtCm6+cHJyJnPedZJ3S
+nkCerp8dn4uf+qBpoNihR6G2oiailqMGo3aj5qRWpMelOKWpphqmi6b9p26n4KhSqMSpN6mpqhyqj6sC
+q3Wr6axcrNCtRK24ri2uoa8Wr4uwALB1sOqxYLHWskuywrM4s660JbSctRO1irYBtnm28Ldot+C4WbjR
+uUq5wro7urW7LrunvCG8m70VvY++Cr6Evv+/er/1wHDA7MFnwePCX8Lbw1jD1MRRxM7FS8XIxkbGw8dB
+x7/IPci8yTrJuco4yrfLNsu2zDXMtc01zbXONs62zzfPuNA50LrRPNG+0j/SwdNE08bUSdTL1U7V0dZV
+1tjXXNfg2GTY6Nls2fHadtr724DcBdyK3RDdlt4c3qLfKd+v4DbgveFE4cziU+Lb42Pj6+Rz5PzlhOYN
+5pbnH+ep6DLovOlG6dDqW+rl63Dr++yG7RHtnO4o7rTvQO/M8Fjw5fFy8f/yjPMZ86f0NPTC9VD13vZt
+9vv3ivgZ+Kj5OPnH+lf65/t3/Af8mP0p/br+S/7c/23//9IrLC0uWiRjbGFzc25hbWVYJGNsYXNzZXNf
+EBBOU0JpdG1hcEltYWdlUmVwoy0vMFpOU0ltYWdlUmVwWE5TT2JqZWN00issMjNXTlNBcnJheaIyMNIr
+LDU2Xk5TTXV0YWJsZUFycmF5ozUyMNM4OQ86OzxXTlNXaGl0ZVxOU0NvbG9yU3BhY2VEMCAwABADgAzS
+Kyw+P1dOU0NvbG9yoj4w0issQUJXTlNJbWFnZaJBMAAIABEAGgAkACkAMgA3AEkATABRAFMAYgBoAHUA
+fACLAJIAnwCmAK4AsACyALQAuQC7AL0AxADJANQA1gDYANoA3wDiAOQA5gDoAO8BBgEiASQBJhOWE5sT
+phOvE8ITxhPRE9oT3xPnE+oT7xP+FAIUCRQRFB4UIxQlFCcULBQ0FDcUPBREAAAAAAAAAgEAAAAAAAAA
+QwAAAAAAAAAAAAAAAAAAFEc
+</mutableData>
+        </image>
+    </resources>
+</document>

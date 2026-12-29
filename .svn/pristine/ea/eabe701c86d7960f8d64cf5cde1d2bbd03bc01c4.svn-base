@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19162" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19162"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKDocumentInfoWindowController">
+            <connections>
+                <outlet property="addRemoveButton" destination="100" id="102"/>
+                <outlet property="cancelButton" destination="77" id="AR9-cX-CYh"/>
+                <outlet property="okButton" destination="25" id="45j-Mo-LI8"/>
+                <outlet property="tableView" destination="68" id="71"/>
+                <outlet property="window" destination="5" id="18"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window title="Document Info" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="Document Info Window" animationBehavior="default" id="5" userLabel="Window">
+            <windowStyleMask key="styleMask" titled="YES" resizable="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="179" y="349" width="376" height="236"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <value key="minSize" type="size" width="300" height="107"/>
+            <view key="contentView" id="6">
+                <rect key="frame" x="0.0" y="0.0" width="376" height="239"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <button toolTip="Set the document info and dismiss" verticalHuggingPriority="750" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="25">
+                        <rect key="frame" x="287" y="13" width="76" height="32"/>
+                        <buttonCell key="cell" type="push" title="OK" bezelStyle="rounded" alignment="center" borderStyle="border" tag="1" inset="2" id="93">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="dismiss:" target="-2" id="26"/>
+                            <outlet property="nextKeyView" destination="77" id="78"/>
+                        </connections>
+                    </button>
+                    <scrollView toolTip="Document info which can be used in templates and autogeneration formats." autohidesScrollers="YES" horizontalLineScroll="18" horizontalPageScroll="10" verticalLineScroll="18" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="67">
+                        <rect key="frame" x="0.0" y="60" width="376" height="180"/>
+                        <clipView key="contentView" id="JCO-No-SeR">
+                            <rect key="frame" x="1" y="1" width="374" height="178"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            <subviews>
+                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" alternatingRowBackgroundColors="YES" columnReordering="NO" autosaveColumns="NO" typeSelect="NO" rowHeight="16" headerView="99" viewBased="YES" id="68">
+                                    <rect key="frame" x="0.0" y="25" width="374" height="153"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="150" placeholder="YES" id="NXq-Qp-vlF"/>
+                                    </constraints>
+                                    <size key="intercellSpacing" width="3" height="2"/>
+                                    <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
+                                    <tableColumns>
+                                        <tableColumn identifier="key" width="105" minWidth="40" maxWidth="1000" id="69">
+                                            <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Key">
+                                                <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
+                                            </tableHeaderCell>
+                                            <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" alignment="left" id="95">
+                                                <font key="font" metaFont="cellTitle"/>
+                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                            <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                            <prototypeCellViews>
+                                                <tableCellView id="GYF-nn-hJP">
+                                                    <rect key="frame" x="1" y="1" width="110" height="16"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                    <subviews>
+                                                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="KGK-KT-gva">
+                                                            <rect key="frame" x="-2" y="1" width="114" height="15"/>
+                                                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" id="5QI-Pm-8P7">
+                                                                <font key="font" metaFont="cellTitle"/>
+                                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                            </textFieldCell>
+                                                            <connections>
+                                                                <action selector="changeKey:" target="-2" id="g47-ym-gvj"/>
+                                                                <outlet property="delegate" destination="-2" id="ebT-Du-BkX"/>
+                                                            </connections>
+                                                        </textField>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="trailing" secondItem="KGK-KT-gva" secondAttribute="trailing" id="KgI-Gv-qGf"/>
+                                                        <constraint firstItem="KGK-KT-gva" firstAttribute="centerY" secondItem="GYF-nn-hJP" secondAttribute="centerY" id="MLz-fF-h0e"/>
+                                                        <constraint firstItem="KGK-KT-gva" firstAttribute="leading" secondItem="GYF-nn-hJP" secondAttribute="leading" id="aSa-PL-saM"/>
+                                                    </constraints>
+                                                    <connections>
+                                                        <outlet property="textField" destination="KGK-KT-gva" id="Rj7-xG-2gy"/>
+                                                    </connections>
+                                                </tableCellView>
+                                            </prototypeCellViews>
+                                        </tableColumn>
+                                        <tableColumn identifier="value" width="224.90139999999997" minWidth="8" maxWidth="1000" id="70">
+                                            <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Value">
+                                                <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
+                                            </tableHeaderCell>
+                                            <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" alignment="left" id="96">
+                                                <font key="font" metaFont="cellTitle"/>
+                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                            <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                            <prototypeCellViews>
+                                                <tableCellView id="Px6-r8-8jz">
+                                                    <rect key="frame" x="114" y="1" width="229" height="16"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                    <subviews>
+                                                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="phJ-6E-Vcs">
+                                                            <rect key="frame" x="-2" y="1" width="233" height="15"/>
+                                                            <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" id="Ebo-3s-dLt">
+                                                                <font key="font" metaFont="cellTitle"/>
+                                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                            </textFieldCell>
+                                                            <connections>
+                                                                <action selector="changeValue:" target="-2" id="WFW-DZ-EI0"/>
+                                                                <outlet property="delegate" destination="-2" id="YOu-jj-fgU"/>
+                                                            </connections>
+                                                        </textField>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstAttribute="trailing" secondItem="phJ-6E-Vcs" secondAttribute="trailing" id="XVb-W3-8Zb"/>
+                                                        <constraint firstItem="phJ-6E-Vcs" firstAttribute="centerY" secondItem="Px6-r8-8jz" secondAttribute="centerY" id="szG-HR-xkz"/>
+                                                        <constraint firstItem="phJ-6E-Vcs" firstAttribute="leading" secondItem="Px6-r8-8jz" secondAttribute="leading" id="zLO-ie-PPP"/>
+                                                    </constraints>
+                                                    <connections>
+                                                        <outlet property="textField" destination="phJ-6E-Vcs" id="YYb-HR-dTo"/>
+                                                    </connections>
+                                                </tableCellView>
+                                            </prototypeCellViews>
+                                        </tableColumn>
+                                    </tableColumns>
+                                    <connections>
+                                        <outlet property="dataSource" destination="-2" id="75"/>
+                                        <outlet property="delegate" destination="-2" id="76"/>
+                                    </connections>
+                                </tableView>
+                            </subviews>
+                        </clipView>
+                        <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="98">
+                            <rect key="frame" x="1" y="160" width="374" height="16"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                        <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="97">
+                            <rect key="frame" x="-30" y="17" width="15" height="159"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                        <tableHeaderView key="headerView" wantsLayer="YES" id="99">
+                            <rect key="frame" x="0.0" y="0.0" width="374" height="25"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </tableHeaderView>
+                    </scrollView>
+                    <button toolTip="Ignore the current edits and dismiss" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="77">
+                        <rect key="frame" x="213" y="13" width="76" height="32"/>
+                        <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="94">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent" base64-UTF8="YES">
+Gw
+</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="dismiss:" target="-2" id="80"/>
+                            <outlet property="nextKeyView" destination="68" id="88"/>
+                        </connections>
+                    </button>
+                    <segmentedControl verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="100">
+                        <rect key="frame" x="20" y="30" width="49" height="23"/>
+                        <segmentedCell key="cell" borderStyle="border" alignment="left" segmentDistribution="fill" style="smallSquare" trackingMode="momentary" id="101">
+                            <font key="font" metaFont="system"/>
+                            <segments>
+                                <segment image="NSAddTemplate" width="22"/>
+                                <segment image="NSRemoveTemplate" width="22" tag="1"/>
+                            </segments>
+                        </segmentedCell>
+                        <connections>
+                            <action selector="addRemoveKey:" target="-2" id="103"/>
+                        </connections>
+                    </segmentedControl>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="100" secondAttribute="bottom" constant="20" symbolic="YES" id="LTE-aW-xbu"/>
+                    <constraint firstItem="25" firstAttribute="width" secondItem="77" secondAttribute="width" id="OHE-dw-oaa"/>
+                    <constraint firstItem="25" firstAttribute="top" secondItem="67" secondAttribute="bottom" constant="20" symbolic="YES" id="OYT-iG-WwG"/>
+                    <constraint firstItem="67" firstAttribute="leading" secondItem="6" secondAttribute="leading" id="SSm-I4-JTh"/>
+                    <constraint firstAttribute="trailing" secondItem="67" secondAttribute="trailing" id="Sit-Bk-ffg"/>
+                    <constraint firstItem="25" firstAttribute="firstBaseline" secondItem="77" secondAttribute="firstBaseline" id="WOK-T0-rmd"/>
+                    <constraint firstItem="77" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="100" secondAttribute="trailing" constant="8" symbolic="YES" id="ZGV-Ep-pOi"/>
+                    <constraint firstAttribute="trailing" secondItem="25" secondAttribute="trailing" constant="20" symbolic="YES" id="eZ0-b1-pT7"/>
+                    <constraint firstItem="100" firstAttribute="top" secondItem="67" secondAttribute="bottom" priority="750" constant="8" symbolic="YES" id="iBY-It-TMa"/>
+                    <constraint firstItem="25" firstAttribute="leading" secondItem="77" secondAttribute="trailing" constant="12" symbolic="YES" id="lqM-7N-UY9"/>
+                    <constraint firstItem="67" firstAttribute="top" secondItem="6" secondAttribute="top" constant="-1" id="oCN-VX-77S"/>
+                    <constraint firstAttribute="bottom" secondItem="25" secondAttribute="bottom" constant="20" symbolic="YES" id="p7J-OH-O81"/>
+                    <constraint firstItem="100" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="qTo-Rd-vBd"/>
+                </constraints>
+            </view>
+            <connections>
+                <outlet property="delegate" destination="-2" id="16"/>
+                <outlet property="initialFirstResponder" destination="68" id="89"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="147"/>
+        </window>
+    </objects>
+    <resources>
+        <image name="NSAddTemplate" width="14" height="13"/>
+        <image name="NSRemoveTemplate" width="14" height="4"/>
+    </resources>
+</document>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKPreferenceController">
+            <connections>
+                <outlet property="controlView" destination="11" id="18"/>
+                <outlet property="goLeftRightButton" destination="Dp3-fg-D5R" id="RNK-1a-3CD"/>
+                <outlet property="helpButton" destination="14" id="24"/>
+                <outlet property="iconsButton" destination="w7M-cg-K3y" id="iZm-bz-snI"/>
+                <outlet property="revertAllButton" destination="13" id="23"/>
+                <outlet property="revertButton" destination="12" id="22"/>
+                <outlet property="searchField" destination="7" id="10"/>
+                <outlet property="titleField" destination="Gmd-Ky-YDU" id="G8d-z2-qDe"/>
+                <outlet property="window" destination="1" id="5"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="1" userLabel="Window (Window)" customClass="BDSKPreferenceWindow">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="196" y="240" width="480" height="270"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <view key="contentView" id="2">
+                <rect key="frame" x="0.0" y="0.0" width="480" height="270"/>
+                <autoresizingMask key="autoresizingMask"/>
+            </view>
+            <connections>
+                <outlet property="delegate" destination="-2" id="6"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="147"/>
+        </window>
+        <searchField verticalHuggingPriority="750" textCompletion="NO" id="7" userLabel="Search Field">
+            <rect key="frame" x="0.0" y="0.0" width="96" height="22"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <searchFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" borderStyle="bezel" bezelStyle="round" id="30">
+                <font key="font" metaFont="system"/>
+                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+            </searchFieldCell>
+            <connections>
+                <action selector="search:" target="-2" id="9"/>
+            </connections>
+            <point key="canvasLocation" x="-118" y="505"/>
+        </searchField>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="11" userLabel="Custom View">
+            <rect key="frame" x="0.0" y="0.0" width="472" height="32"/>
+            <subviews>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="749" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="14">
+                    <rect key="frame" x="435" y="8" width="18" height="19"/>
+                    <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" controlSize="small" borderStyle="border" inset="2" id="33">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message" size="11"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="showHelp:" target="-2" id="25"/>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="749" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="13">
+                    <rect key="frame" x="84" y="1" width="74" height="27"/>
+                    <buttonCell key="cell" type="push" title="Reset All" bezelStyle="rounded" alignment="center" controlSize="small" borderStyle="border" inset="2" id="32">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message" size="11"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="revertAllDefaults:" target="-2" id="27"/>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="749" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="12">
+                    <rect key="frame" x="14" y="1" width="74" height="27"/>
+                    <buttonCell key="cell" type="push" title="Reset" bezelStyle="rounded" alignment="center" controlSize="small" borderStyle="border" inset="2" id="31">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message" size="11"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="revertPaneDefaults:" target="-2" id="26"/>
+                    </connections>
+                </button>
+            </subviews>
+            <constraints>
+                <constraint firstItem="13" firstAttribute="width" secondItem="12" secondAttribute="width" id="12N-kO-mgl"/>
+                <constraint firstItem="14" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="13" secondAttribute="trailing" constant="12" symbolic="YES" id="ERq-ON-A80"/>
+                <constraint firstItem="14" firstAttribute="firstBaseline" secondItem="12" secondAttribute="firstBaseline" id="EhS-fG-XQz"/>
+                <constraint firstItem="12" firstAttribute="leading" secondItem="11" secondAttribute="leading" constant="20" symbolic="YES" id="Fu4-OB-Vul"/>
+                <constraint firstAttribute="trailing" secondItem="14" secondAttribute="trailing" constant="20" symbolic="YES" id="QOq-uL-ktY"/>
+                <constraint firstItem="13" firstAttribute="leading" secondItem="12" secondAttribute="trailing" constant="8" symbolic="YES" id="T6z-H3-nbb"/>
+                <constraint firstAttribute="height" constant="32" id="Xuu-VY-kTA"/>
+                <constraint firstItem="12" firstAttribute="centerY" secondItem="11" secondAttribute="centerY" id="hfg-5t-ORk"/>
+                <constraint firstItem="13" firstAttribute="firstBaseline" secondItem="12" secondAttribute="firstBaseline" id="jRp-Gf-xZ4"/>
+            </constraints>
+            <point key="canvasLocation" x="139" y="378"/>
+        </customView>
+        <segmentedControl verticalHuggingPriority="750" id="w7M-cg-K3y">
+            <rect key="frame" x="0.0" y="0.0" width="36" height="23"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <segmentedCell key="cell" borderStyle="border" alignment="left" style="texturedRounded" trackingMode="momentary" id="b2h-wa-r4I">
+                <font key="font" metaFont="system"/>
+                <segments>
+                    <segment image="NSIconViewTemplate" width="30"/>
+                </segments>
+            </segmentedCell>
+            <connections>
+                <action selector="showAll:" target="-2" id="9ki-1F-9wT"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="475"/>
+        </segmentedControl>
+        <segmentedControl verticalHuggingPriority="750" id="Dp3-fg-D5R">
+            <rect key="frame" x="0.0" y="0.0" width="61" height="23"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <segmentedCell key="cell" borderStyle="border" alignment="left" tag="1" style="texturedRounded" trackingMode="momentary" id="I8H-Do-JaY">
+                <font key="font" metaFont="system"/>
+                <segments>
+                    <segment image="NSGoLeftTemplate" width="25"/>
+                    <segment image="NSGoRightTemplate" width="25">
+                        <nil key="label"/>
+                    </segment>
+                </segments>
+            </segmentedCell>
+            <connections>
+                <action selector="showNextPreviousPane:" target="-2" id="AWg-y7-xxu"/>
+            </connections>
+            <point key="canvasLocation" x="10" y="464"/>
+        </segmentedControl>
+        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" id="Gmd-Ky-YDU">
+            <rect key="frame" x="0.0" y="0.0" width="8" height="16"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <textFieldCell key="cell" lineBreakMode="clipping" id="EvQ-g1-O7M" customClass="BDSKTitleCell">
+                <font key="font" metaFont="system"/>
+                <color key="textColor" name="windowFrameTextColor" catalog="System" colorSpace="catalog"/>
+                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+            </textFieldCell>
+            <point key="canvasLocation" x="17" y="535"/>
+        </textField>
+    </objects>
+    <resources>
+        <image name="NSGoLeftTemplate" width="10" height="14"/>
+        <image name="NSGoRightTemplate" width="10" height="14"/>
+        <image name="NSIconViewTemplate" width="15" height="14"/>
+    </resources>
+</document>

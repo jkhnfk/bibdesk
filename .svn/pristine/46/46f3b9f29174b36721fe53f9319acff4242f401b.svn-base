@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKOrphanedFilesFinder">
+            <connections>
+                <outlet property="arrayController" destination="15" id="19"/>
+                <outlet property="contextMenu" destination="24" id="28"/>
+                <outlet property="matchButton" destination="79" id="80"/>
+                <outlet property="progressIndicator" destination="29" id="30"/>
+                <outlet property="refreshButton" destination="13" id="48"/>
+                <outlet property="statusField" destination="38" id="76"/>
+                <outlet property="tableView" destination="9" id="18"/>
+                <outlet property="window" destination="5" id="7"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window title="Orphaned Files" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" id="5" userLabel="Window" customClass="NSPanel">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES" utility="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="242" y="399" width="480" height="360"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <value key="minSize" type="size" width="300" height="206"/>
+            <view key="contentView" id="6" customClass="BDSKWrappingView">
+                <rect key="frame" x="0.0" y="0.0" width="480" height="363"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <scrollView horizontalLineScroll="16" horizontalPageScroll="10" verticalLineScroll="16" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8">
+                        <rect key="frame" x="20" y="60" width="440" height="205"/>
+                        <clipView key="contentView" id="YM6-nq-XFK">
+                            <rect key="frame" x="1" y="1" width="438" height="203"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            <subviews>
+                                <tableView verticalHuggingPriority="750" allowsExpansionToolTips="YES" columnAutoresizingStyle="lastColumnOnly" columnReordering="NO" columnResizing="NO" autosaveColumns="NO" typeSelect="NO" rowHeight="14" headerView="103" viewBased="YES" id="9" customClass="BDSKTableView">
+                                    <rect key="frame" x="0.0" y="25" width="438" height="178"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="203" placeholder="YES" id="QqD-RT-X8K"/>
+                                    </constraints>
+                                    <size key="intercellSpacing" width="3" height="2"/>
+                                    <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
+                                    <tableColumns>
+                                        <tableColumn editable="NO" width="396.80470000000003" minWidth="59.165039999999998" maxWidth="1000" id="10">
+                                            <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="File name">
+                                                <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
+                                            </tableHeaderCell>
+                                            <textFieldCell key="dataCell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" alignment="left" id="14">
+                                                <font key="font" metaFont="message" size="11"/>
+                                                <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                            <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                            <prototypeCellViews>
+                                                <tableCellView id="0IS-Me-NVw">
+                                                    <rect key="frame" x="1" y="1" width="406" height="17"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                    <subviews>
+                                                        <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="250" verticalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="KaC-zY-j1S">
+                                                            <rect key="frame" x="1" y="0.0" width="13" height="19"/>
+                                                            <constraints>
+                                                                <constraint firstAttribute="width" secondItem="KaC-zY-j1S" secondAttribute="height" multiplier="1:1" id="cPl-we-ZNb"/>
+                                                            </constraints>
+                                                            <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="NSActionTemplate" id="5i5-tU-h6T"/>
+                                                            <connections>
+                                                                <binding destination="0IS-Me-NVw" name="value" keyPath="objectValue" id="NGm-xk-4aB">
+                                                                    <dictionary key="options">
+                                                                        <string key="NSValueTransformerName">BDSKFileImage</string>
+                                                                    </dictionary>
+                                                                </binding>
+                                                            </connections>
+                                                        </imageView>
+                                                        <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsExpansionToolTips="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Mkv-35-yf8">
+                                                            <rect key="frame" x="14" y="2" width="392" height="14"/>
+                                                            <textFieldCell key="cell" controlSize="small" lineBreakMode="truncatingMiddle" sendsActionOnEndEditing="YES" id="NRx-h9-q0j">
+                                                                <font key="font" metaFont="smallSystem"/>
+                                                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                            </textFieldCell>
+                                                            <connections>
+                                                                <binding destination="0IS-Me-NVw" name="toolTip" keyPath="objectValue.path" id="fBZ-V0-0vZ"/>
+                                                                <binding destination="0IS-Me-NVw" name="value" keyPath="objectValue" id="fXy-dw-c9Q">
+                                                                    <dictionary key="options">
+                                                                        <string key="NSValueTransformerName">BDSKFilePath</string>
+                                                                    </dictionary>
+                                                                </binding>
+                                                            </connections>
+                                                        </textField>
+                                                    </subviews>
+                                                    <constraints>
+                                                        <constraint firstItem="Mkv-35-yf8" firstAttribute="leading" secondItem="KaC-zY-j1S" secondAttribute="trailing" constant="2" id="DbS-Ur-OMh"/>
+                                                        <constraint firstItem="KaC-zY-j1S" firstAttribute="leading" secondItem="0IS-Me-NVw" secondAttribute="leading" constant="1" id="ONM-4q-9Ge"/>
+                                                        <constraint firstItem="Mkv-35-yf8" firstAttribute="bottom" secondItem="KaC-zY-j1S" secondAttribute="bottom" constant="1" id="aBc-Mw-rua"/>
+                                                        <constraint firstAttribute="trailing" secondItem="Mkv-35-yf8" secondAttribute="trailing" constant="2" id="dm4-NT-M1X"/>
+                                                        <constraint firstItem="Mkv-35-yf8" firstAttribute="centerY" secondItem="0IS-Me-NVw" secondAttribute="centerY" id="nae-oX-yyi"/>
+                                                        <constraint firstItem="Mkv-35-yf8" firstAttribute="top" secondItem="KaC-zY-j1S" secondAttribute="top" id="yWc-iQ-pQy"/>
+                                                    </constraints>
+                                                    <connections>
+                                                        <outlet property="imageView" destination="KaC-zY-j1S" id="0dN-rr-17k"/>
+                                                        <outlet property="textField" destination="Mkv-35-yf8" id="ZYk-jP-yUD"/>
+                                                    </connections>
+                                                </tableCellView>
+                                            </prototypeCellViews>
+                                        </tableColumn>
+                                    </tableColumns>
+                                    <connections>
+                                        <binding destination="15" name="content" keyPath="arrangedObjects" id="4s4-pG-Wyr"/>
+                                        <outlet property="dataSource" destination="-2" id="41"/>
+                                        <outlet property="delegate" destination="-2" id="40"/>
+                                        <outlet property="menu" destination="104" id="109"/>
+                                        <outlet property="nextKeyView" destination="13" id="53"/>
+                                    </connections>
+                                </tableView>
+                            </subviews>
+                        </clipView>
+                        <scroller key="horizontalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="102">
+                            <rect key="frame" x="1" y="188" width="438" height="16"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                        <scroller key="verticalScroller" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="101">
+                            <rect key="frame" x="423" y="26" width="16" height="178"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                        <tableHeaderView key="headerView" wantsLayer="YES" id="103">
+                            <rect key="frame" x="0.0" y="0.0" width="438" height="25"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </tableHeaderView>
+                    </scrollView>
+                    <button toolTip="Dismiss this window" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="12">
+                        <rect key="frame" x="395" y="13" width="72" height="32"/>
+                        <buttonCell key="cell" type="push" title="Close" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="95">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="performClose:" target="5" id="34"/>
+                            <outlet property="nextKeyView" destination="9" id="52"/>
+                        </connections>
+                    </button>
+                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="13">
+                        <rect key="frame" x="316" y="13" width="81" height="32"/>
+                        <buttonCell key="cell" type="push" title="Refresh" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="96">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <connections>
+                            <action selector="refreshOrphanedFiles:" target="-2" id="35"/>
+                            <outlet property="nextKeyView" destination="12" id="21"/>
+                        </connections>
+                    </button>
+                    <progressIndicator wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" displayedWhenStopped="NO" bezeled="NO" indeterminate="YES" controlSize="small" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="29">
+                        <rect key="frame" x="20" y="26" width="16" height="16"/>
+                    </progressIndicator>
+                    <textField verticalHuggingPriority="749" horizontalCompressionResistancePriority="250" setsMaxLayoutWidthAtFirstLayout="YES" translatesAutoresizingMaskIntoConstraints="NO" id="37">
+                        <rect key="frame" x="18" y="301" width="215" height="42"/>
+                        <textFieldCell key="cell" selectable="YES" alignment="left" title="These are all files in the papers folder not associated with any of the currently opened documents." id="97">
+                            <font key="font" metaFont="message" size="11"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <textField horizontalHuggingPriority="249" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="38">
+                        <rect key="frame" x="42" y="23" width="205" height="16"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" id="98">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <searchField verticalHuggingPriority="750" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="55">
+                        <rect key="frame" x="239" y="321" width="221" height="22"/>
+                        <searchFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" borderStyle="bezel" bezelStyle="round" id="99">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </searchFieldCell>
+                        <connections>
+                            <action selector="search:" target="-2" id="75"/>
+                            <outlet property="searchMenuTemplate" destination="57" id="63"/>
+                        </connections>
+                    </searchField>
+                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="79">
+                        <rect key="frame" x="246" y="13" width="72" height="32"/>
+                        <buttonCell key="cell" type="push" title="Match" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="100">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <connections>
+                            <action selector="matchFilesWithPubs:" target="-2" id="81"/>
+                        </connections>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="8" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="2rh-ms-kqH"/>
+                    <constraint firstItem="12" firstAttribute="width" secondItem="79" secondAttribute="width" id="3iF-sq-1mO"/>
+                    <constraint firstItem="13" firstAttribute="firstBaseline" secondItem="38" secondAttribute="firstBaseline" id="4ZJ-xy-OlQ"/>
+                    <constraint firstItem="29" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="DHY-2c-D97"/>
+                    <constraint firstItem="13" firstAttribute="leading" secondItem="79" secondAttribute="trailing" constant="12" symbolic="YES" id="GwQ-cx-mdz"/>
+                    <constraint firstAttribute="trailing" secondItem="8" secondAttribute="trailing" constant="20" symbolic="YES" id="Gwv-k2-OL1"/>
+                    <constraint firstAttribute="bottom" secondItem="12" secondAttribute="bottom" constant="20" symbolic="YES" id="H1y-AU-6Dy"/>
+                    <constraint firstItem="12" firstAttribute="firstBaseline" secondItem="38" secondAttribute="firstBaseline" id="HV8-kK-fS6"/>
+                    <constraint firstItem="55" firstAttribute="top" secondItem="6" secondAttribute="top" constant="20" symbolic="YES" id="HZN-iG-blG"/>
+                    <constraint firstAttribute="trailing" secondItem="55" secondAttribute="trailing" constant="20" symbolic="YES" id="Ibm-Kb-PPy"/>
+                    <constraint firstItem="8" firstAttribute="top" relation="greaterThanOrEqual" secondItem="55" secondAttribute="bottom" constant="28" id="Kkp-j3-eVE"/>
+                    <constraint firstItem="12" firstAttribute="leading" secondItem="13" secondAttribute="trailing" constant="12" symbolic="YES" id="LWW-Fd-59d"/>
+                    <constraint firstItem="79" firstAttribute="leading" secondItem="38" secondAttribute="trailing" constant="8" symbolic="YES" id="Nyc-Xj-4lj"/>
+                    <constraint firstItem="37" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="Slm-S6-eyR"/>
+                    <constraint firstItem="38" firstAttribute="firstBaseline" secondItem="29" secondAttribute="firstBaseline" id="X1G-J9-S9B"/>
+                    <constraint firstItem="79" firstAttribute="firstBaseline" secondItem="38" secondAttribute="firstBaseline" id="XAs-MH-nNW"/>
+                    <constraint firstItem="12" firstAttribute="top" secondItem="8" secondAttribute="bottom" constant="20" symbolic="YES" id="aC2-Yo-NXe"/>
+                    <constraint firstItem="37" firstAttribute="top" secondItem="6" secondAttribute="top" constant="20" symbolic="YES" id="aRU-Cl-x1G"/>
+                    <constraint firstItem="38" firstAttribute="leading" secondItem="29" secondAttribute="trailing" constant="8" symbolic="YES" id="lUc-aH-BWU"/>
+                    <constraint firstAttribute="trailing" secondItem="12" secondAttribute="trailing" constant="20" symbolic="YES" id="mT3-Ep-R3f"/>
+                    <constraint firstItem="55" firstAttribute="leading" secondItem="37" secondAttribute="trailing" constant="8" symbolic="YES" id="qgB-J6-HqJ"/>
+                    <constraint firstItem="8" firstAttribute="top" secondItem="37" secondAttribute="bottom" constant="8" symbolic="YES" id="s3m-CW-uHP"/>
+                </constraints>
+                <connections>
+                    <outlet property="wrappingLabel" destination="37" id="mYR-TW-GUt"/>
+                </connections>
+            </view>
+            <connections>
+                <outlet property="delegate" destination="-2" id="20"/>
+                <outlet property="initialFirstResponder" destination="13" id="51"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="150"/>
+        </window>
+        <arrayController id="15" userLabel="Array Controller">
+            <declaredKeys>
+                <string>path</string>
+                <string>contentArray.@count</string>
+                <string>arrangedObjects.@count</string>
+                <string>statusMessage</string>
+            </declaredKeys>
+            <connections>
+                <binding destination="-2" name="contentArray" keyPath="orphanedFiles" id="33"/>
+            </connections>
+        </arrayController>
+        <menu id="24" userLabel="ContextMenu">
+            <items>
+                <menuItem title="Reveal File in Finder" id="27">
+                    <connections>
+                        <action selector="showFile:" target="-2" id="42"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Open File" tag="1" id="26">
+                    <connections>
+                        <action selector="showFile:" target="-2" id="43"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Move File To Trash" tag="1" id="92">
+                    <connections>
+                        <action selector="moveToTrash:" target="-2" id="93"/>
+                    </connections>
+                </menuItem>
+            </items>
+        </menu>
+        <menu id="57" userLabel="search menu">
+            <items>
+                <menuItem title="Show Matches" tag="1" id="58">
+                    <connections>
+                        <action selector="showMatches:" target="-2" id="110"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Hide Matches" id="59">
+                    <connections>
+                        <action selector="showMatches:" target="-2" id="112"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <connections>
+                <outlet property="delegate" destination="15" id="64"/>
+            </connections>
+        </menu>
+        <menu id="104">
+            <connections>
+                <outlet property="delegate" destination="-2" id="108"/>
+            </connections>
+        </menu>
+    </objects>
+    <resources>
+        <image name="NSActionTemplate" width="15" height="15"/>
+    </resources>
+</document>

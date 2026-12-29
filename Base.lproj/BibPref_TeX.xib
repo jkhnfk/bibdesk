@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BibPref_TeX">
+            <connections>
+                <outlet property="bibTeXStyleField" destination="83" id="131"/>
+                <outlet property="bibtexBinaryPathField" destination="28" id="130"/>
+                <outlet property="encodingPopUpButton" destination="96" id="105"/>
+                <outlet property="texBinaryPathField" destination="24" id="129"/>
+                <outlet property="usesTeXButton" destination="93" id="106"/>
+                <outlet property="view" destination="5" id="155"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="5" userLabel="TeX View">
+            <rect key="frame" x="0.0" y="0.0" width="592" height="336"/>
+            <subviews>
+                <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="127">
+                    <rect key="frame" x="12" y="261" width="568" height="5"/>
+                </box>
+                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="126">
+                    <rect key="frame" x="18" y="300" width="83" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="TeX Preview" id="172">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button toolTip="Resets the LaTeX template used for previewing to the default." horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="123">
+                    <rect key="frame" x="253" y="53" width="79" height="32"/>
+                    <buttonCell key="cell" type="push" title="Reset…" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="171">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="85" id="136"/>
+                        <action selector="resetTeXPreviewFile:" target="-2" id="125"/>
+                    </connections>
+                </button>
+                <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="113">
+                    <rect key="frame" x="12" y="153" width="568" height="5"/>
+                </box>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="101">
+                    <rect key="frame" x="30" y="23" width="147" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="TeX template encoding:" id="170">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <popUpButton toolTip="Change the encoding of the TeX template." horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="96" customClass="BDSKEncodingPopUpButton">
+                    <rect key="frame" x="180" y="16" width="39" height="25"/>
+                    <popUpButtonCell key="cell" type="push" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="99" id="169" customClass="BDSKEncodingPopUpButtonCell">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" id="97">
+                            <items>
+                                <menuItem state="on" id="99"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="101" id="137"/>
+                        <action selector="changeDefaultTeXEncoding:" target="-2" id="112"/>
+                        <outlet property="nextKeyView" destination="93" id="119"/>
+                    </connections>
+                </popUpButton>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="85">
+                    <rect key="frame" x="89" y="63" width="88" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="TeX template:" id="166">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <comboBox toolTip="Choose a standard style or enter your own." verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="83">
+                    <rect key="frame" x="183" y="96" width="183" height="25"/>
+                    <constraints>
+                        <constraint firstAttribute="width" priority="750" constant="180" id="cix-Id-BO5"/>
+                    </constraints>
+                    <comboBoxCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" alignment="left" drawsBackground="YES" numberOfVisibleItems="5" id="165">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </comboBoxCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="82" id="134"/>
+                        <action selector="changeStyle:" target="-2" id="109"/>
+                        <binding destination="SaU-iI-1Sc" name="enabled" keyPath="values.Uses TeX" id="yxP-rL-NDS"/>
+                        <outlet property="nextKeyView" destination="80" id="87"/>
+                    </connections>
+                </comboBox>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="82">
+                    <rect key="frame" x="95" y="102" width="82" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="BibTeX style:" id="164">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="81">
+                    <rect key="frame" x="18" y="127" width="128" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Style and Template" id="163">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button toolTip="Edits the LaTeX template used for previewing." horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="80">
+                    <rect key="frame" x="176" y="53" width="79" height="32"/>
+                    <buttonCell key="cell" type="push" title="Edit…" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="162">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="85" id="135"/>
+                        <action selector="openTeXPreviewFile:" target="-2" id="111"/>
+                        <outlet property="nextKeyView" destination="96" id="118"/>
+                    </connections>
+                </button>
+                <button translatesAutoresizingMaskIntoConstraints="NO" id="93">
+                    <rect key="frame" x="30" y="275" width="202" height="18"/>
+                    <buttonCell key="cell" type="check" title="Generate previews using TeX" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="168">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="SaU-iI-1Sc" name="value" keyPath="values.Uses TeX" id="Sun-6x-5jv"/>
+                        <outlet property="nextKeyView" destination="88" id="115"/>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="88">
+                    <rect key="frame" x="448" y="266" width="131" height="32"/>
+                    <string key="toolTip">Opens a web page with links to TeX
+and BibTeX installation files.</string>
+                    <buttonCell key="cell" type="push" title="Download TeX…" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="167">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="downloadTeX:" target="-2" id="108"/>
+                        <outlet property="nextKeyView" destination="24" id="116"/>
+                    </connections>
+                </button>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="59">
+                    <rect key="frame" x="60" y="170" width="117" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Full path to bibtex:" id="161">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="58">
+                    <rect key="frame" x="48" y="199" width="129" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Full path to pdflatex:" id="160">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="56">
+                    <rect key="frame" x="18" y="224" width="161" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="TeX Programs Locations" id="159">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField toolTip="Full path to a BibTeX binary" horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="28">
+                    <rect key="frame" x="183" y="168" width="389" height="19"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" drawsBackground="YES" id="158">
+                        <font key="font" metaFont="message" size="11"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="59" id="133"/>
+                        <binding destination="SaU-iI-1Sc" name="textColor" keyPath="values.BibTeX Binary Path" id="5CZ-m9-5oJ">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKCommandPathColor</string>
+                            </dictionary>
+                        </binding>
+                        <binding destination="SaU-iI-1Sc" name="value" keyPath="values.BibTeX Binary Path" id="ntZ-9a-ZyM"/>
+                        <outlet property="delegate" destination="-2" id="75"/>
+                        <outlet property="nextKeyView" destination="83" id="117"/>
+                    </connections>
+                </textField>
+                <textField toolTip="Full path to a TeX binary that produces PDF" horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="24">
+                    <rect key="frame" x="183" y="197" width="389" height="19"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" drawsBackground="YES" id="157">
+                        <font key="font" metaFont="message" size="11"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="58" id="132"/>
+                        <binding destination="SaU-iI-1Sc" name="value" keyPath="values.TeX Binary Path" id="ijd-KL-Ppm"/>
+                        <binding destination="SaU-iI-1Sc" name="textColor" keyPath="values.TeX Binary Path" id="wN4-Ad-Rsu">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKCommandPathColor</string>
+                            </dictionary>
+                        </binding>
+                        <outlet property="delegate" destination="-2" id="76"/>
+                        <outlet property="nextKeyView" destination="28" id="70"/>
+                    </connections>
+                </textField>
+            </subviews>
+            <constraints>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="81" secondAttribute="trailing" constant="20" symbolic="YES" id="0Fn-PX-haj"/>
+                <constraint firstItem="81" firstAttribute="top" secondItem="113" secondAttribute="bottom" constant="12" id="42r-HV-sNk"/>
+                <constraint firstItem="58" firstAttribute="leading" secondItem="5" secondAttribute="leading" priority="248" constant="32" id="5J7-i4-mpA"/>
+                <constraint firstItem="123" firstAttribute="leading" secondItem="80" secondAttribute="trailing" constant="12" symbolic="YES" id="5RT-HL-r0v"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="123" secondAttribute="trailing" constant="20" symbolic="YES" id="79h-Ua-RrS"/>
+                <constraint firstItem="113" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="12" id="7AB-ls-n04"/>
+                <constraint firstItem="80" firstAttribute="leading" secondItem="85" secondAttribute="trailing" constant="8" symbolic="YES" id="7rY-Gx-6nF"/>
+                <constraint firstItem="123" firstAttribute="firstBaseline" secondItem="85" secondAttribute="firstBaseline" id="8ve-jj-O0n"/>
+                <constraint firstItem="113" firstAttribute="top" secondItem="28" secondAttribute="bottom" constant="12" id="BoA-KS-WbR"/>
+                <constraint firstItem="82" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="C5I-VO-4fR"/>
+                <constraint firstItem="24" firstAttribute="firstBaseline" secondItem="58" secondAttribute="firstBaseline" id="CTw-MH-qxT"/>
+                <constraint firstItem="113" firstAttribute="trailing" secondItem="127" secondAttribute="trailing" id="Cnl-zJ-WDh"/>
+                <constraint firstItem="127" firstAttribute="top" secondItem="93" secondAttribute="bottom" constant="12" id="Dtt-Dc-9Fh"/>
+                <constraint firstItem="126" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="E3w-ou-iiC"/>
+                <constraint firstItem="83" firstAttribute="leading" secondItem="24" secondAttribute="leading" id="E7o-FJ-cfx"/>
+                <constraint firstItem="28" firstAttribute="trailing" secondItem="24" secondAttribute="trailing" id="HQp-ro-7pw"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="83" secondAttribute="trailing" constant="20" symbolic="YES" id="Iyb-oL-bHz"/>
+                <constraint firstItem="83" firstAttribute="leading" secondItem="82" secondAttribute="trailing" constant="8" symbolic="YES" id="J1w-51-1I8"/>
+                <constraint firstItem="88" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="93" secondAttribute="trailing" constant="8" symbolic="YES" id="Jn1-xb-OUg"/>
+                <constraint firstItem="93" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="32" id="LHr-gO-eXs"/>
+                <constraint firstAttribute="bottom" secondItem="96" secondAttribute="bottom" constant="20" symbolic="YES" id="LdT-2B-7HX"/>
+                <constraint firstItem="85" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="PM7-fG-AfF"/>
+                <constraint firstItem="56" firstAttribute="leading" secondItem="126" secondAttribute="leading" id="Sdr-I5-4FP"/>
+                <constraint firstItem="24" firstAttribute="leading" secondItem="58" secondAttribute="trailing" constant="8" symbolic="YES" id="Szl-nx-J86"/>
+                <constraint firstItem="28" firstAttribute="top" secondItem="24" secondAttribute="bottom" constant="10" symbolic="YES" id="Uw4-dQ-Tcy"/>
+                <constraint firstItem="28" firstAttribute="leading" secondItem="59" secondAttribute="trailing" constant="8" symbolic="YES" id="VIM-Hq-7e7"/>
+                <constraint firstItem="56" firstAttribute="top" secondItem="127" secondAttribute="bottom" constant="23" id="ViZ-jL-reH"/>
+                <constraint firstItem="93" firstAttribute="top" secondItem="126" secondAttribute="bottom" constant="8" symbolic="YES" id="afS-w9-D6T"/>
+                <constraint firstItem="96" firstAttribute="firstBaseline" secondItem="101" secondAttribute="firstBaseline" id="eNC-6m-rWW"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="96" secondAttribute="trailing" constant="20" symbolic="YES" id="f5T-A0-ImB"/>
+                <constraint firstItem="24" firstAttribute="top" secondItem="56" secondAttribute="bottom" constant="8" symbolic="YES" id="fTx-53-Zvt"/>
+                <constraint firstItem="83" firstAttribute="top" secondItem="81" secondAttribute="bottom" constant="8" symbolic="YES" id="fs6-mc-T5d"/>
+                <constraint firstItem="96" firstAttribute="leading" secondItem="101" secondAttribute="trailing" constant="8" symbolic="YES" id="gYp-6K-SxR"/>
+                <constraint firstAttribute="trailing" secondItem="113" secondAttribute="trailing" constant="12" id="h8v-lp-O8I"/>
+                <constraint firstItem="80" firstAttribute="leading" secondItem="24" secondAttribute="leading" id="huj-io-LpB"/>
+                <constraint firstItem="123" firstAttribute="width" secondItem="80" secondAttribute="width" id="iBZ-ed-14d"/>
+                <constraint firstItem="58" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="jmA-cW-yJK"/>
+                <constraint firstItem="80" firstAttribute="top" secondItem="83" secondAttribute="bottom" constant="20" id="kfs-yi-VHB"/>
+                <constraint firstItem="113" firstAttribute="leading" secondItem="127" secondAttribute="leading" id="lp5-oo-87g"/>
+                <constraint firstItem="28" firstAttribute="firstBaseline" secondItem="59" secondAttribute="firstBaseline" id="m9y-DS-ZJk"/>
+                <constraint firstItem="80" firstAttribute="firstBaseline" secondItem="85" secondAttribute="firstBaseline" id="nJS-Zf-Mtf"/>
+                <constraint firstItem="101" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="omM-84-YPh"/>
+                <constraint firstItem="28" firstAttribute="leading" secondItem="24" secondAttribute="leading" id="pfT-aq-cbo"/>
+                <constraint firstItem="96" firstAttribute="top" secondItem="80" secondAttribute="bottom" constant="20" id="qQV-h6-bjb"/>
+                <constraint firstItem="96" firstAttribute="leading" secondItem="24" secondAttribute="leading" id="qiT-V7-hdn"/>
+                <constraint firstItem="88" firstAttribute="firstBaseline" secondItem="93" secondAttribute="firstBaseline" id="rN3-ap-rgd"/>
+                <constraint firstItem="88" firstAttribute="trailing" secondItem="24" secondAttribute="trailing" id="sgD-eD-JG2"/>
+                <constraint firstItem="59" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="u2u-cC-cL6"/>
+                <constraint firstItem="126" firstAttribute="top" secondItem="5" secondAttribute="top" constant="20" symbolic="YES" id="u5p-ha-TnV"/>
+                <constraint firstAttribute="trailing" secondItem="24" secondAttribute="trailing" constant="20" symbolic="YES" id="ult-KG-hOo"/>
+                <constraint firstItem="81" firstAttribute="leading" secondItem="126" secondAttribute="leading" id="vBN-jW-8bk"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="126" secondAttribute="trailing" constant="20" symbolic="YES" id="vN8-Q0-UI2"/>
+                <constraint firstItem="83" firstAttribute="firstBaseline" secondItem="82" secondAttribute="firstBaseline" id="y6m-Wh-TPy"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="56" secondAttribute="trailing" constant="20" symbolic="YES" id="ze8-ym-2eN"/>
+            </constraints>
+            <connections>
+                <outlet property="nextKeyView" destination="93" id="120"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="154"/>
+        </customView>
+        <userDefaultsController representsSharedInstance="YES" id="SaU-iI-1Sc"/>
+    </objects>
+</document>

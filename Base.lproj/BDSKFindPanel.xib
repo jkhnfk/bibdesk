@@ -1,0 +1,590 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKFindController">
+            <connections>
+                <outlet property="controlsView" destination="125" id="126"/>
+                <outlet property="fieldToSearchComboBox" destination="87" id="116"/>
+                <outlet property="findAsMacroCheckbox" destination="92" id="119"/>
+                <outlet property="findComboBox" destination="207" id="221"/>
+                <outlet property="findOptionsBox" destination="268" id="343"/>
+                <outlet property="ignoreCaseCheckbox" destination="89" id="121"/>
+                <outlet property="nextButton" destination="51" id="LzJ-kq-SWL"/>
+                <outlet property="objectController" destination="376" id="515"/>
+                <outlet property="previousButton" destination="79" id="r3r-Zb-nHh"/>
+                <outlet property="replaceAllButton" destination="10" id="79O-jC-eWS"/>
+                <outlet property="replaceAndFindButton" destination="54" id="fWW-Rg-4RW"/>
+                <outlet property="replaceAsMacroCheckbox" destination="93" id="120"/>
+                <outlet property="replaceButton" destination="246" id="v6t-Vh-XGi"/>
+                <outlet property="replaceComboBox" destination="210" id="222"/>
+                <outlet property="searchScopePopUpButton" destination="99" id="124"/>
+                <outlet property="searchTypePopUpButton" destination="95" id="123"/>
+                <outlet property="selectedScopeRadioButton" destination="TcE-r4-DBH" id="ox2-kA-wVX"/>
+                <outlet property="shouldSetWhenEmptyCheckbox" destination="319" id="7Li-QO-MYw"/>
+                <outlet property="shownScopeRadioButton" destination="avI-3g-wxP" id="eJW-NX-qWH"/>
+                <outlet property="statusBar" destination="81" id="84"/>
+                <outlet property="window" destination="5" id="40"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window title="Database Find and Replace" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" frameAutosaveName="" animationBehavior="default" id="5" userLabel="Window" customClass="NSPanel">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+            <windowCollectionBehavior key="collectionBehavior" moveToActiveSpace="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="72" y="351" width="585" height="299"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <view key="contentView" id="6">
+                <rect key="frame" x="0.0" y="0.0" width="585" height="292"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <customView translatesAutoresizingMaskIntoConstraints="NO" id="81" customClass="BDSKStatusBar">
+                        <rect key="frame" x="0.0" y="0.0" width="585" height="22"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="22" id="ava-o1-Vvf"/>
+                        </constraints>
+                        <connections>
+                            <outlet property="bottomConstraint" destination="coi-fb-sVp" id="Td9-tW-Tdk"/>
+                        </connections>
+                    </customView>
+                    <customView translatesAutoresizingMaskIntoConstraints="NO" id="125">
+                        <rect key="frame" x="0.0" y="22" width="585" height="270"/>
+                        <subviews>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="292">
+                                <rect key="frame" x="36" y="233" width="68" height="16"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Operation:" id="536">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <popUpButton verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="284">
+                                <rect key="frame" x="107" y="226" width="190" height="25"/>
+                                <popUpButtonCell key="cell" type="push" title="Find and Replace in Field" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="287" id="535">
+                                    <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="menu"/>
+                                    <menu key="menu" id="285">
+                                        <items>
+                                            <menuItem title="Find and Replace in Field" state="on" id="287"/>
+                                            <menuItem title="Overwrite or Add Field" id="291"/>
+                                            <menuItem title="Prepend Prefix to Field" id="289"/>
+                                            <menuItem title="Append Suffix to Field" id="290"/>
+                                        </items>
+                                    </menu>
+                                </popUpButtonCell>
+                                <connections>
+                                    <accessibilityConnection property="title" destination="292" id="349"/>
+                                    <binding destination="376" name="selectedIndex" keyPath="selection.operation" id="382">
+                                        <dictionary key="options">
+                                            <integer key="NSValidatesImmediately" value="1"/>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="87" id="314"/>
+                                </connections>
+                            </popUpButton>
+                            <box verticalHuggingPriority="750" title="Options" translatesAutoresizingMaskIntoConstraints="NO" id="268">
+                                <rect key="frame" x="278" y="49" width="290" height="92"/>
+                                <view key="contentView" id="f4N-2q-bAw">
+                                    <rect key="frame" x="3" y="3" width="284" height="74"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <subviews>
+                                        <popUpButton toolTip="Select whether to search using textual string matches or regular expression searches." horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="95">
+                                            <rect key="frame" x="121" y="38" width="155" height="25"/>
+                                            <popUpButtonCell key="cell" type="push" title="Textual" bezelStyle="rounded" alignment="left" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="98" id="532">
+                                                <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                                                <font key="font" metaFont="menu"/>
+                                                <menu key="menu" id="96">
+                                                    <items>
+                                                        <menuItem title="Textual" state="on" id="98"/>
+                                                        <menuItem title="Regular Expression" tag="1" id="97"/>
+                                                    </items>
+                                                </menu>
+                                            </popUpButtonCell>
+                                            <connections>
+                                                <binding destination="376" name="enabled" keyPath="selection.operation" id="410">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                    </dictionary>
+                                                </binding>
+                                                <binding destination="376" name="hidden" keyPath="selection.operation" previousBinding="410" id="gfx-Ea-zj1"/>
+                                                <binding destination="376" name="selectedIndex" keyPath="selection.searchType" id="407">
+                                                    <dictionary key="options">
+                                                        <integer key="NSValidatesImmediately" value="1"/>
+                                                    </dictionary>
+                                                </binding>
+                                                <outlet property="nextKeyView" destination="99" id="199"/>
+                                            </connections>
+                                        </popUpButton>
+                                        <popUpButton toolTip="Select which part of strings to match." horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="99">
+                                            <rect key="frame" x="121" y="8" width="155" height="25"/>
+                                            <popUpButtonCell key="cell" type="push" title="Contains" bezelStyle="rounded" alignment="left" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="102" id="533">
+                                                <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                                                <font key="font" metaFont="menu"/>
+                                                <menu key="menu" id="100">
+                                                    <items>
+                                                        <menuItem title="Contains" state="on" id="102"/>
+                                                        <menuItem title="Starts With" tag="1" id="103"/>
+                                                        <menuItem title="Whole Field" tag="2" id="101"/>
+                                                        <menuItem title="Ends With" tag="3" id="104"/>
+                                                    </items>
+                                                </menu>
+                                            </popUpButtonCell>
+                                            <connections>
+                                                <binding destination="376" name="enabled" keyPath="selection.operation" id="416">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                    </dictionary>
+                                                </binding>
+                                                <binding destination="376" name="hidden" keyPath="selection.operation" previousBinding="416" id="G1r-XC-uEi"/>
+                                                <binding destination="376" name="selectedIndex" keyPath="selection.searchScope" id="413">
+                                                    <dictionary key="options">
+                                                        <integer key="NSValidatesImmediately" value="1"/>
+                                                    </dictionary>
+                                                </binding>
+                                                <outlet property="nextKeyView" destination="319" id="345"/>
+                                            </connections>
+                                        </popUpButton>
+                                        <button toolTip="Choose this for case insensitive find." translatesAutoresizingMaskIntoConstraints="NO" id="89">
+                                            <rect key="frame" x="10" y="44" width="99" height="18"/>
+                                            <buttonCell key="cell" type="check" title="Ignore Case" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="531">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="376" name="value" keyPath="selection.ignoreCase" id="401">
+                                                    <dictionary key="options">
+                                                        <integer key="NSValidatesImmediately" value="1"/>
+                                                    </dictionary>
+                                                </binding>
+                                                <binding destination="376" name="enabled" keyPath="selection.operation" id="439">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                    </dictionary>
+                                                </binding>
+                                                <binding destination="376" name="hidden" keyPath="selection.operation" previousBinding="439" id="cju-sx-fSD"/>
+                                                <outlet property="nextKeyView" destination="266" id="279"/>
+                                            </connections>
+                                        </button>
+                                        <button toolTip="Choose this to wrap around searches." horizontalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="266">
+                                            <rect key="frame" x="10" y="14" width="106" height="18"/>
+                                            <buttonCell key="cell" type="check" title="Wrap Around" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="534">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="376" name="enabled" keyPath="selection.operation" id="442">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                    </dictionary>
+                                                </binding>
+                                                <binding destination="376" name="hidden" keyPath="selection.operation" previousBinding="442" id="cgL-Sf-FV6"/>
+                                                <binding destination="376" name="value" keyPath="selection.wrapAround" id="404">
+                                                    <dictionary key="options">
+                                                        <integer key="NSValidatesImmediately" value="1"/>
+                                                    </dictionary>
+                                                </binding>
+                                                <outlet property="nextKeyView" destination="95" id="280"/>
+                                            </connections>
+                                        </button>
+                                        <button toolTip="Choose this to assign fields that were empty." translatesAutoresizingMaskIntoConstraints="NO" id="319">
+                                            <rect key="frame" x="10" y="44" width="125" height="18"/>
+                                            <buttonCell key="cell" type="check" title="Set empty fields" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="537">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="376" name="enabled" keyPath="selection.operation" id="454"/>
+                                                <binding destination="376" name="hidden" keyPath="selection.operation" previousBinding="454" id="LpD-ag-off">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                    </dictionary>
+                                                </binding>
+                                                <binding destination="376" name="value" keyPath="selection.shouldSetWhenEmpty" id="457"/>
+                                                <outlet property="nextKeyView" destination="51" id="346"/>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="95" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="89" secondAttribute="trailing" constant="8" symbolic="YES" id="Cvr-Qd-bya"/>
+                                        <constraint firstAttribute="trailing" secondItem="95" secondAttribute="trailing" constant="12" id="Erq-Mf-AgB"/>
+                                        <constraint firstItem="99" firstAttribute="top" secondItem="95" secondAttribute="bottom" constant="10" symbolic="YES" id="L4K-GD-rxm"/>
+                                        <constraint firstItem="99" firstAttribute="firstBaseline" secondItem="266" secondAttribute="firstBaseline" id="MnN-Rg-M06"/>
+                                        <constraint firstItem="99" firstAttribute="leading" secondItem="95" secondAttribute="leading" id="Psi-aN-cW3"/>
+                                        <constraint firstItem="95" firstAttribute="firstBaseline" secondItem="89" secondAttribute="firstBaseline" id="Tgk-G3-t7K"/>
+                                        <constraint firstItem="89" firstAttribute="leading" secondItem="f4N-2q-bAw" secondAttribute="leading" constant="12" id="Tx2-jH-Ltn"/>
+                                        <constraint firstItem="99" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="266" secondAttribute="trailing" constant="8" symbolic="YES" id="U0l-7Q-f70"/>
+                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="319" secondAttribute="trailing" constant="12" id="VyE-Tc-s5u"/>
+                                        <constraint firstItem="99" firstAttribute="trailing" secondItem="95" secondAttribute="trailing" id="gfS-Iu-ZxJ"/>
+                                        <constraint firstItem="95" firstAttribute="top" secondItem="f4N-2q-bAw" secondAttribute="top" constant="12" id="h9E-e7-X6G"/>
+                                        <constraint firstItem="319" firstAttribute="leading" secondItem="89" secondAttribute="leading" id="hkb-fy-j0O"/>
+                                        <constraint firstAttribute="bottom" secondItem="99" secondAttribute="bottom" constant="12" id="liQ-Hz-QAp"/>
+                                        <constraint firstItem="99" firstAttribute="leading" secondItem="266" secondAttribute="trailing" priority="749" constant="8" symbolic="YES" id="pKx-tk-pP3"/>
+                                        <constraint firstItem="266" firstAttribute="leading" secondItem="89" secondAttribute="leading" id="qqn-8G-Rsz"/>
+                                        <constraint firstItem="319" firstAttribute="firstBaseline" secondItem="89" secondAttribute="firstBaseline" id="ugL-NX-5E9"/>
+                                    </constraints>
+                                </view>
+                            </box>
+                            <box verticalHuggingPriority="750" title="Replace All Scope" translatesAutoresizingMaskIntoConstraints="NO" id="264">
+                                <rect key="frame" x="131" y="49" width="145" height="92"/>
+                                <view key="contentView" id="Mla-vb-TC0">
+                                    <rect key="frame" x="3" y="3" width="139" height="74"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <subviews>
+                                        <button toolTip="Select whether Replace All should replace in all items in the current groups, or only the selected items." horizontalHuggingPriority="750" verticalHuggingPriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="avI-3g-wxP">
+                                            <rect key="frame" x="10" y="45" width="104" height="18"/>
+                                            <buttonCell key="cell" type="radio" title="Shown Items" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="GPw-mO-59I">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="376" name="value" keyPath="selection.searchSelection" id="JQs-me-AbF">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">BDSKIsZero</string>
+                                                    </dictionary>
+                                                </binding>
+                                            </connections>
+                                        </button>
+                                        <button toolTip="Select whether Replace All should replace in all items in the current groups, or only the selected items." horizontalHuggingPriority="750" verticalHuggingPriority="751" verticalCompressionResistancePriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="TcE-r4-DBH">
+                                            <rect key="frame" x="10" y="23" width="117" height="18"/>
+                                            <buttonCell key="cell" type="radio" title="Selected Items" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="B8g-AQ-DsF">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="376" name="value" keyPath="selection.searchSelection" id="yvs-Sa-ZZt">
+                                                    <dictionary key="options">
+                                                        <string key="NSValueTransformerName">BDSKIsOne</string>
+                                                    </dictionary>
+                                                </binding>
+                                            </connections>
+                                        </button>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="TcE-r4-DBH" firstAttribute="top" secondItem="avI-3g-wxP" secondAttribute="bottom" constant="6" symbolic="YES" id="5aO-Cd-7pA"/>
+                                        <constraint firstItem="avI-3g-wxP" firstAttribute="top" secondItem="Mla-vb-TC0" secondAttribute="top" constant="12" id="90i-Nb-Qiw"/>
+                                        <constraint firstItem="TcE-r4-DBH" firstAttribute="leading" secondItem="avI-3g-wxP" secondAttribute="leading" id="V6s-zs-gHr"/>
+                                        <constraint firstItem="avI-3g-wxP" firstAttribute="leading" secondItem="Mla-vb-TC0" secondAttribute="leading" constant="12" id="VgR-fW-aib"/>
+                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="avI-3g-wxP" secondAttribute="trailing" constant="12" id="YFs-5F-lV2"/>
+                                        <constraint firstAttribute="bottom" secondItem="TcE-r4-DBH" secondAttribute="bottom" priority="750" constant="12" id="bN6-wH-Jd1"/>
+                                        <constraint firstAttribute="trailing" secondItem="TcE-r4-DBH" secondAttribute="trailing" priority="249" constant="12" id="crM-TD-h5V"/>
+                                        <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="TcE-r4-DBH" secondAttribute="trailing" constant="12" id="dM6-GM-56Y"/>
+                                        <constraint firstItem="TcE-r4-DBH" firstAttribute="leading" secondItem="Mla-vb-TC0" secondAttribute="leading" constant="12" id="ziG-Kf-mcz"/>
+                                    </constraints>
+                                </view>
+                            </box>
+                            <comboBox toolTip="Text or regular expression to replace matches with." horizontalHuggingPriority="248" verticalHuggingPriority="750" tag="2" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="210">
+                                <rect key="frame" x="110" y="145" width="334" height="25"/>
+                                <comboBoxCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" tag="2" drawsBackground="YES" numberOfVisibleItems="5" id="530">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </comboBoxCell>
+                                <connections>
+                                    <accessibilityConnection property="title" destination="94" id="352"/>
+                                    <binding destination="376" name="contentValues" keyPath="selection.replaceHistory" id="462"/>
+                                    <binding destination="376" name="value" keyPath="selection.replaceString" previousBinding="462" id="463">
+                                        <dictionary key="options">
+                                            <integer key="NSValidatesImmediately" value="1"/>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="93" id="211"/>
+                                </connections>
+                            </comboBox>
+                            <comboBox toolTip="Text or regular expression to match." horizontalHuggingPriority="248" verticalHuggingPriority="750" tag="2" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="207">
+                                <rect key="frame" x="110" y="172" width="334" height="25"/>
+                                <comboBoxCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" tag="2" drawsBackground="YES" numberOfVisibleItems="5" id="529">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </comboBoxCell>
+                                <connections>
+                                    <accessibilityConnection property="title" destination="91" id="351"/>
+                                    <binding destination="376" name="contentValues" keyPath="selection.findHistory" id="421"/>
+                                    <binding destination="376" name="value" keyPath="selection.findString" previousBinding="421" id="422">
+                                        <dictionary key="options">
+                                            <integer key="NSValidatesImmediately" value="1"/>
+                                        </dictionary>
+                                    </binding>
+                                    <binding destination="376" name="editable" keyPath="selection.operation" id="427">
+                                        <dictionary key="options">
+                                            <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                        </dictionary>
+                                    </binding>
+                                    <binding destination="376" name="enabled" keyPath="selection.operation" previousBinding="427" id="431">
+                                        <dictionary key="options">
+                                            <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="92" id="209"/>
+                                </connections>
+                            </comboBox>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="94">
+                                <rect key="frame" x="18" y="151" width="86" height="16"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Replace with:" id="528">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                                <connections>
+                                    <binding destination="376" name="value" keyPath="selection.replaceLabel" id="469">
+                                        <dictionary key="options">
+                                            <integer key="NSAllowsEditingMultipleValuesSelection" value="0"/>
+                                        </dictionary>
+                                    </binding>
+                                </connections>
+                            </textField>
+                            <button toolTip="Choose this when the replace string represents raw BibTeX." translatesAutoresizingMaskIntoConstraints="NO" id="93">
+                                <rect key="frame" x="447" y="150" width="118" height="18"/>
+                                <buttonCell key="cell" type="check" title="This is a Macro" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="527">
+                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <binding destination="376" name="value" keyPath="selection.replaceAsMacro" id="396">
+                                        <dictionary key="options">
+                                            <integer key="NSValidatesImmediately" value="1"/>
+                                        </dictionary>
+                                    </binding>
+                                </connections>
+                            </button>
+                            <button toolTip="Choose this when the search string represents raw BibTeX." translatesAutoresizingMaskIntoConstraints="NO" id="92">
+                                <rect key="frame" x="447" y="177" width="118" height="18"/>
+                                <buttonCell key="cell" type="check" title="This is a Macro" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="526">
+                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <binding destination="376" name="value" keyPath="selection.findAsMacro" id="433"/>
+                                    <binding destination="376" name="enabled" keyPath="selection.operation" id="436">
+                                        <dictionary key="options">
+                                            <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="210" id="212"/>
+                                </connections>
+                            </button>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" preferredMaxLayoutWidth="85" translatesAutoresizingMaskIntoConstraints="NO" id="91">
+                                <rect key="frame" x="70" y="178" width="34" height="16"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Find:" id="525">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="88">
+                                <rect key="frame" x="67" y="205" width="37" height="16"/>
+                                <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Field:" id="524">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                            <comboBox toolTip="Field to search and replace." verticalHuggingPriority="750" tag="2" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="87">
+                                <rect key="frame" x="110" y="199" width="186" height="25"/>
+                                <comboBoxCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" tag="2" drawsBackground="YES" numberOfVisibleItems="5" id="523" customClass="BDSKComboBoxCell">
+                                    <font key="font" metaFont="system"/>
+                                    <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </comboBoxCell>
+                                <connections>
+                                    <accessibilityConnection property="title" destination="88" id="350"/>
+                                    <binding destination="376" name="value" keyPath="selection.field" id="385">
+                                        <dictionary key="options">
+                                            <integer key="NSValidatesImmediately" value="1"/>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="207" id="310"/>
+                                </connections>
+                            </comboBox>
+                            <button toolTip="Replace all matches." verticalHuggingPriority="750" tag="4" translatesAutoresizingMaskIntoConstraints="NO" id="10">
+                                <rect key="frame" x="121" y="5" width="101" height="32"/>
+                                <buttonCell key="cell" type="push" title="Replace All" bezelStyle="rounded" alignment="center" borderStyle="border" tag="4" inset="2" id="517">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="performFindPanelAction:" target="-2" id="239"/>
+                                    <binding destination="376" name="toolTip" keyPath="selection.replaceAllTooltip" id="466"/>
+                                    <outlet property="nextKeyView" destination="43" id="204"/>
+                                </connections>
+                            </button>
+                            <button toolTip="See help on Find and Replace." horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="43">
+                                <rect key="frame" x="17" y="11" width="25" height="25"/>
+                                <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" inset="2" id="518">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="openHelp:" target="-2" id="48"/>
+                                    <outlet property="nextKeyView" destination="284" id="313"/>
+                                </connections>
+                            </button>
+                            <button toolTip="Find the next match." verticalHuggingPriority="750" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="51">
+                                <rect key="frame" x="509" y="5" width="63" height="32"/>
+                                <buttonCell key="cell" type="push" title="Next" bezelStyle="rounded" alignment="center" borderStyle="border" tag="2" inset="2" id="519">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                    <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="performFindPanelAction:" target="-2" id="242"/>
+                                    <binding destination="376" name="enabled" keyPath="selection.operation" id="451">
+                                        <dictionary key="options">
+                                            <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="79" id="201"/>
+                                </connections>
+                            </button>
+                            <button toolTip="Replace the current match an find the next match." verticalHuggingPriority="750" tag="6" translatesAutoresizingMaskIntoConstraints="NO" id="54">
+                                <rect key="frame" x="301" y="5" width="125" height="32"/>
+                                <buttonCell key="cell" type="push" title="Replace &amp; Find" bezelStyle="rounded" alignment="center" borderStyle="border" tag="6" inset="2" id="520">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="performFindPanelAction:" target="-2" id="240"/>
+                                    <binding destination="376" name="enabled" keyPath="selection.operation" id="445">
+                                        <dictionary key="options">
+                                            <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="246" id="311"/>
+                                </connections>
+                            </button>
+                            <button toolTip="Find the previous match." verticalHuggingPriority="750" tag="3" translatesAutoresizingMaskIntoConstraints="NO" id="79">
+                                <rect key="frame" x="424" y="5" width="87" height="32"/>
+                                <buttonCell key="cell" type="push" title="Previous" bezelStyle="rounded" alignment="center" borderStyle="border" tag="3" inset="2" id="521">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="performFindPanelAction:" target="-2" id="241"/>
+                                    <binding destination="376" name="enabled" keyPath="selection.operation" id="448">
+                                        <dictionary key="options">
+                                            <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                        </dictionary>
+                                    </binding>
+                                    <outlet property="nextKeyView" destination="54" id="202"/>
+                                </connections>
+                            </button>
+                            <button toolTip="Replace the current match." verticalHuggingPriority="750" tag="5" translatesAutoresizingMaskIntoConstraints="NO" id="246">
+                                <rect key="frame" x="220" y="5" width="83" height="32"/>
+                                <buttonCell key="cell" type="push" title="Replace" bezelStyle="rounded" alignment="center" borderStyle="border" tag="5" inset="2" id="522">
+                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                    <font key="font" metaFont="system"/>
+                                </buttonCell>
+                                <connections>
+                                    <action selector="performFindPanelAction:" target="-2" id="248"/>
+                                    <outlet property="nextKeyView" destination="10" id="312"/>
+                                </connections>
+                            </button>
+                            <box autoresizesSubviews="NO" verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="539">
+                                <rect key="frame" x="0.0" y="42" width="585" height="5"/>
+                            </box>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="91" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="125" secondAttribute="leading" constant="20" symbolic="YES" id="0Ca-ou-5Z5"/>
+                            <constraint firstItem="94" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="125" secondAttribute="leading" constant="20" symbolic="YES" id="0cT-96-29v"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="284" secondAttribute="trailing" constant="20" symbolic="YES" id="2Bn-iF-vH9"/>
+                            <constraint firstItem="51" firstAttribute="firstBaseline" secondItem="10" secondAttribute="firstBaseline" id="2M7-AG-CS8"/>
+                            <constraint firstItem="539" firstAttribute="top" secondItem="268" secondAttribute="bottom" constant="8" symbolic="YES" id="3SW-g7-xgg"/>
+                            <constraint firstItem="79" firstAttribute="leading" secondItem="54" secondAttribute="trailing" constant="12" symbolic="YES" id="4NJ-jc-Pe1"/>
+                            <constraint firstAttribute="trailing" secondItem="539" secondAttribute="trailing" id="6Ju-DD-K2g"/>
+                            <constraint firstItem="79" firstAttribute="firstBaseline" secondItem="10" secondAttribute="firstBaseline" id="6iK-1g-6Rt"/>
+                            <constraint firstItem="284" firstAttribute="top" secondItem="125" secondAttribute="top" constant="20" symbolic="YES" id="7JF-il-mFg"/>
+                            <constraint firstItem="87" firstAttribute="top" secondItem="284" secondAttribute="bottom" constant="8" symbolic="YES" id="8Fm-6j-reb"/>
+                            <constraint firstAttribute="trailing" secondItem="93" secondAttribute="trailing" constant="20" symbolic="YES" id="8Kc-Ms-Ufz"/>
+                            <constraint firstAttribute="trailing" secondItem="268" secondAttribute="trailing" constant="20" symbolic="YES" id="AG9-gq-J7g"/>
+                            <constraint firstItem="539" firstAttribute="leading" secondItem="125" secondAttribute="leading" id="B1p-pJ-FKh"/>
+                            <constraint firstItem="92" firstAttribute="leading" secondItem="207" secondAttribute="trailing" constant="8" symbolic="YES" id="DEB-1r-Tuk"/>
+                            <constraint firstItem="246" firstAttribute="leading" secondItem="10" secondAttribute="trailing" constant="12" symbolic="YES" id="DNY-gS-Y8Z"/>
+                            <constraint firstItem="210" firstAttribute="top" secondItem="207" secondAttribute="bottom" constant="8" symbolic="YES" id="Ewq-vx-BYU"/>
+                            <constraint firstItem="268" firstAttribute="top" secondItem="264" secondAttribute="top" id="GiI-FV-6VN"/>
+                            <constraint firstItem="10" firstAttribute="firstBaseline" secondItem="43" secondAttribute="firstBaseline" id="GsC-sx-dHU"/>
+                            <constraint firstItem="207" firstAttribute="leading" secondItem="91" secondAttribute="trailing" constant="8" symbolic="YES" id="HUX-fU-6i7"/>
+                            <constraint firstItem="246" firstAttribute="firstBaseline" secondItem="10" secondAttribute="firstBaseline" id="I4v-rR-N6p"/>
+                            <constraint firstItem="87" firstAttribute="firstBaseline" secondItem="88" secondAttribute="firstBaseline" id="JhC-3q-0e1"/>
+                            <constraint firstItem="10" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="43" secondAttribute="trailing" constant="20" id="KaA-vr-6GT"/>
+                            <constraint firstAttribute="bottom" secondItem="51" secondAttribute="bottom" constant="12" id="Kh4-7e-aKs"/>
+                            <constraint firstItem="88" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="125" secondAttribute="leading" constant="20" symbolic="YES" id="L6j-Vx-mMu"/>
+                            <constraint firstItem="268" firstAttribute="top" secondItem="210" secondAttribute="bottom" constant="8" symbolic="YES" id="Mrb-R6-KAB"/>
+                            <constraint firstItem="207" firstAttribute="top" secondItem="87" secondAttribute="bottom" constant="8" symbolic="YES" id="O0k-F8-FBt"/>
+                            <constraint firstItem="284" firstAttribute="firstBaseline" secondItem="292" secondAttribute="firstBaseline" id="PPG-CL-zuK"/>
+                            <constraint firstAttribute="trailing" secondItem="92" secondAttribute="trailing" constant="20" symbolic="YES" id="VKl-M1-PGo"/>
+                            <constraint firstItem="210" firstAttribute="trailing" secondItem="207" secondAttribute="trailing" id="VRA-XV-0Fq"/>
+                            <constraint firstItem="87" firstAttribute="leading" secondItem="88" secondAttribute="trailing" constant="8" symbolic="YES" id="acY-kG-sMd"/>
+                            <constraint firstItem="210" firstAttribute="leading" secondItem="94" secondAttribute="trailing" constant="8" symbolic="YES" id="bNy-CG-d8U"/>
+                            <constraint firstItem="264" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="125" secondAttribute="leading" constant="20" symbolic="YES" id="cNV-aL-5Lv"/>
+                            <constraint firstItem="94" firstAttribute="leading" secondItem="125" secondAttribute="leading" priority="249" constant="20" symbolic="YES" id="d71-fe-Va6"/>
+                            <constraint firstItem="210" firstAttribute="leading" secondItem="284" secondAttribute="leading" id="fNN-JD-zJU"/>
+                            <constraint firstItem="54" firstAttribute="firstBaseline" secondItem="10" secondAttribute="firstBaseline" id="g6t-sJ-90U"/>
+                            <constraint firstItem="54" firstAttribute="leading" secondItem="246" secondAttribute="trailing" constant="12" symbolic="YES" id="gXq-nx-RWI"/>
+                            <constraint firstItem="87" firstAttribute="trailing" secondItem="284" secondAttribute="trailing" id="ge5-fh-L1c"/>
+                            <constraint firstItem="207" firstAttribute="firstBaseline" secondItem="91" secondAttribute="firstBaseline" id="gxm-AH-8bl"/>
+                            <constraint firstItem="207" firstAttribute="leading" secondItem="284" secondAttribute="leading" id="i4E-rt-GvN"/>
+                            <constraint firstItem="210" firstAttribute="firstBaseline" secondItem="94" secondAttribute="firstBaseline" id="jDn-74-8Wf"/>
+                            <constraint firstAttribute="trailing" secondItem="51" secondAttribute="trailing" constant="20" symbolic="YES" id="kMG-dZ-9cR"/>
+                            <constraint firstItem="292" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="125" secondAttribute="leading" constant="20" symbolic="YES" id="lXE-Mi-dEy"/>
+                            <constraint firstItem="87" firstAttribute="leading" secondItem="284" secondAttribute="leading" id="mP6-fu-sol"/>
+                            <constraint firstItem="92" firstAttribute="firstBaseline" secondItem="207" secondAttribute="firstBaseline" id="n8s-NZ-kqb"/>
+                            <constraint firstItem="51" firstAttribute="leading" secondItem="79" secondAttribute="trailing" constant="12" symbolic="YES" id="nQO-qE-NwV"/>
+                            <constraint firstItem="268" firstAttribute="leading" secondItem="264" secondAttribute="trailing" constant="8" symbolic="YES" id="niB-4l-pNQ"/>
+                            <constraint firstItem="51" firstAttribute="top" secondItem="539" secondAttribute="bottom" constant="12" id="ud2-GA-wuD"/>
+                            <constraint firstItem="93" firstAttribute="firstBaseline" secondItem="210" secondAttribute="firstBaseline" id="uw7-Sb-Npf"/>
+                            <constraint firstItem="284" firstAttribute="leading" secondItem="292" secondAttribute="trailing" constant="8" symbolic="YES" id="vaG-Y3-qDz"/>
+                            <constraint firstItem="43" firstAttribute="leading" secondItem="125" secondAttribute="leading" constant="20" symbolic="YES" id="vmK-wS-1IA"/>
+                            <constraint firstItem="93" firstAttribute="leading" secondItem="210" secondAttribute="trailing" constant="8" symbolic="YES" id="wcm-Un-pbp"/>
+                            <constraint firstItem="268" firstAttribute="bottom" secondItem="264" secondAttribute="bottom" id="yfR-ae-iOg"/>
+                        </constraints>
+                    </customView>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="81" secondAttribute="trailing" id="CpD-cX-F80"/>
+                    <constraint firstItem="81" firstAttribute="top" secondItem="125" secondAttribute="bottom" id="Juj-FO-gTn"/>
+                    <constraint firstAttribute="trailing" secondItem="125" secondAttribute="trailing" id="Ryq-58-l1X"/>
+                    <constraint firstItem="125" firstAttribute="top" secondItem="6" secondAttribute="top" id="TTV-C6-Fdz"/>
+                    <constraint firstItem="81" firstAttribute="leading" secondItem="6" secondAttribute="leading" id="UIq-Js-W8J"/>
+                    <constraint firstItem="125" firstAttribute="leading" secondItem="6" secondAttribute="leading" id="aS3-Zn-w95"/>
+                    <constraint firstAttribute="bottom" secondItem="81" secondAttribute="bottom" id="coi-fb-sVp"/>
+                </constraints>
+            </view>
+            <contentBorderThickness minY="22"/>
+            <connections>
+                <outlet property="delegate" destination="-2" id="39"/>
+                <outlet property="initialFirstResponder" destination="87" id="206"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="147"/>
+        </window>
+        <objectController id="376" userLabel="Object Controller">
+            <declaredKeys>
+                <string>operation</string>
+                <string>field</string>
+                <string>findString</string>
+                <string>replaceString</string>
+                <string>replaceAsMacro</string>
+                <string>searchSelection</string>
+                <string>ignoreCase</string>
+                <string>wrapAround</string>
+                <string>searchType</string>
+                <string>searchScope</string>
+                <string>findHistory</string>
+                <string>findAsMacro</string>
+                <string>shouldSetWhenEmpty</string>
+                <string>replaceHistory</string>
+                <string>replaceAllTooltip</string>
+                <string>replaceLabel</string>
+            </declaredKeys>
+            <connections>
+                <binding destination="-2" name="contentObject" keyPath="self" id="379"/>
+            </connections>
+        </objectController>
+    </objects>
+</document>

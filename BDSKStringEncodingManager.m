@@ -1,0 +1,435 @@
+//
+//  BDSKStringEncodingManager.m
+//  BibDesk
+//
+//  Created by Adam Maxwell on 03/01/05.
+/*
+ This software is Copyright (c) 2005
+ Adam Maxwell. All rights reserved.
+
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+
+ - Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+ - Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+ - Neither the name of Adam Maxwell nor the names of any
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+ "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+ LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+ A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+ OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+ SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+ LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#import "BDSKStringEncodingManager.h"
+#import "BDSKControlTableCellView.h"
+#import "BDSKStringConstants.h"
+#import "NSString_BDSKExtensions.h"
+
+// this one isn't declared in CFStringEncodingExt.h or CFString.h
+enum {
+    kBDStringEncodingMacKeyboardSymbol = 0x29
+};
+
+#pragma mark -
+
+@implementation BDSKEncodingPopUpButtonCell
+@end
+
+#pragma mark -
+
+@interface BDSKEncodingPopUpButton ()
+- (void)chooseItem:(id)sender;
+- (void)handleEncodingsListChanged:(NSNotification *)notification;
+@end
+
+@implementation BDSKEncodingPopUpButton
+
+@dynamic encoding;
+
++ (Class)cellClass{
+    return [BDSKEncodingPopUpButtonCell class];
+}
+
+- (instancetype)initWithFrame:(NSRect)frameRect pullsDown:(BOOL)flag {
+    self = [super initWithFrame:frameRect pullsDown:flag];
+    if (self) {
+        [self setAutoenablesItems:NO];
+        
+        [super setAction:@selector(chooseItem:)];
+        [super setTarget:self];
+        
+        lastSelectedEncoding = [BDSKStringEncodingManager defaultEncoding];
+        
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleEncodingsListChanged:) name:BDSKEncodingsListChangedNotification object:nil];
+	}
+	return self;
+}
+
+- (instancetype)initWithCoder:(NSCoder *)coder{
+    self = [super initWithCoder:coder];
+    if (self) {
+		if ([[self cell] isKindOfClass:[[self class] cellClass]] == NO) {
+            BDSKASSERT_NOT_REACHED("BDSKEncodingPopUpButton has wrong cell");
+            BDSKEncodingPopUpButtonCell *newCell = [[[[self class] cellClass] alloc] init];
+            [newCell setAction:[[self cell] action]];
+            [newCell setTarget:[[self cell] target]];
+            [newCell setControlSize:[[self cell] controlSize]];
+            [newCell setFont:[[self cell] font]];
+            [self setCell:newCell];
+        }
+
+        [self setAutoenablesItems:NO];
+        
+        if ([self action])
+            realAction = [self action];
+        if ([self target])
+            realTarget = [self target];
+        [super setAction:@selector(chooseItem:)];
+        [super setTarget:self];
+        
+        lastSelectedEncoding = [BDSKStringEncodingManager defaultEncoding];
+        
+        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleEncodingsListChanged:) name:BDSKEncodingsListChangedNotification object:nil];
+    }
+    return self;
+}
+
+- (void)setAction:(SEL)action {
+    realAction = action;
+}
+
+- (void)setTarget:(id)target {
+    realTarget = target;
+}
+
+- (void)chooseItem:(id)sender {
+    if ([self selectedTag] == BDSKNoStringEncoding) {
+        if ([self indexOfSelectedItem] + 1 == [self numberOfItems])
+            [[BDSKStringEncodingManager sharedEncodingManager] showWindow:sender];
+        [self selectItemWithTag:lastSelectedEncoding];
+    } else {
+        lastSelectedEncoding = [self selectedTag];
+        [self sendAction:realAction to:realTarget];
+    }
+}
+
+// This method initializes the popup with list of encodings; it also sets up the selected encoding as indicated and if includeDefaultItem is YES, includes an initial item for selecting "Automatic" choice.  These non-encoding items all have BDSKNoStringEncoding as their tags. Otherwise the tags are set to the NSStringEncoding value for the encoding.
+- (void)setupEncodings {
+    NSArray *encs = [[BDSKStringEncodingManager sharedEncodingManager] enabledEncodings];
+    NSUInteger itemToSelect = 0;
+    
+    // Put the encodings in the popup
+    [self removeAllItems];
+    
+    // Make sure the initial selected encoding appears in the list
+    if (NO == [encs containsObject:[NSNumber numberWithUnsignedInteger:lastSelectedEncoding]])
+        encs = [encs arrayByAddingObject:[NSNumber numberWithUnsignedInteger:lastSelectedEncoding]];
+    
+    // Fill with encodings
+    for (NSNumber *encNumber in encs) {
+        NSStringEncoding enc = [encNumber unsignedIntegerValue];
+        [self addItemWithTitle:enc != BDSKNoStringEncoding ? [NSString localizedNameOfStringEncoding:enc] : @""];
+        [[self lastItem] setTag:enc];
+        [[self lastItem] setEnabled:YES];
+        if (enc == lastSelectedEncoding) itemToSelect = [self numberOfItems] - 1;
+    }
+    
+    // Add an optional separator and "customize" item at end
+    if ([self numberOfItems] > 0) {
+        [[self menu] addItem:[NSMenuItem separatorItem]];
+        [[self lastItem] setTag:BDSKNoStringEncoding];
+    }
+    [self addItemWithTitle:[NSLocalizedString(@"Customize Encodings List", @"Encoding popup entry for bringing up the Customize Encodings List panel") stringByAppendingEllipsis]];
+    [[self lastItem] setTag:BDSKNoStringEncoding];
+    
+    [self selectItemAtIndex:itemToSelect];
+}
+
+- (NSStringEncoding)encoding {
+    return [[self selectedItem] tag];
+}
+
+- (void)setEncoding:(NSStringEncoding)encoding {
+    lastSelectedEncoding = encoding;
+    [self setupEncodings];
+}
+
+// Update contents based on encodings list customization
+- (void)handleEncodingsListChanged:(NSNotification *)notification {
+    [self setupEncodings];
+}
+
+@end
+
+#pragma mark -
+
+@implementation BDSKStringEncodingManager
+
+@synthesize tableView;
+@dynamic enabledEncodings;
+
+static BDSKStringEncodingManager *sharedEncodingManager = nil;
+
++ (BDSKStringEncodingManager *)sharedEncodingManager{
+    if (sharedEncodingManager == nil)
+        sharedEncodingManager = [[self alloc] init];
+    return sharedEncodingManager;
+}
+
++ (NSStringEncoding)defaultEncoding;
+{
+    return [[NSUserDefaults standardUserDefaults] integerForKey:BDSKDefaultStringEncodingKey];
+}
+
+- (instancetype)init{
+    BDSKPRECONDITION(sharedEncodingManager == nil);
+    self = [super init];
+    return self;
+}
+
+- (NSString *)windowNibName {
+    return @"SelectEncodingsPanel";
+}
+
+- (void)windowDidLoad {
+    [super windowDidLoad];
+    
+    // This should work when open panel is up
+    [(NSPanel *)[self window] setWorksWhenModal:YES];	
+    [[self window] setLevel:NSModalPanelWindowLevel];
+    
+    [tableView sizeToFit];
+    [tableView reloadData];
+    [tableView scrollRowToVisible:0];
+}
+
+// Because we want the encoding list to be modifiable even when a modal panel (such as the open panel) is up, we indicate that both the encodings list panel and the target work when modal. (See showPanel: below for the former...)
+// CMH: this method seems to be undocumented, it is only documented for NSWindow, not for targets or whatever
+- (BOOL)worksWhenModal{
+    return YES;
+}
+
+#pragma mark -
+
+// Improve grouping as for some encodings CFStringGetMostCompatibleMacStringEncoding returns kCFStringEncodingInvalidId 
+static CFStringEncoding BDStringGetMostCompatibleMacStringEncoding(CFStringEncoding encoding) {
+    switch (encoding) {
+        case kCFStringEncodingISOLatin6:
+        case kCFStringEncodingISOLatin8:
+        case kCFStringEncodingNonLossyASCII:
+        case kCFStringEncodingEBCDIC_CP037:
+            return kCFStringEncodingMacRoman;
+        case kCFStringEncodingISOLatin10:
+            return kCFStringEncodingMacCentralEurRoman;
+        case kCFStringEncodingShiftJIS_X0213_00:
+            return kCFStringEncodingMacJapanese;
+        case kCFStringEncodingBig5_HKSCS_1999:
+        case kCFStringEncodingBig5_E:
+            return kCFStringEncodingMacChineseTrad;
+        case kCFStringEncodingGB_18030_2000:
+            return kCFStringEncodingMacChineseSimp;
+        case kCFStringEncodingKOI8_U:
+            return kCFStringEncodingMacCyrillic;
+        default:
+            return CFStringGetMostCompatibleMacStringEncoding(encoding);
+    }
+}
+
+// Sort using the equivalent Mac encoding as the major key. Secondary key is the actual encoding value, which works well enough. We treat Unicode encodings as special case, putting them at top of the list.
+static int encodingCompare(const void *firstPtr, const void *secondPtr) {
+    CFStringEncoding first = *(CFStringEncoding *)firstPtr;
+    CFStringEncoding second = *(CFStringEncoding *)secondPtr;
+    CFStringEncoding macEncodingForFirst = BDStringGetMostCompatibleMacStringEncoding(first);
+    CFStringEncoding macEncodingForSecond = BDStringGetMostCompatibleMacStringEncoding(second);
+    if (first == second)
+        return 0;	// Should really never happen
+    if (macEncodingForFirst == kCFStringEncodingUnicode || macEncodingForSecond == kCFStringEncodingUnicode) {
+        if (macEncodingForSecond == macEncodingForFirst)
+            return (first > second) ? 1 : -1;	// Both Unicode; compare second order
+        return (macEncodingForFirst == kCFStringEncodingUnicode) ? -1 : 1;	// First is Unicode
+    }
+    if ((macEncodingForFirst > macEncodingForSecond) || ((macEncodingForFirst == macEncodingForSecond) && (first > second)))
+        return 1;
+    return -1;
+}
+
+// Return a sorted list of all available string encodings.
++ (NSArray *)allAvailableStringEncodings {
+    static NSMutableArray *allEncodings = nil;
+    if (allEncodings == nil) {	// Build list of encodings, sorted, and including only those with human readable names
+        const CFStringEncoding *cfEncodings = CFStringGetListOfAvailableEncodings();
+        CFStringEncoding *tmp;
+        NSInteger cnt, num = 0;
+        while (cfEncodings[num] != kCFStringEncodingInvalidId) num++;	// Count
+        tmp = malloc(sizeof(CFStringEncoding) * num);
+        memcpy(tmp, cfEncodings, sizeof(CFStringEncoding) * num);	// Copy the list
+        qsort(tmp, num, sizeof(CFStringEncoding), encodingCompare);	// Sort it
+        allEncodings = [[NSMutableArray alloc] init];			// Now put it in an NSArray
+        for (cnt = 0; cnt < num; cnt++) {
+            CFStringEncoding cfEncoding = tmp[cnt];
+            NSStringEncoding nsEncoding = CFStringConvertEncodingToNSStringEncoding(cfEncoding);
+            if (nsEncoding != BDSKNoStringEncoding && [NSString localizedNameOfStringEncoding:nsEncoding] && cfEncoding != kCFStringEncodingMacSymbol && cfEncoding != kCFStringEncodingMacDingbats && cfEncoding != kBDStringEncodingMacKeyboardSymbol)
+                [allEncodings addObject:[NSNumber numberWithUnsignedInteger:nsEncoding]];
+        }
+        free(tmp);
+    }
+    return allEncodings;
+}
+
+// Returns the actual enabled list of encodings.
+- (NSArray *)enabledEncodings {
+    // see CFStringEncodingExt.h for CF encodings
+    static const NSInteger defaultStringEncodings[] = {
+        kCFStringEncodingUTF8, kCFStringEncodingMacRoman, kCFStringEncodingWindowsLatin1, kCFStringEncodingASCII, kCFStringEncodingMacJapanese, kCFStringEncodingShiftJIS, kCFStringEncodingMacChineseTrad, kCFStringEncodingMacKorean, kCFStringEncodingMacChineseSimp, kCFStringEncodingGB_18030_2000, -1
+    };
+    if (encodings == nil) {
+        NSMutableArray *encs = [[[NSUserDefaults standardUserDefaults] arrayForKey:BDSKStringEncodingsKey] mutableCopy];
+        if ([encs count] == 0) {
+            NSStringEncoding defaultEncoding = [NSString defaultCStringEncoding];
+            NSStringEncoding encoding;
+            BOOL hasDefault = NO;
+            NSInteger cnt = 0;
+            if (encs == nil)
+                encs = [[NSMutableArray alloc] init];
+            while (defaultStringEncodings[cnt] != -1) {
+                if ((encoding = CFStringConvertEncodingToNSStringEncoding(defaultStringEncodings[cnt++])) != kCFStringEncodingInvalidId) {
+                    [encs addObject:[NSNumber numberWithUnsignedInteger:encoding]];
+                    if (encoding == defaultEncoding) hasDefault = YES;
+                }
+            }
+            if (hasDefault == NO)
+                [encs addObject:[NSNumber numberWithUnsignedInteger:defaultEncoding]];
+        }
+        encodings = encs;
+    }
+    return encodings;
+}
+
+// Should be called after any customization to the encodings list. Writes the new list out to defaults; updates the UI; also posts notification to get all encoding popups to update.
+- (void)noteEncodingListChange:(BOOL)writeDefault updateList:(BOOL)updateList postNotification:(BOOL)post {
+    if (writeDefault) [[NSUserDefaults standardUserDefaults] setObject:encodings forKey:BDSKStringEncodingsKey];
+
+    if (updateList) {
+        NSInteger cnt, numEncodings = [tableView numberOfRows];
+        for (cnt = 0; cnt < numEncodings; cnt++) {
+            NSButton *button = (NSButton *)[[tableView viewAtColumn:0 row:cnt makeIfNecessary:NO] control];
+            [button setState:[encodings containsObject:[NSNumber numberWithUnsignedInteger:[button tag]]] ? NSControlStateValueOn : NSControlStateValueOff];
+        }
+    }
+
+    if (post) [[NSNotificationCenter defaultCenter] postNotificationName:BDSKEncodingsListChangedNotification object:nil];
+}
+
+#pragma mark Action methods
+
+- (IBAction)encodingListChanged:(id)sender {
+    NSMutableArray *encs = nil;
+    NSNumber *enc = [NSNumber numberWithUnsignedInteger:(NSUInteger)[sender tag]];
+    
+    if ([sender state] == NSControlStateValueOff) {
+        encs = [encodings mutableCopy];
+        [encs removeObject:enc];
+    } else {
+        encs = [[NSMutableArray alloc] init];
+        for (NSNumber *number in [[self class] allAvailableStringEncodings]) {
+            if ([encodings containsObject:number] || [number isEqualToNumber:enc])
+                [encs addObject:number];
+        }
+    }
+    
+    encodings = encs;
+
+    [self noteEncodingListChange:YES updateList:NO postNotification:YES];
+}
+
+- (IBAction)clearAll:(id)sender {
+    encodings = @[];				// Empty encodings list
+    [self noteEncodingListChange:YES updateList:YES postNotification:YES];
+}
+
+- (IBAction)selectAll:(id)sender {
+    encodings = [[self class] allAvailableStringEncodings];	// All encodings
+    [self noteEncodingListChange:YES updateList:YES postNotification:YES];
+}
+
+- (IBAction)revertToDefault:(id)sender {
+    encodings = nil;
+    [[NSUserDefaults standardUserDefaults] setObject:[[[NSUserDefaultsController sharedUserDefaultsController] initialValues] objectForKey:BDSKStringEncodingsKey] forKey:BDSKStringEncodingsKey];
+    (void)[self enabledEncodings];					// Regenerate default list
+    [self noteEncodingListChange:NO updateList:YES postNotification:YES];
+}
+
+#pragma mark NSTableView datasource and delegate
+
+- (NSInteger)numberOfRowsInTableView:(NSTableView *)tv {
+    return [[[self class] allAvailableStringEncodings] count];
+}
+
+- (NSView *)tableView:(NSTableView *)tv viewForTableColumn:(NSTableColumn *)tableColumn row:(NSInteger)row {
+    BDSKControlTableCellView *view = [tv makeViewWithIdentifier:[tableColumn identifier] owner:self];
+    NSStringEncoding enc = [[[[self class] allAvailableStringEncodings] objectAtIndex:row] unsignedIntegerValue];
+    NSButton *button = (NSButton *)[view control];
+    [button setTag:enc];
+    [button setTitle:[NSString localizedNameOfStringEncoding:enc]];
+    [button setState:[encodings containsObject:[NSNumber numberWithUnsignedInteger:enc]] ? NSControlStateValueOn : NSControlStateValueOff];
+    return view;
+}
+
+@end
+
+/*
+        Based on: EncodingManager.m
+        Copyright (c) 2002-2005 by Apple Computer, Inc., all rights reserved.
+        Author: Ali Ozer
+        
+        Helper class providing additional functionality for character encodings.
+        This file also defines EncodingPopUpButtonCell and EncodingPopUpButton classes.
+*/
+/*
+ IMPORTANT:  This Apple software is supplied to you by Apple Computer, Inc. ("Apple") in
+ consideration of your agreement to the following terms, and your use, installation,
+ modification or redistribution of this Apple software constitutes acceptance of these
+ terms.  If you do not agree with these terms, please do not use, install, modify or
+ redistribute this Apple software.
+
+ In consideration of your agreement to abide by the following terms, and subject to these
+ terms, Apple grants you a personal, non-exclusive license, under Apple's copyrights in
+ this original Apple software (the "Apple Software"), to use, reproduce, modify and
+ redistribute the Apple Software, with or without modifications, in source and/or binary
+ forms; provided that if you redistribute the Apple Software in its entirety and without
+ modifications, you must retain this notice and the following text and disclaimers in all
+ such redistributions of the Apple Software.  Neither the name, trademarks, service marks
+ or logos of Apple Computer, Inc. may be used to endorse or promote products derived from
+ the Apple Software without specific prior written permission from Apple. Except as expressly
+ stated in this notice, no other rights or licenses, express or implied, are granted by Apple
+ herein, including but not limited to any patent rights that may be infringed by your
+ derivative works or by other works in which the Apple Software may be incorporated.
+
+ The Apple Software is provided by Apple on an "AS IS" basis.  APPLE MAKES NO WARRANTIES,
+ EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF NON-INFRINGEMENT,
+ MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, REGARDING THE APPLE SOFTWARE OR ITS
+ USE AND OPERATION ALONE OR IN COMBINATION WITH YOUR PRODUCTS.
+
+ IN NO EVENT SHALL APPLE BE LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL
+ DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
+ OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) ARISING IN ANY WAY OUT OF THE USE,
+ REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF THE APPLE SOFTWARE, HOWEVER CAUSED AND
+ WHETHER UNDER THEORY OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR
+ OTHERWISE, EVEN IF APPLE HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/

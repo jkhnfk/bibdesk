@@ -1,0 +1,4 @@
+#include "QuickLook-BibDesk-Common.xcconfig"
+
+ENABLE_TESTABILITY = YES
+COPY_PHASE_STRIP = NO

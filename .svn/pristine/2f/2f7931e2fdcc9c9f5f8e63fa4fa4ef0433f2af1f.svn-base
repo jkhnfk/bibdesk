@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKFilterController">
+            <connections>
+                <outlet property="cancelButton" destination="11" id="R7h-Zs-UkC"/>
+                <outlet property="conditionsView" destination="23" id="82"/>
+                <outlet property="okButton" destination="10" id="cEy-au-7v5"/>
+                <outlet property="widthConstraint" destination="z6V-xm-iY9" id="nKt-PU-WvX"/>
+                <outlet property="window" destination="6" id="25"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window allowsToolTipsWhenApplicationIsInactive="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="6" userLabel="Window">
+            <windowStyleMask key="styleMask" titled="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="50" y="400" width="630" height="190"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <view key="contentView" id="5">
+                <rect key="frame" x="0.0" y="0.0" width="630" height="190"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <scrollView autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="81">
+                        <rect key="frame" x="20" y="60" width="590" height="58"/>
+                        <clipView key="contentView" autoresizesSubviews="NO" drawsBackground="NO" copiesOnScroll="NO" id="vHk-Pm-is4">
+                            <rect key="frame" x="1" y="1" width="588" height="56"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                            <subviews>
+                                <customView translatesAutoresizingMaskIntoConstraints="NO" id="23" customClass="BDSKFlippedView">
+                                    <rect key="frame" x="0.0" y="0.0" width="582" height="56"/>
+                                </customView>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="23" firstAttribute="leading" secondItem="vHk-Pm-is4" secondAttribute="leading" id="a1p-vt-1wp"/>
+                                <constraint firstItem="23" firstAttribute="top" secondItem="vHk-Pm-is4" secondAttribute="top" id="nlW-hO-ZhK"/>
+                            </constraints>
+                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                        </clipView>
+                        <constraints>
+                            <constraint firstAttribute="height" relation="lessThanOrEqual" constant="282" id="AHk-Yz-ReG"/>
+                            <constraint firstAttribute="height" secondItem="23" secondAttribute="height" priority="750" constant="2" id="JR1-2s-V4f"/>
+                            <constraint firstAttribute="width" secondItem="23" secondAttribute="width" constant="8" id="z6V-xm-iY9"/>
+                        </constraints>
+                        <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="0.013333329999999999" controlSize="small" horizontal="YES" id="96">
+                            <rect key="frame" x="-100" y="-100" width="606" height="11"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                        <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" controlSize="small" horizontal="NO" id="95">
+                            <rect key="frame" x="565" y="1" width="14" height="56"/>
+                            <autoresizingMask key="autoresizingMask"/>
+                        </scroller>
+                    </scrollView>
+                    <button verticalHuggingPriority="750" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="10">
+                        <rect key="frame" x="541" y="13" width="76" height="32"/>
+                        <buttonCell key="cell" type="push" title="OK" bezelStyle="rounded" alignment="center" borderStyle="border" tag="1" inset="2" id="89">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="dismiss:" target="-2" id="84"/>
+                        </connections>
+                    </button>
+                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="11">
+                        <rect key="frame" x="467" y="13" width="76" height="32"/>
+                        <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="90">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent" base64-UTF8="YES">
+Gw
+</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="dismiss:" target="-2" id="83"/>
+                        </connections>
+                    </button>
+                    <popUpButton horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="55">
+                        <rect key="frame" x="63" y="122" width="61" height="25"/>
+                        <popUpButtonCell key="cell" type="push" title="all" bezelStyle="rounded" alignment="left" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" inset="2" selectedItem="53" id="91">
+                            <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="menu"/>
+                            <menu key="menu" id="54">
+                                <items>
+                                    <menuItem title="all" state="on" id="53"/>
+                                    <menuItem title="any" tag="1" id="52"/>
+                                </items>
+                            </menu>
+                        </popUpButtonCell>
+                        <connections>
+                            <accessibilityConnection property="title" destination="78" id="87"/>
+                            <binding destination="-2" name="selectedTag" keyPath="conjunction" id="85"/>
+                            <binding destination="-2" name="hidden" keyPath="hasMultipleConditions" id="Re1-vX-EXR">
+                                <dictionary key="options">
+                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                </dictionary>
+                            </binding>
+                        </connections>
+                    </popUpButton>
+                    <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="57">
+                        <rect key="frame" x="126" y="129" width="168" height="16"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="of the following conditions:" id="92">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                        <connections>
+                            <binding destination="-2" name="hidden" keyPath="hasMultipleConditions" id="m03-gf-W6F">
+                                <dictionary key="options">
+                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                </dictionary>
+                            </binding>
+                        </connections>
+                    </textField>
+                    <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="78">
+                        <rect key="frame" x="18" y="129" width="42" height="16"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Match" id="93">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                        <connections>
+                            <binding destination="-2" name="hidden" keyPath="hasMultipleConditions" id="8cT-dE-nEW">
+                                <dictionary key="options">
+                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                </dictionary>
+                            </binding>
+                        </connections>
+                    </textField>
+                    <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Oh1-Yd-YN3">
+                        <rect key="frame" x="18" y="129" width="187" height="16"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Match the following condition:" id="rVM-jM-6Yw">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                        <connections>
+                            <binding destination="-2" name="hidden" keyPath="hasMultipleConditions" id="DTt-2o-2dC"/>
+                        </connections>
+                    </textField>
+                    <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="86">
+                        <rect key="frame" x="18" y="154" width="144" height="16"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Smart Group Settings" id="94">
+                            <font key="font" metaFont="systemBold"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="55" firstAttribute="top" secondItem="86" secondAttribute="bottom" constant="8" symbolic="YES" id="2lZ-JR-zhn"/>
+                    <constraint firstItem="81" firstAttribute="leading" secondItem="86" secondAttribute="leading" id="5L1-xg-Srp"/>
+                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="86" secondAttribute="trailing" constant="20" symbolic="YES" id="8jS-aO-ZuA"/>
+                    <constraint firstItem="86" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="ABn-81-UNc"/>
+                    <constraint firstItem="57" firstAttribute="leading" secondItem="55" secondAttribute="trailing" constant="8" symbolic="YES" id="Ect-4V-fTA"/>
+                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Oh1-Yd-YN3" secondAttribute="trailing" constant="20" symbolic="YES" id="Gkx-Ik-Wgl"/>
+                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="57" secondAttribute="trailing" constant="20" symbolic="YES" id="PgU-6J-cP2"/>
+                    <constraint firstItem="10" firstAttribute="firstBaseline" secondItem="11" secondAttribute="firstBaseline" id="UaU-4H-BDJ"/>
+                    <constraint firstItem="86" firstAttribute="top" secondItem="5" secondAttribute="top" constant="20" symbolic="YES" id="VTW-XN-zXb"/>
+                    <constraint firstItem="10" firstAttribute="width" secondItem="11" secondAttribute="width" id="Wdh-ae-L2X"/>
+                    <constraint firstItem="11" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="Wq6-R5-9zC"/>
+                    <constraint firstItem="Oh1-Yd-YN3" firstAttribute="firstBaseline" secondItem="78" secondAttribute="firstBaseline" id="WqK-MA-tvz"/>
+                    <constraint firstAttribute="bottom" secondItem="10" secondAttribute="bottom" constant="20" symbolic="YES" id="bQf-0s-X0j"/>
+                    <constraint firstItem="55" firstAttribute="firstBaseline" secondItem="78" secondAttribute="firstBaseline" id="cXe-1v-1Ik"/>
+                    <constraint firstItem="10" firstAttribute="trailing" secondItem="81" secondAttribute="trailing" id="d4n-DI-XaP"/>
+                    <constraint firstItem="55" firstAttribute="leading" secondItem="78" secondAttribute="trailing" constant="8" symbolic="YES" id="dfD-Ky-kRW"/>
+                    <constraint firstItem="Oh1-Yd-YN3" firstAttribute="leading" secondItem="86" secondAttribute="leading" id="fTV-ED-yLv"/>
+                    <constraint firstItem="78" firstAttribute="leading" secondItem="86" secondAttribute="leading" id="kc4-sx-gbT"/>
+                    <constraint firstItem="10" firstAttribute="top" secondItem="81" secondAttribute="bottom" constant="20" symbolic="YES" id="ly0-rk-YA4"/>
+                    <constraint firstItem="81" firstAttribute="top" secondItem="55" secondAttribute="bottom" constant="8" symbolic="YES" id="oAP-Tz-imR"/>
+                    <constraint firstAttribute="trailing" secondItem="10" secondAttribute="trailing" constant="20" symbolic="YES" id="uew-6M-Gvt"/>
+                    <constraint firstItem="57" firstAttribute="firstBaseline" secondItem="78" secondAttribute="firstBaseline" id="unE-DH-v9O"/>
+                    <constraint firstItem="10" firstAttribute="leading" secondItem="11" secondAttribute="trailing" constant="12" symbolic="YES" id="x9B-1y-p49"/>
+                </constraints>
+            </view>
+            <connections>
+                <outlet property="delegate" destination="-2" id="67"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="147"/>
+        </window>
+    </objects>
+</document>

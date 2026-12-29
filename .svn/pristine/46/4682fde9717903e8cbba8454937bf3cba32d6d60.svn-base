@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<!--Entrez databases-->
+	<dict>
+		<key>database</key>
+		<string>pubmed</string>
+		<key>name</key>
+		<string>PubMed</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>domains</string>
+		<key>name</key>
+		<string>3D Domains</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>cdd</string>
+		<key>name</key>
+		<string>Domains</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>genome</string>
+		<key>name</key>
+		<string>Genome</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>nucleotide</string>
+		<key>name</key>
+		<string>Nucleotide</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>omim</string>
+		<key>name</key>
+		<string>OMIM</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>popset</string>
+		<key>name</key>
+		<string>PopSet</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>protein</string>
+		<key>name</key>
+		<string>Protein</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>geo</string>
+		<key>name</key>
+		<string>ProbeSet</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>structure</string>
+		<key>name</key>
+		<string>Structure</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>snp</string>
+		<key>name</key>
+		<string>SNP</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>taxonomy</string>
+		<key>name</key>
+		<string>Taxonomy</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>unigene</string>
+		<key>name</key>
+		<string>UniGene</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>unists</string>
+		<key>name</key>
+		<string>UniSTS</string>
+		<key>type</key>
+		<string>entrez</string>
+	</dict>
+	<!--Z39.50 servers-->
+	<!--We use IANA charset names for encoding,
+	    since the NSString localized names are not suitable for keys.
+	    An empty resultEncoding will be interpreted as MARC-8.-->
+	<!--Library of Congress z39.50 connection
+	    Canonical test server.-->
+	<dict>
+		<key>database</key>
+		<string>Voyager</string>
+		<key>host</key>
+		<string>z3950.loc.gov</string>
+		<key>name</key>
+		<string>Library of Congress</string>
+		<key>options</key>
+		<dict>
+			<key>recordSyntax</key>
+			<string>US MARC</string>
+			<key>resultEncoding</key>
+			<string>marc-8</string>
+		</dict>
+		<key>port</key>
+		<string>7090</string>
+		<key>type</key>
+		<string>zoom</string>
+	</dict>
+	<!--USC z39.50 connection
+	    This server limits the number of results that can be
+	    returned in a single query, so it's useful for testing.-->
+	<dict>
+		<key>database</key>
+		<string>unicorn</string>
+		<key>host</key>
+		<string>library.usc.edu</string>
+		<key>name</key>
+		<string>University of Southern California</string>
+		<key>options</key>
+		<dict>
+			<key>recordSyntax</key>
+			<string>US MARC</string>
+			<key>resultEncoding</key>
+			<string>marc-8</string>
+		</dict>
+		<key>port</key>
+		<string>2200</string>
+		<key>type</key>
+		<string>zoom</string>
+	</dict>
+	<!--COPAC z39.50 connection */
+	    Shows an alternate syntax and encoding specification.-->
+	<dict>
+		<key>database</key>
+		<string>copac</string>
+		<key>host</key>
+		<string>z3950.copac.ac.uk</string>
+		<key>name</key>
+		<string>COPAC</string>
+		<key>options</key>
+		<dict>
+			<key>recordSyntax</key>
+			<string>MODS</string>
+			<key>resultEncoding</key>
+			<string>utf-8</string>
+		</dict>
+		<key>port</key>
+		<string>2100</string>
+		<key>type</key>
+		<string>zoom</string>
+	</dict>
+	<!--DS z39.50 connection
+	    Bastard DC XML output that's missing any XML header.
+	    http://adsabs.harvard.edu/abs_doc/ads_server.html-->
+	<dict>
+		<key>database</key>
+		<string>AST</string>
+		<key>host</key>
+		<string>z3950.adsabs.harvard.edu</string>
+		<key>name</key>
+		<string>ADS Astronomy</string>
+		<key>options</key>
+		<dict>
+			<key>recordSyntax</key>
+			<string>DC XML</string>
+			<key>resultEncoding</key>
+			<string>utf-8</string>
+		</dict>
+		<key>port</key>
+		<string>210</string>
+		<key>type</key>
+		<string>zoom</string>
+	</dict>
+	<!--University of Basel z39.50 connection
+	    Example of a UTF-8 server which accepts diacritics
+	    in search strings.-->
+	<dict>
+		<key>database</key>
+		<string>IDS_UTF</string>
+		<key>host</key>
+		<string>aleph.unibas.ch</string>
+		<key>name</key>
+		<string>UB Basel</string>
+		<key>options</key>
+		<dict>
+			<key>recordSyntax</key>
+			<string>US MARC</string>
+			<key>resultEncoding</key>
+			<string>utf-8</string>
+		</dict>
+		<key>port</key>
+		<string>9909</string>
+		<key>type</key>
+		<string>zoom</string>
+	</dict>
+	<!--Columbia University
+	    Illustrates the use of a customized query config string.
+	    Note that the query config lines are separated by \n and
+	    there must be no leading space in the first line.-->
+	<dict>
+		<key>database</key>
+		<string>voyager</string>
+		<key>host</key>
+		<string>clio-db.cc.columbia.edu</string>
+		<key>name</key>
+		<string>Columbia University</string>
+		<key>options</key>
+		<!--config string that maps CCL keys to numeric fields
+		    http://www.loc.gov/z3950/agency/defns/bib1.html
+		    http://www.loc.gov/z3950/agency/bib1.html
+		    http://www.indexdata.com/yaz/doc/tools.tkl#CCL-->
+		<dict>
+			<key>queryConfig</key>
+			<string>term u=1016 t=l,r  s=al
+                            au   u=1003 s=pw 
+                            ti   u=4    s=pw
+                            isbn u=7
+                            issn u=8
+                            cc   u=20
+                            su   u=21   s=pw
+                            date u=30   r=r
+                            dp   u=31   r=r
+                            da   u=32   r=r
+                            la   u=54   s=pw
+                            ab   u=62   s=pw
+                            note u=63   s=pw</string>
+			<key>recordSyntax</key>
+			<string>US MARC</string>
+			<key>removeDiacritics</key>
+			<string>YES</string>
+			<key>resultEncoding</key>
+			<string>marc-8</string>
+		</dict>
+		<key>port</key>
+		<string>7090</string>
+		<key>type</key>
+		<string>zoom</string>
+	</dict>
+	<!--University of Zurich
+	    Illustrates the use of username/password keys and
+	    Unicode characters in an ASCII property list.-->
+	<dict>
+		<key>database</key>
+		<string>IDS_UTF</string>
+		<key>host</key>
+		<string>biblio.unizh.ch</string>
+		<key>name</key>
+		<string>University of Zürich</string>
+		<key>options</key>
+		<dict>
+			<key>password</key>
+			<string>z39</string>
+			<key>recordSyntax</key>
+			<string>US MARC</string>
+			<key>resultEncoding</key>
+			<string>utf-8</string>
+			<key>username</key>
+			<string>z39</string>
+		</dict>
+		<key>port</key>
+		<string>9909</string>
+		<key>type</key>
+		<string>zoom</string>
+	</dict>
+	<!--SRU servers-->
+	<!--Library of Congress SRU server
+	    Canonical test server.-->
+	<dict>
+		<key>database</key>
+		<string>LCDB</string>
+		<key>host</key>
+		<string>lx2.loc.gov</string>
+		<key>name</key>
+		<string>Library of Congress Catalog</string>
+		<key>port</key>
+		<string>210</string>
+		<key>type</key>
+		<string>sru</string>
+	</dict>
+	<!--DBLP servers-->
+	<dict>
+		<key>database</key>
+		<string>Authors</string>
+		<key>name</key>
+		<string>DBLP Authors</string>
+		<key>type</key>
+		<string>dblp</string>
+	</dict>
+	<dict>
+		<key>database</key>
+		<string>Publications</string>
+		<key>name</key>
+		<string>DBLP Publications</string>
+		<key>type</key>
+		<string>dblp</string>
+	</dict>
+</array>
+</plist>

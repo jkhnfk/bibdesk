@@ -1,0 +1,500 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BibPref_AutoFile">
+            <connections>
+                <outlet property="choosePapersFolderLocationButton" destination="32" id="35"/>
+                <outlet property="cleanBracesRadioButton" destination="jUG-kL-7uR" id="1Rd-JH-i85"/>
+                <outlet property="cleanNonASCIIRadioButton" destination="DpM-Jc-67U" id="2B5-2M-IgY"/>
+                <outlet property="cleanNothingRadioButton" destination="iar-Rb-nG5" id="I8M-Gg-C9y"/>
+                <outlet property="cleanTeXRadioButton" destination="RD1-gm-l8h" id="hzr-lP-cem"/>
+                <outlet property="cleanWindowsRadioButton" destination="2QR-2n-IGI" id="zyc-AS-MPB"/>
+                <outlet property="filePapersAutomaticallyCheckButton" destination="23" id="36"/>
+                <outlet property="fixedPapersFolderRadioButton" destination="m7B-Lp-L3I" id="iud-J9-o52"/>
+                <outlet property="formatField" destination="150" id="VHv-uc-lgk"/>
+                <outlet property="formatLowercaseCheckButton" destination="169" id="194"/>
+                <outlet property="formatPresetPopUp" destination="85" id="94"/>
+                <outlet property="formatRepositoryPopUp" destination="170" id="193"/>
+                <outlet property="formatWarningButton" destination="179" id="206"/>
+                <outlet property="papersFolderLocationTextField" destination="102" id="103"/>
+                <outlet property="previewDisplay" destination="82" id="263"/>
+                <outlet property="previewTextField" destination="104" id="105"/>
+                <outlet property="relativePapersFolderRadioButton" destination="XO8-BL-RE7" id="XCV-IJ-xH9"/>
+                <outlet property="view" destination="5" id="327"/>
+                <outlet property="warnOnMoveFolderCheckButton" destination="265" id="268"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="5" userLabel="View">
+            <rect key="frame" x="0.0" y="0.0" width="586" height="541"/>
+            <subviews>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="267">
+                    <rect key="frame" x="18" y="403" width="65" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Warnings" id="375">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button toolTip="Choose to automatically file linked files when all the fields used in the format string are set" translatesAutoresizingMaskIntoConstraints="NO" id="265">
+                    <rect key="frame" x="30" y="378" width="198" height="18"/>
+                    <buttonCell key="cell" type="check" title="Warn before moving a folder" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="374">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.BDSKWarnOnMoveFolderKey" id="yyT-zY-8z6"/>
+                    </connections>
+                </button>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="107">
+                    <rect key="frame" x="18" y="505" width="115" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Auto File Options" id="370">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="106">
+                    <rect key="frame" x="18" y="351" width="114" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Local File Format" id="369">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField toolTip="This is the path that would be generated with the current settings for the item below" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="104">
+                    <rect key="frame" x="52" y="105" width="195" height="21"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" title="/Users/luser/MyGreatPaper.pdf" drawsBackground="YES" id="368">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="78" id="287"/>
+                    </connections>
+                </textField>
+                <textField toolTip="The folder to use for automatically filed papers" horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="102">
+                    <rect key="frame" x="233" y="478" width="248" height="21"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="367">
+                        <customFormatter key="formatter" id="spc-jH-2vQ" customClass="BDSKFolderPathFormatter"/>
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <binding destination="-2" name="enabled" keyPath="hasPapersFolder" id="rAh-xo-uCL"/>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.Path to the papers folder" id="gpu-0h-rjS">
+                            <dictionary key="options">
+                                <string key="NSNullPlaceholder">Use Document Folder</string>
+                            </dictionary>
+                        </binding>
+                        <outlet property="delegate" destination="-2" id="234"/>
+                        <outlet property="nextKeyView" destination="32" id="235"/>
+                    </connections>
+                </textField>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="93">
+                    <rect key="frame" x="30" y="326" width="94" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Preset Format:" id="366">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <popUpButton toolTip="Select a preset format for the relative path to auto filed papers" horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="85">
+                    <rect key="frame" x="127" y="319" width="443" height="25"/>
+                    <popUpButtonCell key="cell" type="push" title="Filename Without Extension + Unique Number + Extension" bezelStyle="rounded" alignment="left" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" tag="1" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="92" id="365">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" id="91">
+                            <items>
+                                <menuItem title="Filename Without Extension + Unique Number + Extension" state="on" tag="1" id="92"/>
+                                <menuItem title="First Authors + &quot;/&quot; + Year + Unique Letters + Extension" tag="2" id="90"/>
+                                <menuItem title="First Author + &quot;/&quot; + 15 Words of Title + Unique Number + Extension" tag="3" id="86"/>
+                                <menuItem isSeparatorItem="YES" tag="-1" id="87">
+                                    <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                </menuItem>
+                                <menuItem title="Custom" id="88"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="93" id="282"/>
+                        <action selector="localUrlFormatChanged:" target="-2" id="95"/>
+                    </connections>
+                </popUpButton>
+                <box boxType="oldStyle" borderType="line" title="Title" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="80">
+                    <rect key="frame" x="52" y="20" width="514" height="65"/>
+                    <view key="contentView" id="W3t-AI-2AL">
+                        <rect key="frame" x="1" y="1" width="512" height="63"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField horizontalHuggingPriority="99" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" setsMaxLayoutWidthAtFirstLayout="YES" translatesAutoresizingMaskIntoConstraints="NO" id="82">
+                                <rect key="frame" x="10" y="12" width="454" height="39"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="39" id="JPL-mf-ltI"/>
+                                </constraints>
+                                <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="left" id="364">
+                                    <font key="font" metaFont="system" size="10"/>
+                                    <string key="title">M. McCracken, A. Maxwell, J. Howison, M. Routley, S. Spiegel, S. S. Porst, and C. M. Hofman, 
+Bibdesk, great application to manage your bibliographies,
+SourceForge, 1:96, 11 2004.</string>
+                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="82" firstAttribute="top" secondItem="W3t-AI-2AL" secondAttribute="top" constant="12" id="AMh-qc-7gr"/>
+                            <constraint firstAttribute="bottom" secondItem="82" secondAttribute="bottom" constant="12" id="Htk-VI-yS8"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="82" secondAttribute="trailing" constant="12" id="bRI-Fb-7lm"/>
+                            <constraint firstItem="82" firstAttribute="leading" secondItem="W3t-AI-2AL" secondAttribute="leading" constant="12" id="hTE-L4-SnL"/>
+                        </constraints>
+                    </view>
+                </box>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="78">
+                    <rect key="frame" x="30" y="134" width="56" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Preview:" id="363">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button toolTip="Go to the online help for more information on the format syntax" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="75">
+                    <rect key="frame" x="543" y="427" width="25" height="25"/>
+                    <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" inset="2" id="362">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="localUrlHelp:" target="-2" id="203"/>
+                        <outlet property="nextKeyView" destination="265" id="271"/>
+                    </connections>
+                </button>
+                <button toolTip="Choose the folder to use for automatically filed papers" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="32">
+                    <rect key="frame" x="482" y="471" width="91" height="32"/>
+                    <buttonCell key="cell" type="push" title="Choose…" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="361">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="choosePapersFolderLocationAction:" target="-2" id="39"/>
+                        <binding destination="-2" name="enabled" keyPath="hasPapersFolder" id="luJ-WX-mVb"/>
+                    </connections>
+                </button>
+                <button toolTip="Choose to automatically file linked files when all the fields used in the format string are set" translatesAutoresizingMaskIntoConstraints="NO" id="23">
+                    <rect key="frame" x="30" y="430" width="177" height="18"/>
+                    <buttonCell key="cell" type="check" title="File papers automatically" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="360">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.File papers into the papers folder automatically" id="eQV-49-FfX"/>
+                        <outlet property="nextKeyView" destination="75" id="211"/>
+                    </connections>
+                </button>
+                <button toolTip="Choose to automatically file papers in dedicated folder or in the same folder as the document" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="m7B-Lp-L3I">
+                    <rect key="frame" x="30" y="480" width="195" height="18"/>
+                    <buttonCell key="cell" type="radio" title="File papers in fixed location:" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="M5a-Xc-egp">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="-2" name="value" keyPath="hasPapersFolder" id="TsE-TP-VFx"/>
+                    </connections>
+                </button>
+                <button toolTip="Choose to automatically file papers in dedicated folder or in the same folder as the document" horizontalHuggingPriority="750" verticalHuggingPriority="750" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="XO8-BL-RE7">
+                    <rect key="frame" x="30" y="458" width="254" height="18"/>
+                    <buttonCell key="cell" type="radio" title="File papers relative to each document" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="Bmz-At-LPw">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="-2" name="value" keyPath="hasPapersFolder" id="mBb-8v-bof">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">NSNegateBoolean</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="140">
+                    <rect key="frame" x="30" y="194" width="121" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Clean by removing:" id="377">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField toolTip="This is the format string used for the path to auto filed papers" horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="150" customClass="BDSKFormatTextField">
+                    <rect key="frame" x="130" y="282" width="436" height="21"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" drawsBackground="YES" id="378">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="165" id="289"/>
+                        <action selector="localUrlFormatChanged:" target="-2" id="197"/>
+                        <binding destination="jwj-fD-vJ8" name="enabled" keyPath="values.BDSKLocalFileFormatPresetKey" id="1KO-gQ-yYs">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">NSNegateBoolean</string>
+                            </dictionary>
+                        </binding>
+                        <outlet property="delegate" destination="-2" id="231"/>
+                        <outlet property="nextKeyView" destination="170" id="220"/>
+                    </connections>
+                </textField>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="165">
+                    <rect key="frame" x="33" y="285" width="91" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Format String:" id="380">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button toolTip="Choose this to always generate relative paths using lowercase characters" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="169">
+                    <rect key="frame" x="30" y="217" width="212" height="18"/>
+                    <buttonCell key="cell" type="check" title="Generate lowercase file names" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="382">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.BDSKLocalFileLowercaseKey" id="pVS-t0-jig"/>
+                    </connections>
+                </button>
+                <popUpButton toolTip="Select a format specifier to add to the custom format string. This replaces the current selection." horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="170">
+                    <rect key="frame" x="127" y="250" width="411" height="25"/>
+                    <popUpButtonCell key="cell" type="push" title="Choose a format specifier to add" bezelStyle="rounded" alignment="left" lineBreakMode="clipping" borderStyle="borderAndBezel" inset="2" pullsDown="YES" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="176" id="383">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" id="148">
+                            <items>
+                                <menuItem title="Choose a format specifier to add" hidden="YES" id="176"/>
+                                <menuItem title="Authors [number of authors and characters]" tag="1" id="173"/>
+                                <menuItem title="Authors with initials [number of authors]" tag="2" id="172"/>
+                                <menuItem title="Authors or Editors [number of authors and characters]" tag="3" id="272"/>
+                                <menuItem title="Authors or Editors with initials [number of authors]" tag="4" id="273"/>
+                                <menuItem title="Title [length]" tag="5" id="163"/>
+                                <menuItem title="Title [number of words]" tag="6" id="154"/>
+                                <menuItem title="Year with century" tag="7" id="171"/>
+                                <menuItem title="Year without century" tag="8" id="160"/>
+                                <menuItem title="Month" tag="9" id="155"/>
+                                <menuItem title="Keywords [number]" tag="10" id="178"/>
+                                <menuItem title="Filename with extension" tag="11" id="158"/>
+                                <menuItem title="Filename without extension" tag="12" id="145"/>
+                                <menuItem title="File extension with dot" tag="13" id="261"/>
+                                <menuItem title="File extension without dot" tag="14" id="390"/>
+                                <menuItem title="Document filename" tag="15" id="260"/>
+                                <menuItem title="Arbitrary field [length]" tag="16" id="177"/>
+                                <menuItem title="Arbitrary field words [number]" tag="17" id="264"/>
+                                <menuItem title="Arbitrary field switch [length]" tag="18" id="358"/>
+                                <menuItem title="Acronym for arbitrary field" tag="19" id="262"/>
+                                <menuItem title="Cite Key" tag="20" id="164"/>
+                                <menuItem title="BibTeX Type" tag="21" id="389"/>
+                                <menuItem title="Arbitrary document info [length]" tag="22" id="274"/>
+                                <menuItem title="Unique lowercase letters [length]" tag="23" id="153"/>
+                                <menuItem title="Unique uppercase letters [length]" tag="24" id="152"/>
+                                <menuItem title="Unique number [length]" tag="25" id="149"/>
+                                <menuItem title="Escaped digit (0-9)" tag="26" id="181"/>
+                                <menuItem title="Escaped percent character (also [ or ])" tag="27" id="157"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="165" id="291"/>
+                        <action selector="localUrlFormatAdd:" target="-2" id="198"/>
+                        <binding destination="jwj-fD-vJ8" name="hidden" keyPath="values.BDSKLocalFileFormatPresetKey" id="yLT-r1-TGS"/>
+                        <outlet property="nextKeyView" destination="169" id="221"/>
+                    </connections>
+                </popUpButton>
+                <button hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="179">
+                    <rect key="frame" x="566" y="285" width="16" height="16"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="16" id="bZL-1k-RyZ"/>
+                        <constraint firstAttribute="height" constant="16" id="htJ-LV-1oA"/>
+                    </constraints>
+                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="BDSKCautionIcon" imagePosition="only" alignment="left" imageScaling="proportionallyDown" id="384">
+                        <behavior key="behavior" lightByContents="YES"/>
+                        <font key="font" metaFont="system" size="10"/>
+                    </buttonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="165" id="290"/>
+                        <action selector="showLocalUrlFormatWarning:" target="-2" id="207"/>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="iar-Rb-nG5">
+                    <rect key="frame" x="50" y="169" width="90" height="18"/>
+                    <buttonCell key="cell" type="radio" title="Nothing" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="GaR-d2-ybQ">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.BDSKLocalFileCleanOptionKey" id="uwm-wK-72P">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsZero</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="750" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="jUG-kL-7uR">
+                    <rect key="frame" x="146" y="169" width="90" height="18"/>
+                    <buttonCell key="cell" type="radio" title="Braces" bezelStyle="regularSquare" imagePosition="left" alignment="left" state="on" inset="2" id="PJZ-dt-ATw">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.BDSKLocalFileCleanOptionKey" id="wd7-cI-qL6">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsOne</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="750" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="RD1-gm-l8h">
+                    <rect key="frame" x="242" y="169" width="90" height="18"/>
+                    <buttonCell key="cell" type="radio" title="TeX" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="Dbd-fh-K5I">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.BDSKLocalFileCleanOptionKey" id="3YL-BB-AwD">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsTwo</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="750" tag="3" translatesAutoresizingMaskIntoConstraints="NO" id="2QR-2n-IGI">
+                    <rect key="frame" x="338" y="169" width="90" height="18"/>
+                    <buttonCell key="cell" type="radio" title="Windows" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="gcS-1i-XVZ">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.BDSKLocalFileCleanOptionKey" id="BUh-7g-vXN">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsThree</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="749" verticalHuggingPriority="750" tag="4" translatesAutoresizingMaskIntoConstraints="NO" id="DpM-Jc-67U">
+                    <rect key="frame" x="434" y="169" width="90" height="18"/>
+                    <buttonCell key="cell" type="radio" title="Non-ASCII" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="Tn2-cj-0kb">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="jwj-fD-vJ8" name="value" keyPath="values.BDSKLocalFileCleanOptionKey" id="XVg-7h-0Ab">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsFour</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button toolTip="Go to the online help for more information on the format syntax" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="YK5-t4-mUt">
+                    <rect key="frame" x="543" y="250" width="25" height="25"/>
+                    <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" inset="2" id="1Z1-dL-etk">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="localUrlHelp:" target="-2" id="lHH-64-AL8"/>
+                        <binding destination="jwj-fD-vJ8" name="hidden" keyPath="values.BDSKLocalFileFormatPresetKey" id="wVr-YU-hc7"/>
+                        <outlet property="nextKeyView" destination="265" id="jTT-11-Q3T"/>
+                    </connections>
+                </button>
+            </subviews>
+            <constraints>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="104" secondAttribute="trailing" constant="20" symbolic="YES" id="0t1-Ey-gYg"/>
+                <constraint firstItem="140" firstAttribute="leading" secondItem="169" secondAttribute="leading" id="1Vw-X7-wEc"/>
+                <constraint firstItem="150" firstAttribute="top" secondItem="85" secondAttribute="bottom" constant="20" id="1gu-13-2wT"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="265" secondAttribute="trailing" constant="358" id="2HZ-mn-1bA"/>
+                <constraint firstItem="85" firstAttribute="leading" secondItem="93" secondAttribute="trailing" constant="8" symbolic="YES" id="2Lz-Dh-bd7"/>
+                <constraint firstItem="93" firstAttribute="leading" secondItem="5" secondAttribute="leading" priority="749" constant="32" id="2Q6-4G-hlC"/>
+                <constraint firstItem="XO8-BL-RE7" firstAttribute="top" secondItem="m7B-Lp-L3I" secondAttribute="bottom" constant="6" symbolic="YES" id="3og-Nt-I1L"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="107" secondAttribute="trailing" constant="20" symbolic="YES" id="4lX-Zf-oWR"/>
+                <constraint firstItem="DpM-Jc-67U" firstAttribute="firstBaseline" secondItem="iar-Rb-nG5" secondAttribute="firstBaseline" id="4ob-gc-am2"/>
+                <constraint firstItem="102" firstAttribute="firstBaseline" secondItem="m7B-Lp-L3I" secondAttribute="firstBaseline" id="7lg-nI-fI8"/>
+                <constraint firstItem="150" firstAttribute="firstBaseline" secondItem="165" secondAttribute="firstBaseline" id="98K-Wd-T3p"/>
+                <constraint firstItem="179" firstAttribute="centerY" secondItem="150" secondAttribute="centerY" id="9Lw-Pd-wFf"/>
+                <constraint firstItem="jUG-kL-7uR" firstAttribute="width" secondItem="iar-Rb-nG5" secondAttribute="width" id="9Tl-Xy-xJX"/>
+                <constraint firstItem="106" firstAttribute="leading" secondItem="107" secondAttribute="leading" id="9lA-dB-Dmr"/>
+                <constraint firstItem="267" firstAttribute="leading" secondItem="107" secondAttribute="leading" id="BYN-LN-UBS"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="78" secondAttribute="trailing" constant="20" symbolic="YES" id="Bnn-Zx-tyn"/>
+                <constraint firstItem="169" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="32" id="CXC-TP-FBq"/>
+                <constraint firstItem="iar-Rb-nG5" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="52" id="Cu7-zS-shL"/>
+                <constraint firstItem="80" firstAttribute="top" secondItem="104" secondAttribute="bottom" constant="20" id="Fgi-Ob-Ceu"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="106" secondAttribute="trailing" constant="20" symbolic="YES" id="GNT-9h-cR4"/>
+                <constraint firstItem="80" firstAttribute="leading" secondItem="104" secondAttribute="leading" id="Geu-XJ-1Si"/>
+                <constraint firstItem="140" firstAttribute="top" secondItem="169" secondAttribute="bottom" constant="8" id="Glr-8j-e6K"/>
+                <constraint firstItem="75" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="23" secondAttribute="trailing" constant="12" symbolic="YES" id="HQw-6f-Sfb"/>
+                <constraint firstItem="32" firstAttribute="trailing" secondItem="85" secondAttribute="trailing" id="IbI-Bx-Wjw"/>
+                <constraint firstItem="75" firstAttribute="trailing" secondItem="85" secondAttribute="trailing" id="IlK-19-RB8"/>
+                <constraint firstItem="jUG-kL-7uR" firstAttribute="leading" secondItem="iar-Rb-nG5" secondAttribute="trailing" constant="8" symbolic="YES" id="K2x-pW-jIC"/>
+                <constraint firstItem="107" firstAttribute="top" secondItem="5" secondAttribute="top" constant="20" symbolic="YES" id="LTU-Ik-qzj"/>
+                <constraint firstItem="106" firstAttribute="top" secondItem="265" secondAttribute="bottom" constant="12" id="LvE-wQ-XG7"/>
+                <constraint firstItem="102" firstAttribute="leading" secondItem="m7B-Lp-L3I" secondAttribute="trailing" constant="8" symbolic="YES" id="MYc-gG-kkB"/>
+                <constraint firstItem="RD1-gm-l8h" firstAttribute="width" secondItem="iar-Rb-nG5" secondAttribute="width" id="P1C-Gq-nGr"/>
+                <constraint firstItem="75" firstAttribute="firstBaseline" secondItem="23" secondAttribute="firstBaseline" id="Q3g-Mn-ziN"/>
+                <constraint firstItem="2QR-2n-IGI" firstAttribute="width" secondItem="iar-Rb-nG5" secondAttribute="width" id="Q6O-JD-1Aw"/>
+                <constraint firstItem="150" firstAttribute="leading" secondItem="85" secondAttribute="leading" id="QaQ-h9-lNd"/>
+                <constraint firstItem="170" firstAttribute="leading" secondItem="85" secondAttribute="leading" id="R7I-L6-EoY"/>
+                <constraint firstItem="XO8-BL-RE7" firstAttribute="leading" secondItem="m7B-Lp-L3I" secondAttribute="leading" id="SFA-YM-vX8"/>
+                <constraint firstItem="150" firstAttribute="trailing" secondItem="85" secondAttribute="trailing" id="Sim-aD-7CO"/>
+                <constraint firstItem="265" firstAttribute="leading" secondItem="23" secondAttribute="leading" id="TE7-oa-P2p"/>
+                <constraint firstItem="2QR-2n-IGI" firstAttribute="leading" secondItem="RD1-gm-l8h" secondAttribute="trailing" constant="8" symbolic="YES" id="Tiw-aw-wJh"/>
+                <constraint firstItem="150" firstAttribute="leading" secondItem="165" secondAttribute="trailing" constant="8" symbolic="YES" id="VBS-XE-8Uv"/>
+                <constraint firstItem="85" firstAttribute="firstBaseline" secondItem="93" secondAttribute="firstBaseline" id="VBU-0c-Cf6"/>
+                <constraint firstItem="iar-Rb-nG5" firstAttribute="top" secondItem="140" secondAttribute="bottom" constant="8" symbolic="YES" id="VGR-TG-jzb"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="169" secondAttribute="trailing" constant="20" symbolic="YES" id="VRv-vw-d0y"/>
+                <constraint firstItem="179" firstAttribute="leading" secondItem="150" secondAttribute="trailing" id="VXI-5n-Y2f"/>
+                <constraint firstItem="YK5-t4-mUt" firstAttribute="trailing" secondItem="85" secondAttribute="trailing" id="WXq-jw-53x"/>
+                <constraint firstItem="140" firstAttribute="leading" secondItem="169" secondAttribute="leading" id="ZdY-0p-Kbf"/>
+                <constraint firstItem="165" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="8" id="b54-a2-RPA"/>
+                <constraint firstItem="104" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="52" id="bVK-oF-Vxz"/>
+                <constraint firstItem="85" firstAttribute="top" secondItem="106" secondAttribute="bottom" constant="8" symbolic="YES" id="bpH-bb-gCQ"/>
+                <constraint firstItem="DpM-Jc-67U" firstAttribute="leading" secondItem="2QR-2n-IGI" secondAttribute="trailing" constant="8" symbolic="YES" id="d4d-nd-jq5"/>
+                <constraint firstItem="170" firstAttribute="top" secondItem="150" secondAttribute="bottom" constant="8" id="dws-Dr-btc"/>
+                <constraint firstItem="32" firstAttribute="leading" secondItem="102" secondAttribute="trailing" constant="8" symbolic="YES" id="dye-Sq-8KE"/>
+                <constraint firstItem="YK5-t4-mUt" firstAttribute="leading" secondItem="170" secondAttribute="trailing" constant="12" symbolic="YES" id="glS-Yw-TGc"/>
+                <constraint firstItem="jUG-kL-7uR" firstAttribute="firstBaseline" secondItem="iar-Rb-nG5" secondAttribute="firstBaseline" id="iBj-uc-aE4"/>
+                <constraint firstItem="104" firstAttribute="top" secondItem="78" secondAttribute="bottom" constant="8" symbolic="YES" id="jAj-wN-iq0"/>
+                <constraint firstItem="YK5-t4-mUt" firstAttribute="centerY" secondItem="170" secondAttribute="centerY" id="jhE-I2-vrK"/>
+                <constraint firstItem="265" firstAttribute="top" secondItem="267" secondAttribute="bottom" constant="8" symbolic="YES" id="kH1-zW-ukO"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="140" secondAttribute="trailing" constant="20" symbolic="YES" id="lCP-5D-R8l"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="267" secondAttribute="trailing" constant="20" symbolic="YES" id="ldE-4w-nGF"/>
+                <constraint firstItem="23" firstAttribute="top" secondItem="XO8-BL-RE7" secondAttribute="bottom" constant="12" id="lhC-7v-IVK"/>
+                <constraint firstItem="78" firstAttribute="top" secondItem="iar-Rb-nG5" secondAttribute="bottom" constant="20" id="lnY-4q-eP9"/>
+                <constraint firstItem="m7B-Lp-L3I" firstAttribute="top" secondItem="107" secondAttribute="bottom" constant="8" symbolic="YES" id="lqO-kG-X6e"/>
+                <constraint firstItem="32" firstAttribute="firstBaseline" secondItem="102" secondAttribute="firstBaseline" id="m6F-u4-oAY"/>
+                <constraint firstItem="93" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="nPo-QB-UmX"/>
+                <constraint firstItem="107" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="nRq-cV-isJ"/>
+                <constraint firstItem="23" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="32" id="pGo-LZ-bb9"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="DpM-Jc-67U" secondAttribute="trailing" constant="20" symbolic="YES" id="poQ-fh-anT"/>
+                <constraint firstItem="2QR-2n-IGI" firstAttribute="firstBaseline" secondItem="iar-Rb-nG5" secondAttribute="firstBaseline" id="pta-gu-kcd"/>
+                <constraint firstItem="RD1-gm-l8h" firstAttribute="firstBaseline" secondItem="iar-Rb-nG5" secondAttribute="firstBaseline" id="rRZ-In-LTa"/>
+                <constraint firstItem="32" firstAttribute="trailing" secondItem="80" secondAttribute="trailing" id="sM5-7q-2l2"/>
+                <constraint firstItem="267" firstAttribute="top" secondItem="23" secondAttribute="bottom" constant="12" id="tJF-ma-TwG"/>
+                <constraint firstItem="DpM-Jc-67U" firstAttribute="width" secondItem="iar-Rb-nG5" secondAttribute="width" id="tKP-uf-neK"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="XO8-BL-RE7" secondAttribute="trailing" constant="20" symbolic="YES" id="uH7-pr-UEe"/>
+                <constraint firstAttribute="bottom" secondItem="80" secondAttribute="bottom" constant="20" symbolic="YES" id="ulR-dO-bCb"/>
+                <constraint firstAttribute="trailing" secondItem="32" secondAttribute="trailing" constant="20" symbolic="YES" id="uwg-IW-rDb"/>
+                <constraint firstItem="78" firstAttribute="leading" secondItem="169" secondAttribute="leading" id="xCM-3a-wwW"/>
+                <constraint firstItem="169" firstAttribute="top" secondItem="170" secondAttribute="bottom" constant="20" id="xM5-XC-Hhf"/>
+                <constraint firstItem="23" firstAttribute="leading" secondItem="m7B-Lp-L3I" secondAttribute="leading" id="xoU-s8-H06"/>
+                <constraint firstItem="RD1-gm-l8h" firstAttribute="leading" secondItem="jUG-kL-7uR" secondAttribute="trailing" constant="8" symbolic="YES" id="yJG-OH-OAl"/>
+            </constraints>
+            <point key="canvasLocation" x="138" y="153.5"/>
+        </customView>
+        <userDefaultsController representsSharedInstance="YES" id="jwj-fD-vJ8"/>
+    </objects>
+    <resources>
+        <image name="BDSKCautionIcon" width="128" height="128"/>
+    </resources>
+</document>

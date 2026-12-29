@@ -1,0 +1,866 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKSearchGroupSheetController">
+            <connections>
+                <outlet property="addRemoveButton" destination="250" id="484"/>
+                <outlet property="addressField" destination="194" id="225"/>
+                <outlet property="bottomConstraint" destination="CgE-6E-jUn" id="hiX-LH-lqG"/>
+                <outlet property="cancelButton" destination="21" id="Nmy-Sd-Oel"/>
+                <outlet property="databaseField" destination="uYk-gJ-82e" id="njC-Nc-bam"/>
+                <outlet property="editButton" destination="248" id="262"/>
+                <outlet property="encodingComboBox" destination="303" id="311"/>
+                <outlet property="liteButton" destination="985" id="991"/>
+                <outlet property="nameField" destination="192" id="228"/>
+                <outlet property="objectController" destination="569" id="587"/>
+                <outlet property="okButton" destination="20" id="BoX-pX-k6V"/>
+                <outlet property="passwordField" destination="197" id="229"/>
+                <outlet property="portField" destination="198" id="227"/>
+                <outlet property="removeDiacriticsButton" destination="305" id="312"/>
+                <outlet property="revealButton" destination="313" id="314"/>
+                <outlet property="serverPopup" destination="10" id="25"/>
+                <outlet property="serverView" destination="189" id="231"/>
+                <outlet property="syntaxPopup" destination="277" id="283"/>
+                <outlet property="userField" destination="201" id="230"/>
+                <outlet property="window" destination="5" id="22"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="5" userLabel="Window">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="416" y="412" width="372" height="393"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <view key="contentView" id="6">
+                <rect key="frame" x="0.0" y="0.0" width="373" height="378"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8">
+                        <rect key="frame" x="18" y="317" width="48" height="16"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Server:" id="909">
+                            <font key="font" metaFont="system"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <popUpButton toolTip="Choose a server" horizontalHuggingPriority="249" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="10">
+                        <rect key="frame" x="69" y="310" width="260" height="25"/>
+                        <popUpButtonCell key="cell" type="push" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="14" id="910">
+                            <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="menu"/>
+                            <menu key="menu" id="11">
+                                <items>
+                                    <menuItem state="on" id="14"/>
+                                </items>
+                            </menu>
+                        </popUpButtonCell>
+                        <connections>
+                            <accessibilityConnection property="title" destination="8" id="533"/>
+                            <action selector="selectPredefinedServer:" target="-2" id="26"/>
+                            <outlet property="nextKeyView" destination="192" id="267"/>
+                        </connections>
+                    </popUpButton>
+                    <button toolTip="Apply settings" verticalHuggingPriority="750" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="20">
+                        <rect key="frame" x="284" y="13" width="76" height="32"/>
+                        <buttonCell key="cell" type="push" title="OK" bezelStyle="rounded" alignment="center" state="on" borderStyle="border" tag="1" inset="2" id="911">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent" base64-UTF8="YES">
+DQ
+</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="dismiss:" target="-2" id="30"/>
+                            <outlet property="nextKeyView" destination="21" id="126"/>
+                        </connections>
+                    </button>
+                    <button toolTip="Ignore settings" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="21">
+                        <rect key="frame" x="210" y="13" width="76" height="32"/>
+                        <buttonCell key="cell" type="push" title="Cancel" bezelStyle="rounded" alignment="center" borderStyle="border" inset="2" id="912">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                            <string key="keyEquivalent" base64-UTF8="YES">
+Gw
+</string>
+                        </buttonCell>
+                        <connections>
+                            <action selector="dismiss:" target="-2" id="29"/>
+                        </connections>
+                    </button>
+                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="32">
+                        <rect key="frame" x="18" y="342" width="150" height="16"/>
+                        <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Search Group Settings" id="913">
+                            <font key="font" metaFont="systemBold"/>
+                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        </textFieldCell>
+                    </textField>
+                    <customView translatesAutoresizingMaskIntoConstraints="NO" id="myG-64-rV4">
+                        <rect key="frame" x="0.0" y="52" width="373" height="254"/>
+                        <subviews>
+                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="189">
+                                <rect key="frame" x="0.0" y="0.0" width="373" height="254"/>
+                                <subviews>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="275">
+                                        <rect key="frame" x="48" y="43" width="43" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Syntax:" id="932">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="3bE-NM-wW6" id="R7V-AD-tch">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden3" keyPath="selection.ISI" previousBinding="R7V-AD-tch" id="7vi-of-ynf">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" id="3bE-NM-wW6"/>
+                                        </connections>
+                                    </textField>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="191">
+                                        <rect key="frame" x="274" y="95" width="30" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Port:" id="924">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="yYE-uz-aql" id="wnz-0L-qpz">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden3" keyPath="selection.ISI" previousBinding="wnz-0L-qpz" id="9uQ-CR-svA">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" id="yYE-uz-aql"/>
+                                        </connections>
+                                    </textField>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="196">
+                                        <rect key="frame" x="40" y="95" width="51" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Address:" id="927">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="Ceh-kL-7y5" id="a84-V2-fhy">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden3" keyPath="selection.ISI" previousBinding="a84-V2-fhy" id="skW-dp-xqt">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" id="Ceh-kL-7y5"/>
+                                        </connections>
+                                    </textField>
+                                    <textField toolTip="Password for authentication" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="197" customClass="BDSKSecureTextField">
+                                        <rect key="frame" x="259" y="66" width="94" height="19"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="928" customClass="BDSKSecureTextFieldCell">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="200" id="527"/>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="GRe-1l-6l1"/>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="V0y-Xe-Ycd" id="P6x-Ad-Epo">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" previousBinding="GRe-1l-6l1" id="V0y-Xe-Ycd"/>
+                                            <binding destination="569" name="value" keyPath="selection.password" id="582">
+                                                <dictionary key="options">
+                                                    <integer key="NSConditionallySetsEditable" value="0"/>
+                                                    <string key="NSNullPlaceholder">Password</string>
+                                                    <integer key="NSValidatesImmediately" value="1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <outlet property="nextKeyView" destination="250" id="268"/>
+                                        </connections>
+                                    </textField>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="200">
+                                        <rect key="frame" x="195" y="68" width="58" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Password:" id="930">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="NJU-mG-DNy" id="O5h-zO-hFQ">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" id="NJU-mG-DNy"/>
+                                        </connections>
+                                    </textField>
+                                    <popUpButton toolTip="Record syntax" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="277">
+                                        <rect key="frame" x="93" y="38" width="70" height="22"/>
+                                        <popUpButtonCell key="cell" type="push" title="Default" bezelStyle="rounded" alignment="left" controlSize="small" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="280" id="933">
+                                            <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <menu key="menu" id="278">
+                                                <items>
+                                                    <menuItem title="Default" state="on" id="280"/>
+                                                </items>
+                                            </menu>
+                                        </popUpButtonCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="275" id="528"/>
+                                            <action selector="selectSyntax:" target="-2" id="285"/>
+                                            <binding destination="Ss4-cm-0Xw" name="content" keyPath="arrangedObjects" id="5f6-cF-wo4"/>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="kvx-bY-Ybd"/>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="kiG-JE-AnU" id="pmX-i5-jr8">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden3" keyPath="selection.ISI" previousBinding="pmX-i5-jr8" id="jxa-mc-FD4">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" previousBinding="kvx-bY-Ybd" id="kiG-JE-AnU"/>
+                                            <binding destination="569" name="selectedValue" keyPath="selection.recordSyntax" previousBinding="5f6-cF-wo4" id="XYa-va-8hu">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">BDSKUppercaseOrDefault</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </popUpButton>
+                                    <textField toolTip="Username for authentication" horizontalHuggingPriority="248" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="201">
+                                        <rect key="frame" x="97" y="66" width="92" height="19"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="931">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="195" id="526"/>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="300-PC-fo9"/>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="taf-4v-zO5" id="udd-u8-KAy">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" previousBinding="300-PC-fo9" id="taf-4v-zO5"/>
+                                            <binding destination="569" name="value" keyPath="selection.username" id="580">
+                                                <dictionary key="options">
+                                                    <integer key="NSConditionallySetsEditable" value="0"/>
+                                                    <string key="NSNullPlaceholder">User Name</string>
+                                                    <integer key="NSValidatesImmediately" value="1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <outlet property="nextKeyView" destination="197" id="203"/>
+                                        </connections>
+                                    </textField>
+                                    <textField toolTip="Host port number" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="198">
+                                        <rect key="frame" x="310" y="93" width="43" height="19"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="43" id="yx8-v1-Xpr"/>
+                                        </constraints>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="929">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="191" id="525"/>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="jUQ-RC-jWf"/>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="lpc-2J-Ydk" id="q0B-9V-XP2">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden3" keyPath="selection.ISI" previousBinding="q0B-9V-XP2" id="u7d-zr-H4j">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" previousBinding="jUQ-RC-jWf" id="lpc-2J-Ydk"/>
+                                            <binding destination="569" name="value" keyPath="selection.port" id="578">
+                                                <dictionary key="options">
+                                                    <integer key="NSConditionallySetsEditable" value="0"/>
+                                                    <string key="NSNullPlaceholder">Port</string>
+                                                    <integer key="NSValidatesImmediately" value="1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <outlet property="nextKeyView" destination="201" id="293"/>
+                                        </connections>
+                                    </textField>
+                                    <comboBox toolTip="IANA Character Set Name" verticalHuggingPriority="751" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="303">
+                                        <rect key="frame" x="97" y="13" width="65" height="22"/>
+                                        <comboBoxCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" title="utf-8" drawsBackground="YES" completes="NO" numberOfVisibleItems="5" id="934">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                            <objectValues>
+                                                <string>utf-8</string>
+                                                <string>iso-8859-1</string>
+                                                <string>marc-8</string>
+                                                <string>ansel</string>
+                                            </objectValues>
+                                        </comboBoxCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="304" id="529"/>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="472"/>
+                                            <binding destination="569" name="value" keyPath="selection.resultEncoding" id="635">
+                                                <dictionary key="options">
+                                                    <integer key="NSConditionallySetsEnabled" value="0"/>
+                                                    <integer key="NSValidatesImmediately" value="1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.zoom" previousBinding="472" id="BSK-ZG-U7W">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </comboBox>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="195">
+                                        <rect key="frame" x="30" y="68" width="61" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Username:" id="926">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="MNO-zt-IJz" id="072-bU-cbe">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" id="MNO-zt-IJz"/>
+                                        </connections>
+                                    </textField>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="304">
+                                        <rect key="frame" x="34" y="18" width="57" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Encoding:" id="935">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <binding destination="569" name="hidden" keyPath="selection.zoom" id="b5C-hw-rBh">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </textField>
+                                    <textField toolTip="Host address" horizontalHuggingPriority="248" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="194">
+                                        <rect key="frame" x="97" y="93" width="171" height="19"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="925">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="196" id="524"/>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="FhH-30-ngQ"/>
+                                            <binding destination="569" name="hidden2" keyPath="selection.DBLP" previousBinding="snt-KL-Umj" id="v4N-W8-KVz">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden3" keyPath="selection.ISI" previousBinding="v4N-W8-KVz" id="aeB-q6-J8i">
+                                                <dictionary key="options">
+                                                    <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                                    <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                                    <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                                    <integer key="NSNullPlaceholder" value="-1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.entrez" previousBinding="FhH-30-ngQ" id="snt-KL-Umj"/>
+                                            <binding destination="569" name="value" keyPath="selection.host" id="576">
+                                                <dictionary key="options">
+                                                    <integer key="NSConditionallySetsEditable" value="0"/>
+                                                    <string key="NSNullPlaceholder">Host Address</string>
+                                                    <integer key="NSValidatesImmediately" value="1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <outlet property="nextKeyView" destination="198" id="212"/>
+                                        </connections>
+                                    </textField>
+                                    <button toolTip="Use Lite search server" translatesAutoresizingMaskIntoConstraints="NO" id="985">
+                                        <rect key="frame" x="96" y="94" width="41" height="16"/>
+                                        <buttonCell key="cell" type="check" title="Lite" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" state="on" inset="2" id="986">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="993"/>
+                                            <binding destination="569" name="hidden" keyPath="selection.ISI" previousBinding="993" id="xdq-ka-7Br">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="value" keyPath="selection.lite" id="992"/>
+                                        </connections>
+                                    </button>
+                                    <button toolTip="Remove diacritics from search terms" translatesAutoresizingMaskIntoConstraints="NO" id="305">
+                                        <rect key="frame" x="238" y="17" width="115" height="16"/>
+                                        <buttonCell key="cell" type="check" title="Remove Diacritics" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="936">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="474"/>
+                                            <binding destination="569" name="value" keyPath="selection.removeDiacritics" id="586">
+                                                <dictionary key="options">
+                                                    <integer key="NSConditionallySetsEnabled" value="0"/>
+                                                    <integer key="NSValidatesImmediately" value="1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="hidden" keyPath="selection.zoom" previousBinding="474" id="Tm6-dI-xub">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </button>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="753">
+                                        <rect key="frame" x="58" y="172" width="33" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Type:" id="923">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="318">
+                                        <rect key="frame" x="18" y="194" width="91" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Server Settings" id="922">
+                                            <font key="font" metaFont="smallSystemBold"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="316">
+                                        <rect key="frame" x="12" y="247" width="349" height="5"/>
+                                    </box>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="296">
+                                        <rect key="frame" x="40" y="227" width="51" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="Defaults:" id="921">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="260">
+                                        <rect key="frame" x="12" y="6" width="349" height="5"/>
+                                    </box>
+                                    <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="258">
+                                        <rect key="frame" x="12" y="214" width="349" height="5"/>
+                                    </box>
+                                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="250">
+                                        <rect key="frame" x="91" y="218" width="74" height="27"/>
+                                        <buttonCell key="cell" type="push" title="Add" bezelStyle="rounded" alignment="center" controlSize="small" borderStyle="border" inset="2" id="920">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="296" id="530"/>
+                                            <action selector="addRemoveServer:" target="-2" id="263"/>
+                                        </connections>
+                                    </button>
+                                    <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="248">
+                                        <rect key="frame" x="161" y="218" width="74" height="27"/>
+                                        <buttonCell key="cell" type="push" title="Edit" bezelStyle="rounded" alignment="center" controlSize="small" borderStyle="border" inset="2" id="919">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="296" id="531"/>
+                                            <action selector="editServer:" target="-2" id="265"/>
+                                            <binding destination="-2" name="enabled" keyPath="custom" id="429">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                </dictionary>
+                                            </binding>
+                                            <outlet property="nextKeyView" destination="247" id="252"/>
+                                        </connections>
+                                    </button>
+                                    <button toolTip="Reset all default servers to their default settings" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="247">
+                                        <rect key="frame" x="231" y="218" width="74" height="27"/>
+                                        <buttonCell key="cell" type="push" title="Reset All" bezelStyle="rounded" alignment="center" controlSize="small" borderStyle="border" inset="2" id="918">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="296" id="532"/>
+                                            <action selector="resetServers:" target="-2" id="266"/>
+                                            <outlet property="nextKeyView" destination="20" id="269"/>
+                                        </connections>
+                                    </button>
+                                    <textField toolTip="Server host name" horizontalHuggingPriority="248" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="192">
+                                        <rect key="frame" x="97" y="145" width="256" height="19"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="915">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="190" id="522"/>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="404"/>
+                                            <binding destination="569" name="value" keyPath="selection.name" id="572">
+                                                <dictionary key="options">
+                                                    <integer key="NSConditionallySetsEditable" value="0"/>
+                                                    <string key="NSNullPlaceholder">Host Name</string>
+                                                    <integer key="NSValidatesImmediately" value="1"/>
+                                                </dictionary>
+                                            </binding>
+                                            <outlet property="nextKeyView" destination="uYk-gJ-82e" id="AeP-jM-mmU"/>
+                                        </connections>
+                                    </textField>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="190">
+                                        <rect key="frame" x="53" y="147" width="38" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Name:" id="914">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <textField verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="199">
+                                        <rect key="frame" x="34" y="121" width="57" height="14"/>
+                                        <textFieldCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Database:" id="917">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </textFieldCell>
+                                    </textField>
+                                    <button toolTip="Entrez server, e.g. PubMed" horizontalHuggingPriority="749" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3BL-J9-tal">
+                                        <rect key="frame" x="96" y="171.5" width="59" height="15"/>
+                                        <buttonCell key="cell" type="radio" title="Entrez" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" state="on" inset="2" id="BwF-xe-vlX">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="smallSystem"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="fXG-Yt-zCt"/>
+                                            <binding destination="569" name="value" keyPath="selection.serverType" id="XfF-qs-kE6">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">BDSKIsZero</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </button>
+                                    <button toolTip="Z39.50 library server, e.g. Library of Congres" horizontalHuggingPriority="749" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="RmO-um-4HP">
+                                        <rect key="frame" x="162" y="171.5" width="59" height="15"/>
+                                        <buttonCell key="cell" type="radio" title="Z39.50" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="fZX-ip-eKc">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="smallSystem"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="1Yj-FP-dmy"/>
+                                            <binding destination="569" name="value" keyPath="selection.serverType" id="a1D-iE-AtV">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">BDSKIsOne</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </button>
+                                    <button toolTip="SRU library server, e.g. Library of Congres" horizontalHuggingPriority="749" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8U9-Rn-xYX">
+                                        <rect key="frame" x="228" y="171.5" width="59" height="15"/>
+                                        <buttonCell key="cell" type="radio" title="SRU" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="oe8-bG-yFU">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="smallSystem"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="wpl-Kv-HYb"/>
+                                            <binding destination="569" name="value" keyPath="selection.serverType" id="C0c-MV-V7r">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">BDSKIsTwo</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </button>
+                                    <button toolTip="DBLP computer science bibliography server" horizontalHuggingPriority="749" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Let-vJ-J5z">
+                                        <rect key="frame" x="294" y="171.5" width="59" height="15"/>
+                                        <buttonCell key="cell" type="radio" title="DBLP" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="JIL-v5-3UW">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="smallSystem"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="0Mu-sG-L1U"/>
+                                            <binding destination="569" name="value" keyPath="selection.serverType" id="MZj-G7-BPM">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">BDSKIsThree</string>
+                                                </dictionary>
+                                            </binding>
+                                        </connections>
+                                    </button>
+                                    <comboBox toolTip="Host database name" horizontalHuggingPriority="248" verticalHuggingPriority="751" translatesAutoresizingMaskIntoConstraints="NO" id="uYk-gJ-82e">
+                                        <rect key="frame" x="97" y="116" width="259" height="22"/>
+                                        <comboBoxCell key="cell" controlSize="small" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" completes="NO" numberOfVisibleItems="5" id="cIB-UH-XOe">
+                                            <font key="font" metaFont="smallSystem"/>
+                                            <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                        </comboBoxCell>
+                                        <connections>
+                                            <accessibilityConnection property="title" destination="199" id="A93-1j-tW1"/>
+                                            <binding destination="bUh-pS-ujd" name="content" keyPath="arrangedObjects" id="Q7y-V1-9Nz">
+                                                <dictionary key="options">
+                                                    <string key="NSNullPlaceholder">Database Name</string>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="i1o-Ev-mx7"/>
+                                            <binding destination="569" name="value" keyPath="selection.database" previousBinding="Q7y-V1-9Nz" id="IHC-vx-h1p">
+                                                <dictionary key="options">
+                                                    <bool key="NSConditionallySetsEnabled" value="NO"/>
+                                                    <bool key="NSValidatesImmediately" value="YES"/>
+                                                </dictionary>
+                                            </binding>
+                                            <outlet property="nextKeyView" destination="194" id="6vp-QE-iyB"/>
+                                        </connections>
+                                    </comboBox>
+                                    <button toolTip="Use https" translatesAutoresizingMaskIntoConstraints="NO" id="nTD-tF-zzg">
+                                        <rect key="frame" x="96" y="17" width="58" height="16"/>
+                                        <buttonCell key="cell" type="check" title="Secure" bezelStyle="regularSquare" imagePosition="left" alignment="left" controlSize="small" inset="2" id="8yH-PP-g6U">
+                                            <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                        </buttonCell>
+                                        <connections>
+                                            <binding destination="-2" name="enabled" keyPath="editable" id="7lm-7C-ADf"/>
+                                            <binding destination="569" name="hidden" keyPath="selection.SRU" previousBinding="7lm-7C-ADf" id="d6b-oJ-Bku">
+                                                <dictionary key="options">
+                                                    <string key="NSValueTransformerName">NSNegateBoolean</string>
+                                                </dictionary>
+                                            </binding>
+                                            <binding destination="569" name="value" keyPath="selection.secure" id="Woe-P1-njP"/>
+                                        </connections>
+                                    </button>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="3BL-J9-tal" firstAttribute="top" secondItem="318" secondAttribute="bottom" constant="8" symbolic="YES" id="0bA-6h-hzI"/>
+                                    <constraint firstItem="247" firstAttribute="firstBaseline" secondItem="296" secondAttribute="firstBaseline" id="16M-ne-hti"/>
+                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="318" secondAttribute="trailing" constant="20" symbolic="YES" id="1No-Zr-Iui"/>
+                                    <constraint firstItem="198" firstAttribute="trailing" secondItem="192" secondAttribute="trailing" id="1UR-R9-l8x"/>
+                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Let-vJ-J5z" secondAttribute="trailing" constant="20" symbolic="YES" id="1cu-jm-Tus"/>
+                                    <constraint firstItem="260" firstAttribute="leading" secondItem="189" secondAttribute="leading" constant="12" id="1eh-ju-j1M"/>
+                                    <constraint firstItem="196" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="32" id="2JG-4Y-OvQ"/>
+                                    <constraint firstItem="305" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="303" secondAttribute="trailing" constant="8" symbolic="YES" id="2Kr-UC-hIB"/>
+                                    <constraint firstItem="194" firstAttribute="firstBaseline" secondItem="196" secondAttribute="firstBaseline" id="2oH-MD-NhQ"/>
+                                    <constraint firstItem="250" firstAttribute="firstBaseline" secondItem="296" secondAttribute="firstBaseline" id="2qw-YB-6Ae"/>
+                                    <constraint firstItem="194" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="leading" id="3BB-IE-AFV"/>
+                                    <constraint firstItem="250" firstAttribute="top" secondItem="316" secondAttribute="bottom" constant="8" symbolic="YES" id="3on-5G-TpL"/>
+                                    <constraint firstAttribute="bottom" secondItem="260" secondAttribute="bottom" constant="8" id="3z6-1F-2WX"/>
+                                    <constraint firstItem="201" firstAttribute="top" secondItem="194" secondAttribute="bottom" constant="8" symbolic="YES" id="4Zv-6g-ZoO"/>
+                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="985" secondAttribute="trailing" constant="20" symbolic="YES" id="4l5-LZ-0F0"/>
+                                    <constraint firstAttribute="trailing" secondItem="192" secondAttribute="trailing" constant="20" symbolic="YES" id="5FW-iY-LhH"/>
+                                    <constraint firstItem="303" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="leading" id="63A-ds-ScY"/>
+                                    <constraint firstItem="200" firstAttribute="leading" secondItem="201" secondAttribute="trailing" constant="8" symbolic="YES" id="7Q6-2I-y6p"/>
+                                    <constraint firstItem="198" firstAttribute="firstBaseline" secondItem="196" secondAttribute="firstBaseline" id="8G0-yp-Rdr"/>
+                                    <constraint firstItem="275" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="32" id="8lq-5S-qhX"/>
+                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="247" secondAttribute="trailing" constant="20" symbolic="YES" id="8xy-y2-7Ym"/>
+                                    <constraint firstItem="258" firstAttribute="top" secondItem="250" secondAttribute="bottom" constant="8" symbolic="YES" id="9ip-xN-yVd"/>
+                                    <constraint firstItem="316" firstAttribute="leading" secondItem="189" secondAttribute="leading" constant="12" id="Aq1-KC-EzH"/>
+                                    <constraint firstItem="201" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="leading" id="BId-hK-GcU"/>
+                                    <constraint firstAttribute="trailing" secondItem="260" secondAttribute="trailing" constant="12" id="BVi-Ww-Jq8"/>
+                                    <constraint firstItem="305" firstAttribute="firstBaseline" secondItem="304" secondAttribute="firstBaseline" id="BZM-at-pYv"/>
+                                    <constraint firstItem="nTD-tF-zzg" firstAttribute="leading" secondItem="303" secondAttribute="leading" id="Bpd-PV-MnA"/>
+                                    <constraint firstItem="192" firstAttribute="leading" secondItem="190" secondAttribute="trailing" constant="8" symbolic="YES" id="DyR-Qs-7KC"/>
+                                    <constraint firstItem="190" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="32" id="E0u-Kl-X2F"/>
+                                    <constraint firstItem="uYk-gJ-82e" firstAttribute="firstBaseline" secondItem="199" secondAttribute="firstBaseline" id="Eb0-nK-vjH"/>
+                                    <constraint firstItem="305" firstAttribute="trailing" secondItem="192" secondAttribute="trailing" id="HOR-XZ-7K1"/>
+                                    <constraint firstItem="3BL-J9-tal" firstAttribute="firstBaseline" secondItem="753" secondAttribute="firstBaseline" id="HTR-6o-c9g"/>
+                                    <constraint firstItem="985" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="leading" id="Hke-nj-aM0"/>
+                                    <constraint firstItem="250" firstAttribute="leading" secondItem="296" secondAttribute="trailing" constant="8" symbolic="YES" id="I3G-fs-0OV"/>
+                                    <constraint firstItem="RmO-um-4HP" firstAttribute="width" secondItem="3BL-J9-tal" secondAttribute="width" id="I4g-Oy-83U"/>
+                                    <constraint firstItem="303" firstAttribute="leading" secondItem="304" secondAttribute="trailing" constant="8" symbolic="YES" id="IDj-VH-hv1"/>
+                                    <constraint firstItem="247" firstAttribute="width" secondItem="250" secondAttribute="width" id="Ivv-WU-XAN"/>
+                                    <constraint firstItem="316" firstAttribute="top" secondItem="189" secondAttribute="top" constant="4" id="JQx-Np-uyM"/>
+                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="nTD-tF-zzg" secondAttribute="trailing" constant="20" symbolic="YES" id="JZL-9S-O07"/>
+                                    <constraint firstItem="194" firstAttribute="top" secondItem="uYk-gJ-82e" secondAttribute="bottom" constant="8" symbolic="YES" id="Lqq-gp-DLz"/>
+                                    <constraint firstItem="192" firstAttribute="firstBaseline" secondItem="190" secondAttribute="firstBaseline" id="N4D-Zj-4Ed"/>
+                                    <constraint firstItem="Let-vJ-J5z" firstAttribute="firstBaseline" secondItem="753" secondAttribute="firstBaseline" id="O6h-Dy-rhd"/>
+                                    <constraint firstItem="201" firstAttribute="width" secondItem="197" secondAttribute="width" multiplier="0.978723" id="Okh-eU-nCP"/>
+                                    <constraint firstItem="753" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="32" id="OsN-9V-c4Z"/>
+                                    <constraint firstItem="197" firstAttribute="firstBaseline" secondItem="195" secondAttribute="firstBaseline" id="P7N-45-y4k"/>
+                                    <constraint firstItem="192" firstAttribute="top" secondItem="3BL-J9-tal" secondAttribute="bottom" constant="8" symbolic="YES" id="PUJ-sz-5Jj"/>
+                                    <constraint firstItem="195" firstAttribute="leading" secondItem="189" secondAttribute="leading" priority="249" constant="32" id="Q0k-EX-Gq4"/>
+                                    <constraint firstItem="248" firstAttribute="firstBaseline" secondItem="296" secondAttribute="firstBaseline" id="Sql-qU-dDd"/>
+                                    <constraint firstItem="197" firstAttribute="leading" secondItem="200" secondAttribute="trailing" constant="8" symbolic="YES" id="Tvt-PP-sDN"/>
+                                    <constraint firstItem="985" firstAttribute="firstBaseline" secondItem="196" secondAttribute="firstBaseline" id="UD5-uO-x2w"/>
+                                    <constraint firstItem="194" firstAttribute="leading" secondItem="196" secondAttribute="trailing" constant="8" symbolic="YES" id="Ui1-6T-F3P"/>
+                                    <constraint firstItem="200" firstAttribute="firstBaseline" secondItem="195" secondAttribute="firstBaseline" id="VGT-hI-FVN"/>
+                                    <constraint firstItem="8U9-Rn-xYX" firstAttribute="width" secondItem="3BL-J9-tal" secondAttribute="width" id="Vov-XG-qgO"/>
+                                    <constraint firstItem="195" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="32" id="Wd2-tB-HwK"/>
+                                    <constraint firstItem="191" firstAttribute="leading" secondItem="194" secondAttribute="trailing" constant="8" symbolic="YES" id="XJj-2I-xYG"/>
+                                    <constraint firstItem="248" firstAttribute="leading" secondItem="250" secondAttribute="trailing" constant="8" symbolic="YES" id="Xrb-LM-1PT"/>
+                                    <constraint firstItem="277" firstAttribute="top" secondItem="201" secondAttribute="bottom" constant="8" symbolic="YES" id="Ywb-yl-dZO"/>
+                                    <constraint firstItem="258" firstAttribute="leading" secondItem="189" secondAttribute="leading" constant="12" id="akZ-6M-6Ke"/>
+                                    <constraint firstAttribute="trailing" secondItem="258" secondAttribute="trailing" constant="12" id="bcf-zK-Eeb"/>
+                                    <constraint firstItem="nTD-tF-zzg" firstAttribute="firstBaseline" secondItem="304" secondAttribute="firstBaseline" id="dde-dy-mHp"/>
+                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="8U9-Rn-xYX" secondAttribute="trailing" constant="20" symbolic="YES" id="esF-2B-ds7"/>
+                                    <constraint firstItem="8U9-Rn-xYX" firstAttribute="leading" secondItem="RmO-um-4HP" secondAttribute="trailing" constant="8" symbolic="YES" id="f2m-Sw-3hc"/>
+                                    <constraint firstItem="318" firstAttribute="leading" secondItem="189" secondAttribute="leading" constant="20" symbolic="YES" id="fDF-1D-GZm"/>
+                                    <constraint firstItem="uYk-gJ-82e" firstAttribute="top" secondItem="192" secondAttribute="bottom" constant="8" symbolic="YES" id="fXy-AU-fRh"/>
+                                    <constraint firstItem="RmO-um-4HP" firstAttribute="firstBaseline" secondItem="753" secondAttribute="firstBaseline" id="g0f-0y-iMC"/>
+                                    <constraint firstItem="3BL-J9-tal" firstAttribute="leading" secondItem="250" secondAttribute="leading" id="g3A-if-3ss"/>
+                                    <constraint firstItem="277" firstAttribute="leading" secondItem="275" secondAttribute="trailing" constant="8" symbolic="YES" id="glK-Ld-7ss"/>
+                                    <constraint firstItem="uYk-gJ-82e" firstAttribute="trailing" secondItem="192" secondAttribute="trailing" id="hkD-K3-3WC"/>
+                                    <constraint firstItem="197" firstAttribute="trailing" secondItem="192" secondAttribute="trailing" id="jQf-xZ-Qwg"/>
+                                    <constraint firstItem="304" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="32" id="kC5-pl-WyQ"/>
+                                    <constraint firstItem="RmO-um-4HP" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="trailing" constant="8" symbolic="YES" id="kK6-It-keg"/>
+                                    <constraint firstItem="uYk-gJ-82e" firstAttribute="leading" secondItem="199" secondAttribute="trailing" constant="8" symbolic="YES" id="kS1-gw-6f8"/>
+                                    <constraint firstItem="318" firstAttribute="top" secondItem="258" secondAttribute="bottom" constant="8" symbolic="YES" id="kfk-nV-9xP"/>
+                                    <constraint firstItem="191" firstAttribute="firstBaseline" secondItem="196" secondAttribute="firstBaseline" id="kgc-7h-hto"/>
+                                    <constraint firstItem="248" firstAttribute="width" secondItem="250" secondAttribute="width" id="ksu-RA-ASM"/>
+                                    <constraint firstItem="199" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="32" id="lI1-xp-PUf"/>
+                                    <constraint firstItem="201" firstAttribute="firstBaseline" secondItem="195" secondAttribute="firstBaseline" id="lzu-ID-byH"/>
+                                    <constraint firstItem="198" firstAttribute="leading" secondItem="191" secondAttribute="trailing" constant="8" symbolic="YES" id="mAc-Si-EwZ"/>
+                                    <constraint firstItem="303" firstAttribute="firstBaseline" secondItem="304" secondAttribute="firstBaseline" id="nD3-V2-I1Z"/>
+                                    <constraint firstItem="303" firstAttribute="trailing" secondItem="277" secondAttribute="trailing" id="oNc-7V-nlX"/>
+                                    <constraint firstItem="Let-vJ-J5z" firstAttribute="width" secondItem="3BL-J9-tal" secondAttribute="width" id="ojz-fe-KDs"/>
+                                    <constraint firstItem="201" firstAttribute="leading" secondItem="195" secondAttribute="trailing" constant="8" symbolic="YES" id="pd5-qN-yrm"/>
+                                    <constraint firstItem="192" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="leading" id="pwA-5m-obT"/>
+                                    <constraint firstAttribute="trailing" secondItem="316" secondAttribute="trailing" constant="12" id="rH4-Np-tOJ"/>
+                                    <constraint firstItem="8U9-Rn-xYX" firstAttribute="firstBaseline" secondItem="753" secondAttribute="firstBaseline" id="tiL-ef-NSg"/>
+                                    <constraint firstItem="277" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="leading" id="u4j-lv-rBn"/>
+                                    <constraint firstItem="260" firstAttribute="top" secondItem="303" secondAttribute="bottom" constant="8" symbolic="YES" id="uBC-4G-wnw"/>
+                                    <constraint firstItem="303" firstAttribute="top" secondItem="277" secondAttribute="bottom" constant="8" symbolic="YES" id="xtc-jE-cs4"/>
+                                    <constraint firstItem="296" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="189" secondAttribute="leading" constant="20" symbolic="YES" id="yEe-Vo-9w8"/>
+                                    <constraint firstItem="uYk-gJ-82e" firstAttribute="leading" secondItem="3BL-J9-tal" secondAttribute="leading" id="ybd-ol-eyy"/>
+                                    <constraint firstItem="277" firstAttribute="firstBaseline" secondItem="275" secondAttribute="firstBaseline" id="z5g-8P-nEH"/>
+                                    <constraint firstItem="3BL-J9-tal" firstAttribute="leading" secondItem="753" secondAttribute="trailing" constant="8" symbolic="YES" id="zEm-kk-sRT"/>
+                                    <constraint firstItem="247" firstAttribute="leading" secondItem="248" secondAttribute="trailing" constant="8" symbolic="YES" id="znZ-7n-OJv"/>
+                                    <constraint firstItem="Let-vJ-J5z" firstAttribute="leading" secondItem="8U9-Rn-xYX" secondAttribute="trailing" constant="8" symbolic="YES" id="ztU-K2-RJX"/>
+                                </constraints>
+                            </customView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="189" secondAttribute="trailing" id="CZ0-DF-QOP"/>
+                            <constraint firstAttribute="bottom" secondItem="189" secondAttribute="bottom" id="CgE-6E-jUn"/>
+                            <constraint firstItem="189" firstAttribute="top" secondItem="myG-64-rV4" secondAttribute="top" id="fOM-21-A4b"/>
+                            <constraint firstItem="189" firstAttribute="leading" secondItem="myG-64-rV4" secondAttribute="leading" id="g0A-I2-CUf"/>
+                            <constraint firstAttribute="trailing" secondItem="189" secondAttribute="trailing" id="i14-3h-5zD"/>
+                        </constraints>
+                    </customView>
+                    <button toolTip="Show server settings" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="313">
+                        <rect key="frame" x="329" y="311" width="28" height="26"/>
+                        <buttonCell key="cell" type="disclosure" bezelStyle="roundedDisclosure" imagePosition="only" alignment="center" state="on" borderStyle="border" inset="2" id="937">
+                            <behavior key="behavior" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <connections>
+                            <accessibilityConnection property="title" destination="8" id="537"/>
+                            <action selector="toggle:" target="-2" id="315"/>
+                        </connections>
+                    </button>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="10" firstAttribute="leading" secondItem="8" secondAttribute="trailing" constant="8" symbolic="YES" id="3IY-dE-nDi"/>
+                    <constraint firstItem="32" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="3vL-Ra-Owa"/>
+                    <constraint firstItem="20" firstAttribute="top" secondItem="myG-64-rV4" secondAttribute="bottom" constant="12" id="B6X-gZ-hWj"/>
+                    <constraint firstAttribute="bottom" secondItem="20" secondAttribute="bottom" constant="20" symbolic="YES" id="Cz7-zJ-VFM"/>
+                    <constraint firstAttribute="trailing" secondItem="myG-64-rV4" secondAttribute="trailing" id="J3o-FK-w7w"/>
+                    <constraint firstItem="10" firstAttribute="top" secondItem="32" secondAttribute="bottom" constant="8" symbolic="YES" id="J9h-pC-7wK"/>
+                    <constraint firstItem="21" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="JA2-kU-B0N"/>
+                    <constraint firstItem="10" firstAttribute="firstBaseline" secondItem="8" secondAttribute="firstBaseline" id="OOe-4a-f07"/>
+                    <constraint firstItem="myG-64-rV4" firstAttribute="top" secondItem="10" secondAttribute="bottom" constant="8" symbolic="YES" id="Tbi-iI-mZI"/>
+                    <constraint firstItem="20" firstAttribute="width" secondItem="21" secondAttribute="width" id="TxZ-Z5-WLf"/>
+                    <constraint firstItem="8" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="20" symbolic="YES" id="UHI-uX-2vA"/>
+                    <constraint firstItem="20" firstAttribute="firstBaseline" secondItem="21" secondAttribute="firstBaseline" id="aPv-J0-a2c"/>
+                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="32" secondAttribute="trailing" constant="20" symbolic="YES" id="b25-t0-57b"/>
+                    <constraint firstItem="20" firstAttribute="leading" secondItem="21" secondAttribute="trailing" constant="12" symbolic="YES" id="cKc-72-JgX"/>
+                    <constraint firstAttribute="trailing" secondItem="313" secondAttribute="trailing" constant="20" symbolic="YES" id="eVG-1u-Pcg"/>
+                    <constraint firstItem="313" firstAttribute="firstBaseline" secondItem="10" secondAttribute="firstBaseline" id="efx-h6-WRh"/>
+                    <constraint firstItem="32" firstAttribute="top" secondItem="6" secondAttribute="top" constant="20" symbolic="YES" id="mrO-ir-cA4"/>
+                    <constraint firstAttribute="trailing" secondItem="20" secondAttribute="trailing" constant="20" symbolic="YES" id="qsB-8s-B2v"/>
+                    <constraint firstItem="myG-64-rV4" firstAttribute="leading" secondItem="6" secondAttribute="leading" id="w1V-59-HC6"/>
+                    <constraint firstItem="313" firstAttribute="leading" secondItem="10" secondAttribute="trailing" constant="8" symbolic="YES" id="zPy-hm-4gn"/>
+                </constraints>
+            </view>
+            <point key="canvasLocation" x="139" y="146"/>
+        </window>
+        <objectController id="569" userLabel="Object Controller">
+            <declaredKeys>
+                <mutableString>name</mutableString>
+                <mutableString>database</mutableString>
+                <mutableString>host</mutableString>
+                <mutableString>port</mutableString>
+                <mutableString>username</mutableString>
+                <mutableString>password</mutableString>
+                <mutableString>resultEncoding</mutableString>
+                <mutableString>removeDiacritics</mutableString>
+                <string>zoom</string>
+                <string>lite</string>
+            </declaredKeys>
+            <connections>
+                <binding destination="-2" name="contentObject" keyPath="serverInfo" id="570"/>
+            </connections>
+        </objectController>
+        <arrayController id="bUh-pS-ujd">
+            <connections>
+                <binding destination="-2" name="contentArray" keyPath="databases" id="VcY-Fs-Y39"/>
+            </connections>
+        </arrayController>
+        <arrayController id="Ss4-cm-0Xw" userLabel="Syntax Array Controller">
+            <connections>
+                <binding destination="-2" name="contentArray" keyPath="recordSyntaxes" id="5sq-4y-qry"/>
+            </connections>
+        </arrayController>
+    </objects>
+</document>

@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <plugIn identifier="com.apple.pdfkit.ibplugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKPreviewer">
+            <connections>
+                <outlet property="indicatorView" destination="93" id="nTo-bh-Q3n"/>
+                <outlet property="logView" destination="103" id="104"/>
+                <outlet property="pdfView" destination="90" id="91"/>
+                <outlet property="progressIndicator" destination="87" id="88"/>
+                <outlet property="tabView" destination="64" id="75"/>
+                <outlet property="warningImageView" destination="95" id="100111"/>
+                <outlet property="warningTextField" destination="106" id="co1-iI-OcY"/>
+                <outlet property="warningView" destination="105" id="107"/>
+                <outlet property="window" destination="5" id="9"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window title="LaTeX Preview" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="5" userLabel="Panel" customClass="NSPanel">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES" utility="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="164" y="328" width="552" height="123"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <value key="minSize" type="size" width="550" height="123"/>
+            <view key="contentView" id="6">
+                <rect key="frame" x="0.0" y="0.0" width="552" height="123"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <tabView allowsTruncatedLabels="NO" controlSize="mini" type="leftTabsBezelBorder" initialItem="65" translatesAutoresizingMaskIntoConstraints="NO" id="64">
+                        <rect key="frame" x="3" y="-15" width="559" height="152"/>
+                        <font key="font" metaFont="miniSystem"/>
+                        <tabViewItems>
+                            <tabViewItem label="PDF" identifier="1" id="65">
+                                <view key="view" id="68">
+                                    <rect key="frame" x="28" y="7" width="521" height="132"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <subviews>
+                                        <pdfView autoresizesSubviews="NO" wantsLayer="YES" displaysPageBreaks="NO" id="90" customClass="BDSKZoomablePDFView">
+                                            <rect key="frame" x="0.0" y="2" width="521" height="123"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        </pdfView>
+                                    </subviews>
+                                </view>
+                            </tabViewItem>
+                            <tabViewItem label="Log" identifier="3" id="100">
+                                <view key="view" id="101">
+                                    <rect key="frame" x="19" y="7" width="530" height="132"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <subviews>
+                                        <scrollView borderType="none" autohidesScrollers="YES" horizontalLineScroll="10" horizontalPageScroll="10" verticalLineScroll="10" verticalPageScroll="10" hasHorizontalScroller="NO" usesPredominantAxisScrolling="NO" id="102">
+                                            <rect key="frame" x="0.0" y="2" width="530" height="123"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                            <clipView key="contentView" id="uZj-E7-YzH">
+                                                <rect key="frame" x="0.0" y="0.0" width="530" height="123"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <subviews>
+                                                    <textView editable="NO" importsGraphics="NO" verticallyResizable="YES" usesFontPanel="YES" findStyle="panel" continuousSpellChecking="YES" usesRuler="YES" spellingCorrection="YES" smartInsertDelete="YES" id="103" customClass="BDSKZoomableTextView">
+                                                        <rect key="frame" x="0.0" y="0.0" width="530" height="123"/>
+                                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                        <color key="textColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                        <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                        <size key="minSize" width="530" height="123"/>
+                                                        <size key="maxSize" width="10000000" height="10000000"/>
+                                                        <color key="insertionPointColor" name="textColor" catalog="System" colorSpace="catalog"/>
+                                                    </textView>
+                                                </subviews>
+                                            </clipView>
+                                            <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="YES" id="200119">
+                                                <rect key="frame" x="-100" y="-100" width="87" height="18"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                            </scroller>
+                                            <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" doubleValue="1" horizontal="NO" id="200118">
+                                                <rect key="frame" x="514" y="0.0" width="16" height="122"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                            </scroller>
+                                        </scrollView>
+                                    </subviews>
+                                </view>
+                            </tabViewItem>
+                        </tabViewItems>
+                        <connections>
+                            <outlet property="delegate" destination="-2" id="92"/>
+                        </connections>
+                    </tabView>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="bottom" secondItem="64" secondAttribute="bottom" constant="-5" id="J21-6G-mN8"/>
+                    <constraint firstItem="64" firstAttribute="leading" secondItem="6" secondAttribute="leading" constant="5" id="XKO-rn-E1K"/>
+                    <constraint firstAttribute="trailing" secondItem="64" secondAttribute="trailing" constant="-3" id="fJX-yG-bNF"/>
+                    <constraint firstItem="64" firstAttribute="top" secondItem="6" secondAttribute="top" constant="-10" id="gig-PZ-HkH"/>
+                </constraints>
+            </view>
+            <connections>
+                <outlet property="delegate" destination="-2" id="77"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="150"/>
+        </window>
+        <customView id="93">
+            <rect key="frame" x="0.0" y="0.0" width="213" height="107"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <customView translatesAutoresizingMaskIntoConstraints="NO" id="94">
+                    <rect key="frame" x="0.0" y="15" width="213" height="92"/>
+                    <subviews>
+                        <customView hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="105">
+                            <rect key="frame" x="0.0" y="72" width="178" height="20"/>
+                            <subviews>
+                                <imageView toolTip="TeX had errors" translatesAutoresizingMaskIntoConstraints="NO" id="95">
+                                    <rect key="frame" x="4" y="0.0" width="16" height="16"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="16" id="F7L-St-oPC"/>
+                                        <constraint firstAttribute="height" constant="16" id="i6I-1y-zHt"/>
+                                    </constraints>
+                                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="BDSKCautionIcon" id="200114"/>
+                                </imageView>
+                                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="106">
+                                    <rect key="frame" x="21" y="1" width="159" height="14"/>
+                                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" title="TeX preview generation failed" id="200115">
+                                        <font key="font" metaFont="message" size="11"/>
+                                        <color key="textColor" red="1" green="0.0" blue="0.0" alpha="0.69999998809999997" colorSpace="calibratedRGB"/>
+                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                    </textFieldCell>
+                                </textField>
+                            </subviews>
+                            <constraints>
+                                <constraint firstItem="106" firstAttribute="leading" secondItem="95" secondAttribute="trailing" constant="3" id="EDi-x0-9qM"/>
+                                <constraint firstAttribute="trailing" secondItem="106" secondAttribute="trailing" id="HtZ-1m-epw"/>
+                                <constraint firstAttribute="bottom" secondItem="106" secondAttribute="bottom" constant="1" id="R9I-43-VHn"/>
+                                <constraint firstItem="95" firstAttribute="top" secondItem="105" secondAttribute="top" constant="4" id="bfc-Og-JS7"/>
+                                <constraint firstAttribute="bottom" secondItem="95" secondAttribute="bottom" id="hNH-lj-dtV"/>
+                                <constraint firstItem="95" firstAttribute="leading" secondItem="105" secondAttribute="leading" constant="4" id="itc-cO-YzT"/>
+                            </constraints>
+                        </customView>
+                        <progressIndicator wantsLayer="YES" horizontalHuggingPriority="750" verticalHuggingPriority="750" maxValue="100" displayedWhenStopped="NO" bezeled="NO" indeterminate="YES" style="spinning" translatesAutoresizingMaskIntoConstraints="NO" id="87">
+                            <rect key="frame" x="91" y="30" width="32" height="32"/>
+                        </progressIndicator>
+                    </subviews>
+                    <constraints>
+                        <constraint firstItem="87" firstAttribute="centerY" secondItem="94" secondAttribute="centerY" id="ZgE-pc-UQW"/>
+                        <constraint firstItem="87" firstAttribute="centerX" secondItem="94" secondAttribute="centerX" id="bR5-Xz-I7H"/>
+                        <constraint firstItem="105" firstAttribute="top" secondItem="94" secondAttribute="top" id="dzu-49-ayU"/>
+                        <constraint firstItem="105" firstAttribute="leading" secondItem="94" secondAttribute="leading" id="l53-SA-Dz0"/>
+                    </constraints>
+                </customView>
+            </subviews>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="94" secondAttribute="bottom" priority="750" constant="15" id="FiA-uN-OW2"/>
+                <constraint firstAttribute="trailing" secondItem="94" secondAttribute="trailing" id="efd-8a-LY0"/>
+                <constraint firstItem="94" firstAttribute="leading" secondItem="93" secondAttribute="leading" id="peV-fG-StB"/>
+                <constraint firstItem="94" firstAttribute="top" secondItem="93" secondAttribute="top" id="rHv-IQ-VC8"/>
+            </constraints>
+            <point key="canvasLocation" x="150" y="345"/>
+        </customView>
+    </objects>
+    <resources>
+        <image name="BDSKCautionIcon" width="128" height="128"/>
+    </resources>
+</document>

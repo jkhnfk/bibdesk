@@ -1,0 +1,1113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="NSApplication">
+            <connections>
+                <outlet property="delegate" destination="214" id="217"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <menu title="MainMenu" systemMenu="main" id="29" userLabel="MainMenu">
+            <items>
+                <menuItem title="BibDesk" id="56">
+                    <menu key="submenu" title="BibDesk" systemMenu="apple" id="57">
+                        <items>
+                            <menuItem title="About BibDesk" id="58">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="orderFrontStandardAboutPanel:" target="-2" id="142"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Preferences…" keyEquivalent="," id="129">
+                                <connections>
+                                    <action selector="showWindow:" target="1248" id="1249"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Check for Updates…" id="386">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="checkForUpdates:" target="1235" id="1236"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="143">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Services" id="131">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Services" systemMenu="services" id="130"/>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="144"/>
+                            <menuItem title="Hide BibDesk" keyEquivalent="h" id="134">
+                                <connections>
+                                    <action selector="hide:" target="-2" id="152"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Hide Others" keyEquivalent="h" id="145">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="hideOtherApplications:" target="-2" id="146"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show All" id="150">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="unhideAllApplications:" target="-2" id="153"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="149">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Quit BibDesk" keyEquivalent="q" id="136">
+                                <connections>
+                                    <action selector="terminate:" target="-2" id="139"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="File" id="83">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="File" id="81">
+                        <items>
+                            <menuItem title="New Bibliography" keyEquivalent="N" id="82">
+                                <connections>
+                                    <action selector="newDocument:" target="-1" id="194"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="322"/>
+                            <menuItem title="Open…" keyEquivalent="o" id="72">
+                                <connections>
+                                    <action selector="openDocument:" target="-1" id="195"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Open Recent" id="124">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Open Recent" systemMenu="recentDocuments" id="125">
+                                    <items>
+                                        <menuItem title="Clear Menu" id="126">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="clearRecentDocuments:" target="-1" id="127"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Open Using Filter…" keyEquivalent="O" id="430">
+                                <connections>
+                                    <action selector="openDocumentUsingFilter:" target="-1" id="961"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Open Using Temporary Cite Keys…" id="1006">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="openDocumentUsingPhonyCiteKeys:" target="-1" id="1007"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="79"/>
+                            <menuItem title="New Template" id="1164">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="newTemplateDocument:" target="-1" id="1166"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Open Template…" id="1167">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="openTemplateDocument:" target="-1" id="1169"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1163"/>
+                            <menuItem title="Close" keyEquivalent="w" id="73">
+                                <connections>
+                                    <action selector="performClose:" target="-1" id="193"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Save" keyEquivalent="s" id="75">
+                                <connections>
+                                    <action selector="saveDocument:" target="-1" id="196"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Save As…" keyEquivalent="S" id="80">
+                                <connections>
+                                    <action selector="saveDocumentAs:" target="-1" id="197"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Export…" id="1012">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="saveDocumentTo:" target="-1" id="1014"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Revert" id="112">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="revertDocumentToSaved:" target="-1" id="198"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="450"/>
+                            <menuItem title="Print…" keyEquivalent="p" id="471">
+                                <connections>
+                                    <action selector="printDocument:" target="-1" id="473"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Print Selection…" keyEquivalent="p" id="1325">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="printSelection:" target="-1" id="1327"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Edit" id="163">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Edit" id="169">
+                        <items>
+                            <menuItem title="Undo" keyEquivalent="z" id="158">
+                                <connections>
+                                    <action selector="undo:" target="-1" id="180"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Redo" keyEquivalent="Z" id="173">
+                                <connections>
+                                    <action selector="redo:" target="-1" id="178"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="156">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Cut" keyEquivalent="x" id="160">
+                                <connections>
+                                    <action selector="cut:" target="-1" id="175"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Cut" alternate="YES" keyEquivalent="x" id="775">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="alternateCut:" target="-1" id="777"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Copy" keyEquivalent="c" id="157">
+                                <connections>
+                                    <action selector="copy:" target="-1" id="181"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Copy" alternate="YES" keyEquivalent="c" id="1021">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="copy:" target="-1" id="1022"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Copy As" id="532">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Copy As" id="533">
+                                    <items>
+                                        <menuItem title="TeX Cite Command" tag="1" id="531">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="763"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="537"/>
+                                        <menuItem title="BibTeX Record" id="534">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="764"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Minimal BibTeX Record" tag="6" id="635">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="765"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="RIS Record" tag="7" id="651">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="766"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Rich Text" tag="3" id="536">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="767"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="PDF" tag="2" id="535">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="768"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="LaTeX" tag="4" id="728">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="769"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Amsrefs LaTeX" tag="5" id="834">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="835"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Item URL" tag="8" id="1200">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="copyAsAction:" target="-1" id="1201"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Template" id="1002">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <menu key="submenu" title="Template" id="1003">
+                                                <items>
+                                                    <menuItem id="mhA-pN-GjO">
+                                                        <modifierMask key="keyEquivalentModifierMask"/>
+                                                        <connections>
+                                                            <action selector="copyAsAction:" target="-1" id="BfD-Yp-zUb"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                </items>
+                                                <connections>
+                                                    <outlet property="delegate" destination="SzH-Pt-EtW" id="Y29-Ih-F7G"/>
+                                                </connections>
+                                            </menu>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Paste" keyEquivalent="v" id="171">
+                                <connections>
+                                    <action selector="paste:" target="-1" id="176"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Paste and Merge" id="RTs-W9-9oH">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="pasteAndMerge:" target="-1" id="Z5W-dm-pZ8"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Delete" id="164">
+                                <string key="keyEquivalent" base64-UTF8="YES">
+CA
+</string>
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="delete:" target="-1" id="762"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Delete from Library" alternate="YES" id="772">
+                                <string key="keyEquivalent" base64-UTF8="YES">
+CA
+</string>
+                                <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                                <connections>
+                                    <action selector="alternateDelete:" target="-1" id="774"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Duplicate" keyEquivalent="d" id="658">
+                                <connections>
+                                    <action selector="duplicate:" target="-1" id="660"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="174">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Select All" keyEquivalent="a" id="172">
+                                <connections>
+                                    <action selector="selectAll:" target="-1" id="179"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select All Publications" alternate="YES" keyEquivalent="a" id="778">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="selectAllPublications:" target="-1" id="780"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select None" keyEquivalent="A" id="781">
+                                <connections>
+                                    <action selector="deselectAll:" target="-1" id="787"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select No Publications" alternate="YES" keyEquivalent="A" id="783">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="deselectAllPublications:" target="-1" id="785"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select Library" keyEquivalent="a" id="788">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="selectLibraryGroup:" target="-1" id="790"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Invert Selection" id="1129">
+                                <connections>
+                                    <action selector="invertSelection:" target="-1" id="1130"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="786">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Get Info" keyEquivalent="i" id="1089">
+                                <connections>
+                                    <action selector="editAction:" target="-1" id="1090"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Quick Look" keyEquivalent="y" id="1188">
+                                <connections>
+                                    <action selector="previewAction:" target="-1" id="1189"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="583">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Edit Field as Raw BibTeX" keyEquivalent="r" id="752">
+                                <connections>
+                                    <action selector="editSelectedFieldAsRawBibTeX:" target="-1" id="753"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1272">
+                                <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                            </menuItem>
+                            <menuItem title="Find" id="667">
+                                <menu key="submenu" title="Find" id="668">
+                                    <items>
+                                        <menuItem title="Database Search" keyEquivalent="f" id="824">
+                                            <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                            <connections>
+                                                <action selector="makeSearchFieldKey:" target="-1" id="825"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="823">
+                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                        </menuItem>
+                                        <menuItem title="Database Find and Replace…" keyEquivalent="F" id="820">
+                                            <connections>
+                                                <action selector="showFindPanel:" target="-1" id="821"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="822">
+                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                        </menuItem>
+                                        <menuItem title="Find…" tag="1" keyEquivalent="f" id="669">
+                                            <connections>
+                                                <action selector="performFindPanelAction:" target="-1" id="675"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Find Next" tag="2" keyEquivalent="g" id="672">
+                                            <connections>
+                                                <action selector="performFindPanelAction:" target="-1" id="678"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Find Previous" tag="3" keyEquivalent="G" id="671">
+                                            <connections>
+                                                <action selector="performFindPanelAction:" target="-1" id="674"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Use Selection for Find" tag="7" keyEquivalent="e" id="673">
+                                            <connections>
+                                                <action selector="performFindPanelAction:" target="-1" id="676"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Jump to Selection" keyEquivalent="j" id="670">
+                                            <connections>
+                                                <action selector="centerSelectionInVisibleArea:" target="-1" id="677"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Spelling and Grammar" id="184">
+                                <menu key="submenu" title="Spelling and Grammar" id="185">
+                                    <items>
+                                        <menuItem title="Show Spelling and Grammar" keyEquivalent=":" id="187">
+                                            <connections>
+                                                <action selector="showGuessPanel:" target="-1" id="188"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Check Document Now" keyEquivalent=";" id="189">
+                                            <connections>
+                                                <action selector="checkSpelling:" target="-1" id="190"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="yLO-o3-xkf"/>
+                                        <menuItem title="Check Spelling While Typing" id="191">
+                                            <connections>
+                                                <action selector="toggleContinuousSpellChecking:" target="-1" id="192"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Check Grammar With Spelling" id="ZeC-uu-617">
+                                            <connections>
+                                                <action selector="toggleGrammarChecking:" target="-1" id="6Ky-fZ-RZb"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Correct Spelling Automatically" id="osb-Q5-P0e">
+                                            <connections>
+                                                <action selector="toggleAutomaticSpellingCorrection:" target="-1" id="M7X-PX-f7r"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="View" id="599">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="View" id="598">
+                        <items>
+                            <menuItem title="Columns" id="610">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Columns" id="611">
+                                    <items>
+                                        <menuItem isSeparatorItem="YES" tag="47" id="613">
+                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                        </menuItem>
+                                        <menuItem title="Add Other…" tag="47" id="612">
+                                            <connections>
+                                                <action selector="columnsMenuAddTableColumn:" target="-1" id="614"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                    <connections>
+                                        <outlet property="delegate" destination="214" id="1020"/>
+                                    </connections>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Groups Sorting" id="741">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Groups Sorting" id="742">
+                                    <items>
+                                        <menuItem title="Sort By Group Name" id="746">
+                                            <connections>
+                                                <action selector="sortGroupsByGroup:" target="-1" id="748"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Sort By Count" id="747">
+                                            <connections>
+                                                <action selector="sortGroupsByCount:" target="-1" id="749"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Group Fields" id="1255">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Group Fields" id="1256">
+                                    <items>
+                                        <menuItem isSeparatorItem="YES" id="1264"/>
+                                        <menuItem title="Add Group Field…" id="1258">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="addGroupFieldAction:" target="-1" id="1265"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Remove Group Field…" id="1259">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="removeGroupFieldAction:" target="-1" id="1266"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                    <connections>
+                                        <outlet property="delegate" destination="214" id="1262"/>
+                                    </connections>
+                                </menu>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="601"/>
+                            <menuItem title="Bottom Preview" id="892">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Bottom Preview" id="893">
+                                    <items>
+                                        <menuItem title="Files" tag="1" id="894">
+                                            <connections>
+                                                <action selector="changePreviewDisplay:" target="-1" id="897"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="TeX" tag="2" id="895">
+                                            <connections>
+                                                <action selector="changePreviewDisplay:" target="-1" id="898"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="1192">
+                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                        </menuItem>
+                                    </items>
+                                    <connections>
+                                        <outlet property="delegate" destination="SzH-Pt-EtW" id="DCa-wt-lS9"/>
+                                    </connections>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Side Preview" id="1202">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Side Preview" id="1203">
+                                    <items>
+                                        <menuItem title="Files" tag="1" id="1205">
+                                            <connections>
+                                                <action selector="changeSidePreviewDisplay:" target="-1" id="1209"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="1204">
+                                            <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                        </menuItem>
+                                    </items>
+                                    <connections>
+                                        <outlet property="delegate" destination="SzH-Pt-EtW" id="2Ue-x7-LFT"/>
+                                    </connections>
+                                </menu>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="891"/>
+                            <menuItem title="Show Custom Citations" keyEquivalent="c" id="602">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="toggleShowingCustomCitations:" target="-1" id="603"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="604"/>
+                            <menuItem title="Show Groups" id="616">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="toggleGroups:" target="-1" id="1308"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Sidebar" keyEquivalent="s" id="1304">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="toggleSideBar:" target="-1" id="76Z-As-Y2q"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Status Bar" keyEquivalent="b" id="1306">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="toggleStatusBar:" target="-1" id="1307"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Toolbar" keyEquivalent="b" id="606">
+                                <connections>
+                                    <action selector="toggleToolbarShown:" target="-1" id="607"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Customize Toolbar…" id="605">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="runToolbarCustomizationPalette:" target="-1" id="608"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Enter Full Screen" keyEquivalent="f" id="tum-Y3-BdX">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="toggleFullScreen:" target="-1" id="o0y-f5-HdU"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="890"/>
+                            <menuItem title="Font" id="836">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Font" systemMenu="font" id="837">
+                                    <items>
+                                        <menuItem title="Show Fonts" keyEquivalent="t" id="868">
+                                            <connections>
+                                                <action selector="orderFrontFontPanel:" target="292" id="871"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Bold" tag="2" id="845">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="addFontTrait:" target="292" id="879"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Italic" tag="1" id="847">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="addFontTrait:" target="292" id="886"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Underline" id="853">
+                                            <modifierMask key="keyEquivalentModifierMask"/>
+                                            <connections>
+                                                <action selector="underline:" target="-1" id="870"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem isSeparatorItem="YES" id="854"/>
+                                        <menuItem title="Bigger" tag="3" keyEquivalent="+" id="862">
+                                            <connections>
+                                                <action selector="modifyFont:" target="292" id="872"/>
+                                            </connections>
+                                        </menuItem>
+                                        <menuItem title="Smaller" tag="4" keyEquivalent="-" id="864">
+                                            <connections>
+                                                <action selector="modifyFont:" target="292" id="882"/>
+                                            </connections>
+                                        </menuItem>
+                                    </items>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Show Colors" keyEquivalent="C" id="1223">
+                                <connections>
+                                    <action selector="orderFrontColorPanel:" target="-1" id="1229"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Database" id="1052">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Database" id="1053">
+                        <items>
+                            <menuItem title="Document Info" keyEquivalent="i" id="1076">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="showDocumentInfoWindow:" target="-1" id="1080"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Macros" keyEquivalent="M" id="1077">
+                                <connections>
+                                    <action selector="showMacrosWindow:" target="-1" id="1079"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Convert File and URL Fields…" id="1183">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="migrateFiles:" target="-1" id="1184"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1078"/>
+                            <menuItem title="New Smart Group…" keyEquivalent="g" id="1055">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="addSmartGroupAction:" target="-1" id="1067"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Static Group" keyEquivalent="g" id="1056">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="addStaticGroupAction:" target="-1" id="1065"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New External File Group…" id="1057">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="addURLGroupAction:" target="-1" id="1064"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Script Group…" id="1058">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="addScriptGroupAction:" target="-1" id="1069"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Search Group…" id="1059">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="addSearchGroupAction:" target="-1" id="1071"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Static Group With Selection" id="1060">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="editNewStaticGroupWithSelection:" target="-1" id="1068"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Field Group With Selection" id="1151">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="editNewCategoryGroupWithSelection:" target="-1" id="1153"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1061"/>
+                            <menuItem title="Refresh Shared Groups" id="1062">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="refreshSharedBrowsing:" target="-1" id="1066"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Refresh All External Groups" id="1063">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="refreshAllExternalGroups:" target="-1" id="1070"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1072"/>
+                            <menuItem title="Merge In External Publications" id="1073">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="mergeInExternalPublications:" target="-1" id="1074"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1075"/>
+                            <menuItem title="Select Duplicates" id="1081">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="selectDuplicates:" target="-1" id="1085"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select Possible Duplicates" id="1082">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="selectPossibleDuplicates:" target="-1" id="1086"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select Incomplete Publications" id="1083">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="selectIncompletePublications:" target="-1" id="1088"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select Publications From .aux File" id="1310">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="selectPublicationsFromAuxFile:" target="-1" id="1312"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Select Crossrefs" id="1313">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="selectCrossrefs:" target="-1" id="1315"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Sort Publications for Crossrefs" id="1084">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="sortForCrossrefs:" target="-1" id="1087"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Publication" id="323">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Publication" id="324">
+                        <items>
+                            <menuItem title="New Publication" keyEquivalent="n" id="325">
+                                <connections>
+                                    <action selector="newPub:" target="-1" id="328"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Publication with Crossref" alternate="YES" keyEquivalent="n" id="647">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="createNewPubUsingCrossrefAction:" target="-1" id="649"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Publications from Clipboard…" keyEquivalent="l" id="624">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="importFromPasteboardAction:" target="-1" id="626"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Publications from File…" keyEquivalent="L" id="638">
+                                <connections>
+                                    <action selector="importFromFileAction:" target="-1" id="640"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="New Publications from Web…" keyEquivalent="l" id="629">
+                                <connections>
+                                    <action selector="importFromWebAction:" target="-1" id="631"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="435"/>
+                            <menuItem title="Select Parent Publication" id="648">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="selectCrossrefParentAction:" target="-1" id="650"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="643"/>
+                            <menuItem title="Duplicate Title to Booktitle" id="683">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="duplicateTitleToBooktitle:" target="-1" id="686"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="685"/>
+                            <menuItem title="Generate Cite Key" keyEquivalent="k" id="559">
+                                <connections>
+                                    <action selector="generateCiteKey:" target="-1" id="560"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="AutoFile Files…" keyEquivalent="K" id="478">
+                                <connections>
+                                    <action selector="consolidateLinkedFiles:" target="-1" id="479"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="558"/>
+                            <menuItem title="Add Field…" keyEquivalent="n" id="1287">
+                                <modifierMask key="keyEquivalentModifierMask" control="YES" command="YES"/>
+                                <connections>
+                                    <action selector="raiseAddField:" target="-1" id="1290"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Remove Field…" id="1288">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="raiseDelField:" target="-1" id="1291"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Change Field Name…" id="1289">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="raiseChangeFieldName:" target="-1" id="1292"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1286"/>
+                            <menuItem title="Open Files" id="437">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="openLinkedFile:" target="-1" id="811"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Reveal Files in Finder" id="806">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="revealLinkedFile:" target="-1" id="810"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Open URLs in Browser" id="808">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="openLinkedURL:" target="-1" id="1298"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Notes For Files" id="1133">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showNotesForLinkedFile:" target="-1" id="1135"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Download URLs" id="IkP-pp-jhp">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="downloadRemoteURL:" target="-1" id="hj6-M0-M3V"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Choose File…" id="wjq-wT-VYY">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="chooseLocalFile:" target="-1" id="Zyy-fQ-l3k"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Choose URL…" id="hcr-Mo-vyk">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="chooseRemoteURL:" target="-1" id="glS-GV-lBh"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="gfp-Zy-6N0"/>
+                            <menuItem title="Share" id="F67-vn-Jgz">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="Share" id="9js-A4-ZBi">
+                                    <connections>
+                                        <outlet property="delegate" destination="214" id="Kn3-Bb-Hgh"/>
+                                    </connections>
+                                </menu>
+                            </menuItem>
+                            <menuItem title="Send to LyX" id="1015">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="sendToLyX:" target="-1" id="1017"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Searches" id="1136">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Searches" id="1137">
+                        <items>
+                            <menuItem title="New Search Group…" id="1139">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="addSearchGroupAction:" target="-1" id="1142"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Add Search Bookmark…" keyEquivalent="d" id="1138">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="addSearchBookmark:" target="-1" id="1144"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Edit Search Bookmarks…" keyEquivalent="b" id="1141">
+                                <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
+                                <connections>
+                                    <action selector="showWindow:" target="YuN-Uf-dgv" id="N5I-Z2-Fia"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                        <connections>
+                            <outlet property="delegate" destination="YuN-Uf-dgv" id="uxY-BT-K0L"/>
+                        </connections>
+                    </menu>
+                </menuItem>
+                <menuItem title="Bookmarks" id="1170">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Bookmarks" id="1171">
+                        <items>
+                            <menuItem title="New Web Group" id="1316">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="addWebGroupAction:" target="-1" id="1318"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Add Bookmark…" id="1172">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="addBookmark:" target="-1" id="1175"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Edit Bookmarks…" id="1173">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showWindow:" target="I9c-Q4-e2D" id="DGN-h1-RJB"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="1319"/>
+                            <menuItem title="History" id="1320">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <menu key="submenu" title="History" id="1321">
+                                    <connections>
+                                        <outlet property="delegate" destination="214" id="1324"/>
+                                    </connections>
+                                </menu>
+                            </menuItem>
+                        </items>
+                        <connections>
+                            <outlet property="delegate" destination="I9c-Q4-e2D" id="5FM-54-OwP"/>
+                        </connections>
+                    </menu>
+                </menuItem>
+                <menuItem title="Window" id="19">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Window" systemMenu="window" id="24">
+                        <items>
+                            <menuItem title="Minimize" keyEquivalent="m" id="23">
+                                <connections>
+                                    <action selector="performMiniaturize:" target="-1" id="37"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Zoom" id="1215">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="performZoom:" target="-1" id="1216"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="229"/>
+                            <menuItem title="TeX Preview" keyEquivalent="T" id="224">
+                                <connections>
+                                    <action selector="toggleShowingPreviewPanel:" target="-1" id="680"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Errors" keyEquivalent="E" id="418">
+                                <connections>
+                                    <action selector="toggleShowingErrorPanel:" target="-1" id="666"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Orphaned Files" id="1008">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="toggleShowingOrphanedFilesPanel:" target="-1" id="1009"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Match Files" id="1131">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="matchFiles:" target="-1" id="1132"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="225"/>
+                            <menuItem title="Bring All to Front" id="5">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="arrangeInFront:" target="-1" id="39"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+                <menuItem title="Help" id="103">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Help" id="106">
+                        <items>
+                            <menuItem title="BibDesk Help" keyEquivalent="?" id="111">
+                                <connections>
+                                    <action selector="showHelp:" target="-1" id="122"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="385"/>
+                            <menuItem title="Show Release Notes" id="591">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showRelNotes:" target="214" id="595"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Show Read Me" id="594">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showReadMeFile:" target="214" id="596"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem isSeparatorItem="YES" id="623"/>
+                            <menuItem title="Visit BibDesk Web Site" id="384">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="visitWebSite:" target="214" id="388"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Visit BibDesk Wiki" id="1159">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="visitWiki:" target="214" id="1160"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Report a Bug" id="1147">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="reportBug:" target="214" id="1161"/>
+                                </connections>
+                            </menuItem>
+                            <menuItem title="Request a Feature" id="1148">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="requestFeature:" target="214" id="1162"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                    </menu>
+                </menuItem>
+            </items>
+            <connections>
+                <outlet property="delegate" destination="214" id="555"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="152"/>
+        </menu>
+        <customObject id="214" userLabel="AppController" customClass="BDSKAppController">
+            <connections>
+                <outlet property="columnsMenu" destination="611" id="1023"/>
+                <outlet property="groupFieldMenu" destination="1256" id="1261"/>
+                <outlet property="groupSortMenu" destination="742" id="1024"/>
+                <outlet property="historyMenu" destination="1321" id="1323"/>
+                <outlet property="shareMenu" destination="9js-A4-ZBi" id="i5L-px-YWA"/>
+            </connections>
+        </customObject>
+        <customObject id="292" userLabel="Font Manager" customClass="NSFontManager"/>
+        <customObject id="956" userLabel="Document Controller" customClass="BDSKDocumentController"/>
+        <customObject id="1235" userLabel="Updater Controller" customClass="SPUStandardUpdaterController">
+            <connections>
+                <outlet property="updaterDelegate" destination="214" id="TUz-yC-Aqr"/>
+            </connections>
+        </customObject>
+        <customObject id="1248" userLabel="Preference Controller" customClass="BDSKPreferenceController">
+            <connections>
+                <outlet property="updaterController" destination="1235" id="Byj-Ml-W89"/>
+            </connections>
+        </customObject>
+        <customObject id="YuN-Uf-dgv" customClass="BDSKSearchBookmarkController"/>
+        <customObject id="I9c-Q4-e2D" customClass="BDSKBookmarkController"/>
+        <customObject id="SzH-Pt-EtW" customClass="BDSKTemplateMenuController"/>
+    </objects>
+</document>

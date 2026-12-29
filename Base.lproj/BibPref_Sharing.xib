@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BibPref_Sharing">
+            <connections>
+                <outlet property="enableBrowsingButton" destination="6" id="16"/>
+                <outlet property="enableSharingButton" destination="7" id="17"/>
+                <outlet property="passwordField" destination="9" id="19"/>
+                <outlet property="sharedNameField" destination="8" id="18"/>
+                <outlet property="statusField" destination="27" id="28"/>
+                <outlet property="statusImageView" destination="74" id="76"/>
+                <outlet property="usePasswordButton" destination="12" id="25"/>
+                <outlet property="usedNameField" destination="56" id="61"/>
+                <outlet property="view" destination="5" id="46"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="5" userLabel="View">
+            <rect key="frame" x="0.0" y="0.0" width="452" height="200"/>
+            <subviews>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="57">
+                    <rect key="frame" x="81" y="20" width="77" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" state="on" alignment="right" title="Used name:" id="73">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="56">
+                    <rect key="frame" x="162" y="20" width="272" height="16"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" sendsActionOnEndEditing="YES" state="on" id="72">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="57" id="60"/>
+                    </connections>
+                </textField>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="33">
+                    <rect key="frame" x="111" y="44" width="47" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" state="on" alignment="right" title="Status:" id="71">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="27">
+                    <rect key="frame" x="180" y="44" width="254" height="16"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" sendsActionOnEndEditing="YES" state="on" id="70">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="33" id="36"/>
+                    </connections>
+                </textField>
+                <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="12">
+                    <rect key="frame" x="18" y="70" width="138" height="18"/>
+                    <buttonCell key="cell" type="check" title="Require password:" bezelStyle="regularSquare" imagePosition="left" alignment="right" inset="2" id="69">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="XpF-7e-rBu" name="value" keyPath="values.BDSKBrowsingRequiresPasswordKey" id="40o-cM-YNI"/>
+                        <binding destination="XpF-7e-rBu" name="enabled" keyPath="values.BDSKShouldShareFilesKey" id="NjX-jC-xcT"/>
+                    </connections>
+                </button>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="11">
+                    <rect key="frame" x="70" y="102" width="88" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Shared name:" id="68">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="9" customClass="BDSKSecureTextField">
+                    <rect key="frame" x="164" y="68" width="268" height="21"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="67" customClass="BDSKSecureTextFieldCell">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="12" id="35"/>
+                        <binding destination="-2" name="value" keyPath="password" id="dSJ-xg-3hT"/>
+                        <binding destination="XpF-7e-rBu" name="enabled" keyPath="values.BDSKBrowsingRequiresPasswordKey" id="xZg-69-zsA"/>
+                        <binding destination="XpF-7e-rBu" name="enabled2" keyPath="values.BDSKShouldShareFilesKey" previousBinding="xZg-69-zsA" id="jLV-5Y-b8y">
+                            <dictionary key="options">
+                                <integer key="NSMultipleValuesPlaceholder" value="-1"/>
+                                <integer key="NSNoSelectionPlaceholder" value="-1"/>
+                                <integer key="NSNotApplicablePlaceholder" value="-1"/>
+                                <integer key="NSNullPlaceholder" value="-1"/>
+                            </dictionary>
+                        </binding>
+                        <outlet property="nextKeyView" destination="6" id="32"/>
+                    </connections>
+                </textField>
+                <textField horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="8">
+                    <rect key="frame" x="164" y="99" width="268" height="21"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="66">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="11" id="34"/>
+                        <binding destination="XpF-7e-rBu" name="value" keyPath="values.BDSKSharingNameKey" id="1WJ-WY-7Yg"/>
+                        <binding destination="XpF-7e-rBu" name="enabled" keyPath="values.BDSKShouldShareFilesKey" id="XlR-C3-jUE"/>
+                        <outlet property="nextKeyView" destination="9" id="31"/>
+                    </connections>
+                </textField>
+                <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="7">
+                    <rect key="frame" x="18" y="127" width="172" height="18"/>
+                    <buttonCell key="cell" type="check" title="Share my bibliographies" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="65">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="XpF-7e-rBu" name="value" keyPath="values.BDSKShouldShareFilesKey" id="qbK-Xg-eKm"/>
+                        <outlet property="nextKeyView" destination="8" id="30"/>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="6">
+                    <rect key="frame" x="18" y="163" width="210" height="18"/>
+                    <buttonCell key="cell" type="check" title="Look for shared bibliographies" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="64">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="XpF-7e-rBu" name="value" keyPath="values.BDSKShouldLookForSharedFilesKey" id="0ZM-AQ-DBj"/>
+                        <outlet property="nextKeyView" destination="7" id="29"/>
+                    </connections>
+                </button>
+                <imageView translatesAutoresizingMaskIntoConstraints="NO" id="74">
+                    <rect key="frame" x="164" y="44" width="16" height="16"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="16" id="ZIG-ba-BxW"/>
+                        <constraint firstAttribute="width" constant="16" id="amP-Xt-nxu"/>
+                    </constraints>
+                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" id="75"/>
+                </imageView>
+            </subviews>
+            <constraints>
+                <constraint firstItem="56" firstAttribute="trailing" secondItem="8" secondAttribute="trailing" id="0v4-Ma-Ik9"/>
+                <constraint firstItem="7" firstAttribute="top" secondItem="6" secondAttribute="bottom" constant="20" id="1WK-JE-92w"/>
+                <constraint firstItem="27" firstAttribute="firstBaseline" secondItem="33" secondAttribute="firstBaseline" id="4JA-K1-KfW"/>
+                <constraint firstItem="9" firstAttribute="firstBaseline" secondItem="12" secondAttribute="firstBaseline" id="4lu-xs-jIH"/>
+                <constraint firstItem="7" firstAttribute="leading" secondItem="6" secondAttribute="leading" id="4uh-94-fIj"/>
+                <constraint firstItem="27" firstAttribute="trailing" secondItem="8" secondAttribute="trailing" id="BqV-oF-sKb"/>
+                <constraint firstItem="6" firstAttribute="top" secondItem="5" secondAttribute="top" constant="20" symbolic="YES" id="Fn1-pD-dgF"/>
+                <constraint firstItem="8" firstAttribute="firstBaseline" secondItem="11" secondAttribute="firstBaseline" id="HQY-mO-NdQ"/>
+                <constraint firstAttribute="trailing" secondItem="8" secondAttribute="trailing" constant="20" symbolic="YES" id="Hid-Lz-YtQ"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="6" secondAttribute="trailing" constant="20" symbolic="YES" id="Kja-w8-qXd"/>
+                <constraint firstItem="8" firstAttribute="leading" secondItem="11" secondAttribute="trailing" constant="8" symbolic="YES" id="NOo-uv-5Cg"/>
+                <constraint firstItem="11" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="SZz-nY-TSN"/>
+                <constraint firstItem="8" firstAttribute="top" secondItem="7" secondAttribute="bottom" constant="8" symbolic="YES" id="Tpa-bn-fEt"/>
+                <constraint firstItem="56" firstAttribute="top" secondItem="27" secondAttribute="bottom" constant="8" symbolic="YES" id="TvJ-uT-fFx"/>
+                <constraint firstItem="56" firstAttribute="leading" secondItem="57" secondAttribute="trailing" constant="8" symbolic="YES" id="Un6-4j-GQi"/>
+                <constraint firstItem="57" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="Wjo-XQ-4hF"/>
+                <constraint firstItem="27" firstAttribute="top" secondItem="9" secondAttribute="bottom" constant="8" symbolic="YES" id="X4k-se-DVc"/>
+                <constraint firstItem="74" firstAttribute="leading" secondItem="8" secondAttribute="leading" id="afx-WQ-5qT"/>
+                <constraint firstItem="9" firstAttribute="leading" secondItem="12" secondAttribute="trailing" constant="8" symbolic="YES" id="dFT-FX-0rJ"/>
+                <constraint firstItem="74" firstAttribute="leading" secondItem="33" secondAttribute="trailing" constant="8" symbolic="YES" id="fot-SG-fd3"/>
+                <constraint firstItem="9" firstAttribute="trailing" secondItem="8" secondAttribute="trailing" id="fyV-FW-Izt"/>
+                <constraint firstItem="33" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="g26-qu-Ry2"/>
+                <constraint firstItem="27" firstAttribute="leading" secondItem="74" secondAttribute="trailing" constant="2" id="iVz-jM-Hgd"/>
+                <constraint firstItem="9" firstAttribute="top" secondItem="8" secondAttribute="bottom" constant="10" symbolic="YES" id="oBZ-uA-2xq"/>
+                <constraint firstItem="56" firstAttribute="leading" secondItem="8" secondAttribute="leading" id="oeH-z1-yqA"/>
+                <constraint firstItem="56" firstAttribute="firstBaseline" secondItem="57" secondAttribute="firstBaseline" id="qiZ-Mz-u2c"/>
+                <constraint firstAttribute="bottom" secondItem="56" secondAttribute="bottom" constant="20" symbolic="YES" id="s31-lf-1kt"/>
+                <constraint firstItem="27" firstAttribute="centerY" secondItem="74" secondAttribute="centerY" id="s5c-RS-Wkw"/>
+                <constraint firstItem="9" firstAttribute="leading" secondItem="8" secondAttribute="leading" id="skF-bS-J74"/>
+                <constraint firstItem="6" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="ugE-qB-Kq7"/>
+                <constraint firstItem="12" firstAttribute="leading" secondItem="6" secondAttribute="leading" id="wLo-W7-lV4"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="7" secondAttribute="trailing" constant="20" symbolic="YES" id="ylS-4J-qGk"/>
+            </constraints>
+            <point key="canvasLocation" x="139" y="154"/>
+        </customView>
+        <userDefaultsController representsSharedInstance="YES" id="XpF-7e-rBu"/>
+    </objects>
+</document>

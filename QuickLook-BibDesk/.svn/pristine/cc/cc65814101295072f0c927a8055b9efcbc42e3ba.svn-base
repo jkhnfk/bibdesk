@@ -1,0 +1,5 @@
+#include "QuickLook-BibDesk-Common.xcconfig"
+
+SKIP_INSTALL = YES
+
+DEBUG_INFORMATION_FORMAT = dwarf-with-dsym

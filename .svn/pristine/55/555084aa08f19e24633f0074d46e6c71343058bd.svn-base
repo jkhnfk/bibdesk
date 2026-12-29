@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BibDocument">
+            <connections>
+                <outlet property="actionMenu" destination="433" id="532"/>
+                <outlet property="actionMenuButton" destination="834" id="841"/>
+                <outlet property="bottomPreviewButton" destination="101662" id="101678"/>
+                <outlet property="documentWindow" destination="5" id="206"/>
+                <outlet property="groupActionButton" destination="101665" id="101677"/>
+                <outlet property="groupActionMenuButton" destination="872" id="877"/>
+                <outlet property="groupAddButton" destination="101666" id="101676"/>
+                <outlet property="groupButtonView" destination="101741" id="101742"/>
+                <outlet property="groupButtonViewWidthConstraint" destination="7QF-9x-IzU" id="ABc-X2-aZr"/>
+                <outlet property="groupFieldMenu" destination="101632" id="101637"/>
+                <outlet property="groupMenu" destination="819" id="876"/>
+                <outlet property="searchField" destination="833" id="840"/>
+                <outlet property="sharingMenu" destination="BHY-Lx-e9N" id="SQe-BZ-7Cm"/>
+                <outlet property="sidePreviewButton" destination="101673" id="101679"/>
+                <outlet property="sidePreviewButtonView" destination="wyF-ch-LiL" id="uD2-1M-dtX"/>
+                <outlet property="sidePreviewButtonViewWidthConstraint" destination="60d-JF-gyX" id="4Ie-A2-gGT"/>
+                <outlet property="statusBar" destination="101726" id="101743"/>
+                <outlet property="window" destination="5" id="512"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <window allowsToolTipsWhenApplicationIsInactive="NO" visibleAtLaunch="NO" animationBehavior="default" id="5" userLabel="Window">
+            <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+            <windowCollectionBehavior key="collectionBehavior" fullScreenPrimary="YES"/>
+            <windowPositionMask key="initialPositionMask" leftStrut="YES" topStrut="YES" bottomStrut="YES"/>
+            <rect key="contentRect" x="246" y="378" width="760" height="480"/>
+            <rect key="screenRect" x="0.0" y="0.0" width="1280" height="775"/>
+            <value key="minSize" type="size" width="400" height="300"/>
+            <view key="contentView" id="6">
+                <rect key="frame" x="0.0" y="0.0" width="760" height="480"/>
+                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                <subviews>
+                    <customView translatesAutoresizingMaskIntoConstraints="NO" id="101726" customClass="BDSKStatusBar">
+                        <rect key="frame" x="0.0" y="0.0" width="760" height="24"/>
+                        <subviews>
+                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="wyF-ch-LiL">
+                                <rect key="frame" x="640" y="0.0" width="120" height="24"/>
+                                <subviews>
+                                    <segmentedControl verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="101673">
+                                        <rect key="frame" x="-2" y="1" width="61" height="21"/>
+                                        <segmentedCell key="cell" controlSize="small" borderStyle="border" alignment="left" style="texturedRounded" trackingMode="selectOne" id="101674">
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <segments>
+                                                <segment image="BDSKPreviewDisplayText" imageScaling="none" width="27"/>
+                                                <segment image="BDSKPreviewDisplayFiles" imageScaling="none" width="25" selected="YES" tag="1"/>
+                                            </segments>
+                                        </segmentedCell>
+                                        <connections>
+                                            <action selector="changeSidePreviewDisplay:" target="-2" id="101680"/>
+                                            <outlet property="menu" destination="2yL-yM-gaq" id="hNe-e2-3Ao"/>
+                                        </connections>
+                                    </segmentedControl>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="120" id="60d-JF-gyX"/>
+                                    <constraint firstItem="101673" firstAttribute="centerY" secondItem="wyF-ch-LiL" secondAttribute="centerY" id="Umv-S9-gEk"/>
+                                    <constraint firstItem="101673" firstAttribute="leading" secondItem="wyF-ch-LiL" secondAttribute="leading" id="zgA-HW-DHx"/>
+                                </constraints>
+                            </customView>
+                            <customView translatesAutoresizingMaskIntoConstraints="NO" id="101741">
+                                <rect key="frame" x="0.0" y="0.0" width="120" height="24"/>
+                                <subviews>
+                                    <popUpButton toolTip="Group action" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="101665">
+                                        <rect key="frame" x="40" y="2" width="27" height="19"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="25" id="cDq-PC-PIZ"/>
+                                        </constraints>
+                                        <popUpButtonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" imagePosition="only" alignment="center" controlSize="small" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxY" selectedItem="101672" id="101670">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <menu key="menu" id="101671">
+                                                <items>
+                                                    <menuItem image="NSActionTemplate" hidden="YES" id="101672"/>
+                                                    <menuItem title="Remove Group" id="101683">
+                                                        <connections>
+                                                            <action selector="removeSelectedGroups:" target="-2" id="101700"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem isSeparatorItem="YES" id="101684">
+                                                        <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                                    </menuItem>
+                                                    <menuItem title="Get Info for Group…" id="101685">
+                                                        <connections>
+                                                            <action selector="editGroupAction:" target="-2" id="101699"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Rename Group" id="101686">
+                                                        <connections>
+                                                            <action selector="renameGroupAction:" target="-2" id="101698"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem isSeparatorItem="YES" id="101687">
+                                                        <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                                    </menuItem>
+                                                    <menuItem title="Copy URL for Group" id="101688">
+                                                        <connections>
+                                                            <action selector="copyGroupURLAction:" target="-2" id="101702"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem isSeparatorItem="YES" id="101689">
+                                                        <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                                    </menuItem>
+                                                    <menuItem title="Merge In External Group" id="101690">
+                                                        <connections>
+                                                            <action selector="mergeInExternalGroup:" target="-2" id="101704"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Refresh Group" id="101691">
+                                                        <connections>
+                                                            <action selector="refreshSelectedGroups:" target="-2" id="101705"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem isSeparatorItem="YES" id="101692">
+                                                        <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                                    </menuItem>
+                                                    <menuItem title="Show Items Contained in Any Group" id="101693">
+                                                        <connections>
+                                                            <action selector="changeIntersectGroupsAction:" target="-2" id="101701"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Show Items Contained in All Groups" tag="1" id="101694">
+                                                        <connections>
+                                                            <action selector="changeIntersectGroupsAction:" target="-2" id="101697"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem isSeparatorItem="YES" id="101695">
+                                                        <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                                    </menuItem>
+                                                    <menuItem title="Show Fonts" id="101696">
+                                                        <connections>
+                                                            <action selector="changeGroupTableFont:" target="-2" id="101703"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                </items>
+                                            </menu>
+                                        </popUpButtonCell>
+                                    </popUpButton>
+                                    <popUpButton toolTip="Add new group" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="101666">
+                                        <rect key="frame" x="7" y="2" width="27" height="19"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="25" id="WNr-73-uPr"/>
+                                        </constraints>
+                                        <popUpButtonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" imagePosition="only" alignment="center" controlSize="small" lineBreakMode="truncatingTail" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" pullsDown="YES" arrowPosition="noArrow" preferredEdge="maxY" selectedItem="101669" id="101667">
+                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                            <font key="font" metaFont="message" size="11"/>
+                                            <menu key="menu" id="101668">
+                                                <items>
+                                                    <menuItem image="NSAddTemplate" hidden="YES" id="101669"/>
+                                                    <menuItem title="Add Static Group" id="101706">
+                                                        <connections>
+                                                            <action selector="addStaticGroupAction:" target="-2" id="101712"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Add Smart Group…" id="101707">
+                                                        <connections>
+                                                            <action selector="addSmartGroupAction:" target="-2" id="101715"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Add External File Group…" id="101708">
+                                                        <connections>
+                                                            <action selector="addURLGroupAction:" target="-2" id="101713"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Add Script Group…" id="101709">
+                                                        <connections>
+                                                            <action selector="addScriptGroupAction:" target="-2" id="101714"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Add Search Group…" id="101710">
+                                                        <connections>
+                                                            <action selector="addSearchGroupAction:" target="-2" id="101711"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                    <menuItem title="Add Web Group" id="101756">
+                                                        <connections>
+                                                            <action selector="addWebGroupAction:" target="-2" id="101758"/>
+                                                        </connections>
+                                                    </menuItem>
+                                                </items>
+                                            </menu>
+                                        </popUpButtonCell>
+                                    </popUpButton>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="120" id="7QF-9x-IzU"/>
+                                    <constraint firstItem="101665" firstAttribute="leading" secondItem="101666" secondAttribute="trailing" constant="8" symbolic="YES" id="N18-i6-GR4"/>
+                                    <constraint firstItem="101665" firstAttribute="centerY" secondItem="101741" secondAttribute="centerY" id="V2j-dA-RCm"/>
+                                    <constraint firstItem="101666" firstAttribute="leading" secondItem="101741" secondAttribute="leading" constant="8" id="oUf-VF-VeS"/>
+                                    <constraint firstItem="101666" firstAttribute="centerY" secondItem="101741" secondAttribute="centerY" id="wWv-LZ-UAm"/>
+                                </constraints>
+                            </customView>
+                            <segmentedControl verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="101662">
+                                <rect key="frame" x="120" y="2" width="93" height="19"/>
+                                <segmentedCell key="cell" controlSize="small" borderStyle="border" alignment="left" style="texturedSquare" trackingMode="selectOne" id="101663">
+                                    <font key="font" metaFont="message" size="11"/>
+                                    <segments>
+                                        <segment image="BDSKPreviewDisplayText" imageScaling="none" width="27" selected="YES"/>
+                                        <segment image="BDSKPreviewDisplayFiles" imageScaling="none" width="25" tag="1"/>
+                                        <segment image="BDSKPreviewDisplayTeX" imageScaling="none" width="25" tag="2"/>
+                                    </segments>
+                                </segmentedCell>
+                                <connections>
+                                    <action selector="changePreviewDisplay:" target="-2" id="101681"/>
+                                    <outlet property="menu" destination="lvJ-SP-LRl" id="861-ca-69M"/>
+                                </connections>
+                            </segmentedControl>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="101741" firstAttribute="top" secondItem="101726" secondAttribute="top" id="4xf-zC-Kxg"/>
+                            <constraint firstAttribute="height" constant="24" id="AmE-V3-8p5"/>
+                            <constraint firstItem="101662" firstAttribute="leading" secondItem="101741" secondAttribute="trailing" constant="1" id="Cgy-Wi-4Mc"/>
+                            <constraint firstItem="101662" firstAttribute="centerY" secondItem="101726" secondAttribute="centerY" id="QO3-v3-5Bi"/>
+                            <constraint firstAttribute="bottom" secondItem="wyF-ch-LiL" secondAttribute="bottom" id="SL7-3S-Duw"/>
+                            <constraint firstItem="101741" firstAttribute="leading" secondItem="101726" secondAttribute="leading" id="Tfd-LC-aHf"/>
+                            <constraint firstItem="wyF-ch-LiL" firstAttribute="top" secondItem="101726" secondAttribute="top" id="USZ-t8-Kcb"/>
+                            <constraint firstAttribute="bottom" secondItem="101741" secondAttribute="bottom" id="cGq-4X-YzF"/>
+                            <constraint firstAttribute="trailing" secondItem="wyF-ch-LiL" secondAttribute="trailing" id="w36-rx-I71"/>
+                        </constraints>
+                        <connections>
+                            <outlet property="bottomConstraint" destination="auI-7e-NFx" id="YJM-XD-EYO"/>
+                        </connections>
+                    </customView>
+                </subviews>
+                <constraints>
+                    <constraint firstAttribute="trailing" secondItem="101726" secondAttribute="trailing" id="Lto-R0-OCf"/>
+                    <constraint firstAttribute="bottom" secondItem="101726" secondAttribute="bottom" id="auI-7e-NFx"/>
+                    <constraint firstItem="101726" firstAttribute="leading" secondItem="6" secondAttribute="leading" id="gLF-hs-aSg"/>
+                </constraints>
+            </view>
+            <contentBorderThickness minY="24"/>
+            <connections>
+                <outlet property="delegate" destination="-2" id="17"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="541"/>
+        </window>
+        <customView id="702" userLabel="ToolbarItems">
+            <rect key="frame" x="0.0" y="0.0" width="316" height="66"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <subviews>
+                <popUpButton id="872" customClass="BDSKImagePopUpButton">
+                    <rect key="frame" x="61" y="16" width="39" height="32"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <popUpButtonCell key="cell" type="bevel" bezelStyle="regularSquare" imagePosition="only" alignment="left" borderStyle="bezel" inset="2" pullsDown="YES" preferredEdge="maxY" altersStateOfSelectedItem="NO" selectedItem="874" id="101601" customClass="BDSKImagePopUpButtonCell">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" id="873">
+                            <items>
+                                <menuItem image="ToolbarGroupActions" hidden="YES" id="874"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                </popUpButton>
+                <popUpButton id="834" customClass="BDSKImagePopUpButton">
+                    <rect key="frame" x="18" y="16" width="39" height="32"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <popUpButtonCell key="cell" type="bevel" bezelStyle="regularSquare" imagePosition="only" alignment="left" borderStyle="bezel" inset="2" pullsDown="YES" preferredEdge="maxY" altersStateOfSelectedItem="NO" selectedItem="836" id="101600" customClass="BDSKImagePopUpButtonCell">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" id="835">
+                            <items>
+                                <menuItem image="ToolbarPublicationActions" hidden="YES" id="836"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                </popUpButton>
+                <searchField verticalHuggingPriority="750" textCompletion="NO" id="833">
+                    <rect key="frame" x="106" y="20" width="190" height="22"/>
+                    <autoresizingMask key="autoresizingMask"/>
+                    <searchFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" borderStyle="bezel" placeholderString="Search Bibliography" bezelStyle="round" id="101599">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </searchFieldCell>
+                    <connections>
+                        <action selector="search:" target="-2" id="838"/>
+                        <outlet property="delegate" destination="-2" id="839"/>
+                        <outlet property="searchMenuTemplate" destination="101126" id="101130"/>
+                    </connections>
+                </searchField>
+            </subviews>
+            <point key="canvasLocation" x="139" y="154"/>
+        </customView>
+        <customObject id="wd3-Mp-4Ln" customClass="BDSKTemplateMenuController"/>
+        <menu id="433" userLabel="Action Menu">
+            <items>
+                <menuItem image="ToolbarPublicationActions" id="101486">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                </menuItem>
+                <menuItem title="Get Info" id="436">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="editPubCmd:" target="-2" id="448"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Remove" id="432">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="removeSelectedPubs:" target="-2" id="853"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Delete" alternate="YES" id="851">
+                    <modifierMask key="keyEquivalentModifierMask" option="YES"/>
+                    <connections>
+                        <action selector="deleteSelectedPubs:" target="-2" id="852"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="435"/>
+                <menuItem title="Copy Cite Command" tag="1" id="434">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="842"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy BibTeX Record" id="437">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="850"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy Minimal BibTeX Record" tag="6" id="749">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="843"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy RIS Record" tag="7" id="759">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="847"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy Rich Text" tag="3" id="438">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="844"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy PDF" tag="2" id="439">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="845"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy LaTeX" tag="4" id="797">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="846"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy Amsrefs LaTeX" tag="5" id="854">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="855"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy Item URL" tag="8" id="101195">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyAsAction:" target="-2" id="101196"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Copy Using Template" id="101142">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Copy Using Template" id="101143">
+                        <items>
+                            <menuItem id="22t-OP-xDw">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="copyAsAction:" target="-2" id="iFr-q8-2Xa"/>
+                                </connections>
+                            </menuItem>
+                        </items>
+                        <connections>
+                            <outlet property="delegate" destination="wd3-Mp-4Ln" id="0uL-8z-v1M"/>
+                        </connections>
+                    </menu>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="752"/>
+                <menuItem title="New Publication With Crossref" id="751">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="createNewPubUsingCrossrefAction:" target="-2" id="848"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Merge In External Publications" id="101140">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="mergeInExternalPublications:" target="-2" id="101141"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Select Parent Publication" id="753">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="selectCrossrefParentAction:" target="-2" id="849"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Send Selection to LyX" id="975">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="sendToLyX:" target="-2" id="976"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Share Selection" id="zsP-La-REF">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <menu key="submenu" title="Share Selection" id="BHY-Lx-e9N">
+                        <connections>
+                            <outlet property="delegate" destination="-2" id="EBR-9l-cix"/>
+                        </connections>
+                    </menu>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="856"/>
+                <menuItem title="Show Fonts" id="857">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changeMainTableFont:" target="-2" id="858"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <connections>
+                <outlet property="delegate" destination="-2" id="IDi-Iq-BY8"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="319"/>
+        </menu>
+        <menu id="819" userLabel="Group Menu">
+            <items>
+                <menuItem image="ToolbarGroupActions" id="101487">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                </menuItem>
+                <menuItem title="Add Static Group" id="101716">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="addStaticGroupAction:" target="-2" id="101722"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Add Smart Group…" id="101717">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="addSmartGroupAction:" target="-2" id="101725"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Add External File Group…" id="101718">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="addURLGroupAction:" target="-2" id="101723"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Add Script Group…" id="101719">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="addScriptGroupAction:" target="-2" id="101724"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Add Search Group…" id="101720">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="addSearchGroupAction:" target="-2" id="101721"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Add Web Group" id="101753">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="addWebGroupAction:" target="-2" id="101755"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Remove Group" id="824">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="removeSelectedGroups:" target="-2" id="828"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="1041"/>
+                <menuItem title="Get Info for Group…" id="825">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="editGroupAction:" target="-2" id="829"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Rename Group" id="826">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="renameGroupAction:" target="-2" id="830"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="101193"/>
+                <menuItem title="Copy URL for Group" id="101192">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="copyGroupURLAction:" target="-2" id="101194"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="1039"/>
+                <menuItem title="Merge In External Group" id="868">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="mergeInExternalGroup:" target="-2" id="869"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Refresh Group" id="860">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="refreshSelectedGroups:" target="-2" id="1060"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="1040"/>
+                <menuItem title="Show Items Contained in Any Group" id="968">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changeIntersectGroupsAction:" target="-2" id="969"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Show Items Contained in All Groups" tag="1" id="970">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changeIntersectGroupsAction:" target="-2" id="971"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" id="967"/>
+                <menuItem title="Show Fonts" id="863">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changeGroupTableFont:" target="-2" id="867"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <point key="canvasLocation" x="139" y="528"/>
+        </menu>
+        <menu title="Group Field" id="101632" userLabel="Group Field Menu">
+            <items>
+                <menuItem isSeparatorItem="YES" id="101633"/>
+                <menuItem title="Add Group Field…" id="101635">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="addGroupFieldAction:" target="-2" id="101639"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Remove Group" id="101634">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="removeCategoryParentAction:" target="-2" id="101763"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <point key="canvasLocation" x="139" y="133"/>
+        </menu>
+        <menu id="101126" userLabel="Search Menu">
+            <items>
+                <menuItem title="String matching" id="101127">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changeSearchType:" target="-1" id="101131"/>
+                    </connections>
+                </menuItem>
+                <menuItem title="Wildcard expression" tag="1" id="101128">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changeSearchType:" target="-1" id="101132"/>
+                    </connections>
+                </menuItem>
+                <menuItem isSeparatorItem="YES" tag="1000" id="101759"/>
+                <menuItem title="Recent Searches" tag="1000" id="101760">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                </menuItem>
+                <menuItem title="Recents" tag="1001" id="101762">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                </menuItem>
+                <menuItem title="Clear" tag="1002" id="101761">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                </menuItem>
+            </items>
+            <point key="canvasLocation" x="4" y="118"/>
+        </menu>
+        <menu id="lvJ-SP-LRl" userLabel="Bottom Template Preview Menu">
+            <items>
+                <menuItem id="cQD-fD-SUW">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changePreviewDisplay:" target="-2" id="CPf-H5-yEO"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <connections>
+                <outlet property="delegate" destination="wd3-Mp-4Ln" id="oZH-qL-E3F"/>
+            </connections>
+            <point key="canvasLocation" x="197" y="63"/>
+        </menu>
+        <menu id="2yL-yM-gaq" userLabel="Side Template Preview Menu">
+            <items>
+                <menuItem id="edE-c0-3W5">
+                    <modifierMask key="keyEquivalentModifierMask"/>
+                    <connections>
+                        <action selector="changeSidePreviewDisplay:" target="-2" id="JdI-5e-7cI"/>
+                    </connections>
+                </menuItem>
+            </items>
+            <connections>
+                <outlet property="delegate" destination="wd3-Mp-4Ln" id="eha-Mb-5nW"/>
+            </connections>
+            <point key="canvasLocation" x="197" y="135"/>
+        </menu>
+    </objects>
+    <resources>
+        <image name="BDSKPreviewDisplayFiles" width="128" height="128"/>
+        <image name="BDSKPreviewDisplayTeX" width="128" height="128"/>
+        <image name="BDSKPreviewDisplayText" width="128" height="128"/>
+        <image name="NSActionTemplate" width="15" height="15"/>
+        <image name="NSAddTemplate" width="14" height="13"/>
+        <image name="ToolbarGroupActions" width="32" height="32"/>
+        <image name="ToolbarPublicationActions" width="32" height="32"/>
+    </resources>
+</document>

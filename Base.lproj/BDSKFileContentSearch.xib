@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BDSKFileContentSearchController">
+            <connections>
+                <outlet property="controlView" destination="192" id="210"/>
+                <outlet property="indexProgressBar" destination="199" id="205"/>
+                <outlet property="resultsArrayController" destination="14" id="48"/>
+                <outlet property="statusField" destination="198" id="216"/>
+                <outlet property="tableView" destination="8" id="47"/>
+                <outlet property="view" destination="7" id="239"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <scrollView focusRingType="none" borderType="none" autohidesScrollers="YES" horizontalLineScroll="19" horizontalPageScroll="10" verticalLineScroll="19" verticalPageScroll="10" usesPredominantAxisScrolling="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7">
+            <rect key="frame" x="0.0" y="0.0" width="480" height="338"/>
+            <clipView key="contentView" drawsBackground="NO" id="usE-36-7qP">
+                <rect key="frame" x="0.0" y="0.0" width="480" height="338"/>
+                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                <subviews>
+                    <tableView focusRingType="none" horizontalCompressionResistancePriority="250" verticalCompressionResistancePriority="250" allowsExpansionToolTips="YES" columnAutoresizingStyle="firstColumnOnly" selectionHighlightStyle="sourceList" alternatingRowBackgroundColors="YES" autosaveColumns="NO" typeSelect="NO" headerView="222" viewBased="YES" id="8" customClass="BDSKTableView">
+                        <rect key="frame" x="0.0" y="25" width="480" height="313"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="310" placeholder="YES" id="oeJ-6W-VjT"/>
+                        </constraints>
+                        <size key="intercellSpacing" width="3" height="2"/>
+                        <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
+                        <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
+                        <tableColumns>
+                            <tableColumn identifier="title" editable="NO" width="361" minWidth="40" maxWidth="1000" id="10">
+                                <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Title">
+                                    <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
+                                </tableHeaderCell>
+                                <textFieldCell key="dataCell" lineBreakMode="truncatingTail" selectable="YES" editable="YES" alignment="left" id="191">
+                                    <font key="font" metaFont="cellTitle"/>
+                                    <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                                <sortDescriptor key="sortDescriptorPrototype" selector="localizedCaseInsensitiveNonTeXNonArticleCompare:" sortKey="string"/>
+                                <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                <prototypeCellViews>
+                                    <tableCellView id="e4T-cE-Pge">
+                                        <rect key="frame" x="11" y="1" width="366" height="17"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        <subviews>
+                                            <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="250" verticalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="2XN-v6-e7K">
+                                                <rect key="frame" x="1" y="-1" width="14" height="20"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="width" secondItem="2XN-v6-e7K" secondAttribute="height" multiplier="1:1" id="f2i-Rp-xM6"/>
+                                                </constraints>
+                                                <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="NSActionTemplate" id="Qtu-KK-oWQ"/>
+                                                <connections>
+                                                    <binding destination="e4T-cE-Pge" name="toolTip" keyPath="objectValue.URL.path" id="E4P-jo-8RN"/>
+                                                    <binding destination="e4T-cE-Pge" name="value" keyPath="objectValue.image" id="JR4-aB-wHr"/>
+                                                </connections>
+                                            </imageView>
+                                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsExpansionToolTips="YES" translatesAutoresizingMaskIntoConstraints="NO" id="VVK-hT-Uqr">
+                                                <rect key="frame" x="15" y="1" width="351" height="15"/>
+                                                <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" id="8Kz-VO-DO7">
+                                                    <font key="font" metaFont="cellTitle"/>
+                                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                                </textFieldCell>
+                                                <connections>
+                                                    <binding destination="e4T-cE-Pge" name="value" keyPath="objectValue.string" id="11V-7q-lba"/>
+                                                </connections>
+                                            </textField>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstAttribute="trailing" secondItem="VVK-hT-Uqr" secondAttribute="trailing" constant="2" id="5jd-Ix-lzZ"/>
+                                            <constraint firstItem="VVK-hT-Uqr" firstAttribute="bottom" secondItem="2XN-v6-e7K" secondAttribute="bottom" constant="1" id="FHy-Gn-Ezc"/>
+                                            <constraint firstItem="VVK-hT-Uqr" firstAttribute="centerY" secondItem="e4T-cE-Pge" secondAttribute="centerY" id="QlJ-YG-y2d"/>
+                                            <constraint firstItem="VVK-hT-Uqr" firstAttribute="top" secondItem="2XN-v6-e7K" secondAttribute="top" id="a7m-4m-eIk"/>
+                                            <constraint firstItem="2XN-v6-e7K" firstAttribute="leading" secondItem="e4T-cE-Pge" secondAttribute="leading" constant="1" id="gtr-X1-4BZ"/>
+                                            <constraint firstItem="VVK-hT-Uqr" firstAttribute="leading" secondItem="2XN-v6-e7K" secondAttribute="trailing" constant="2" id="kbE-eQ-GQQ"/>
+                                        </constraints>
+                                        <connections>
+                                            <outlet property="imageView" destination="2XN-v6-e7K" id="o12-od-1DT"/>
+                                            <outlet property="textField" destination="VVK-hT-Uqr" id="nfl-w8-WUx"/>
+                                        </connections>
+                                    </tableCellView>
+                                </prototypeCellViews>
+                            </tableColumn>
+                            <tableColumn identifier="score" editable="NO" width="83.944820000000007" minWidth="36.94482" maxWidth="100" id="9">
+                                <tableHeaderCell key="headerCell" lineBreakMode="truncatingTail" borderStyle="border" alignment="left" title="Score">
+                                    <color key="textColor" name="headerTextColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" white="0.33333298560000002" alpha="1" colorSpace="calibratedWhite"/>
+                                </tableHeaderCell>
+                                <levelIndicatorCell key="dataCell" alignment="left" maxValue="5" levelIndicatorStyle="relevancy" id="12" customClass="BDSKLevelIndicatorCell"/>
+                                <sortDescriptor key="sortDescriptorPrototype" selector="compare:" sortKey="score" ascending="NO"/>
+                                <tableColumnResizingMask key="resizingMask" resizeWithTable="YES" userResizable="YES"/>
+                                <prototypeCellViews>
+                                    <tableCellView id="RcM-AQ-yQv" customClass="BDSKControlTableCellView">
+                                        <rect key="frame" x="380" y="1" width="88" height="17"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        <subviews>
+                                            <levelIndicator verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="6xq-06-kyO" customClass="BDSKLevelIndicator">
+                                                <rect key="frame" x="0.0" y="3" width="88" height="12"/>
+                                                <levelIndicatorCell key="cell" enabled="NO" alignment="left" maxValue="5" levelIndicatorStyle="relevancy" id="fYd-j3-C57" customClass="BDSKLevelIndicatorCell"/>
+                                                <connections>
+                                                    <binding destination="RcM-AQ-yQv" name="value" keyPath="objectValue.score" id="Onv-mS-7f8"/>
+                                                </connections>
+                                            </levelIndicator>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="6xq-06-kyO" firstAttribute="leading" secondItem="RcM-AQ-yQv" secondAttribute="leading" id="YTf-Q5-dUv"/>
+                                            <constraint firstAttribute="trailing" secondItem="6xq-06-kyO" secondAttribute="trailing" id="kGi-Di-ESc"/>
+                                            <constraint firstItem="6xq-06-kyO" firstAttribute="centerY" secondItem="RcM-AQ-yQv" secondAttribute="centerY" id="wgu-6m-RRC"/>
+                                        </constraints>
+                                        <connections>
+                                            <outlet property="control" destination="6xq-06-kyO" id="e0F-ee-567"/>
+                                        </connections>
+                                    </tableCellView>
+                                </prototypeCellViews>
+                            </tableColumn>
+                        </tableColumns>
+                        <connections>
+                            <binding destination="14" name="content" keyPath="arrangedObjects" id="5o7-ee-Hb8"/>
+                            <binding destination="14" name="selectionIndexes" keyPath="selectionIndexes" previousBinding="5o7-ee-Hb8" id="Da0-1Q-tb4"/>
+                            <outlet property="delegate" destination="-2" id="92"/>
+                            <outlet property="menu" destination="1bq-h0-laX" id="0ai-1P-nUZ"/>
+                        </connections>
+                    </tableView>
+                </subviews>
+                <nil key="backgroundColor"/>
+            </clipView>
+            <scroller key="horizontalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="YES" id="221">
+                <rect key="frame" x="1" y="-30" width="463" height="15"/>
+                <autoresizingMask key="autoresizingMask"/>
+            </scroller>
+            <scroller key="verticalScroller" hidden="YES" wantsLayer="YES" verticalHuggingPriority="750" horizontal="NO" id="220">
+                <rect key="frame" x="-30" y="17" width="15" height="277"/>
+                <autoresizingMask key="autoresizingMask"/>
+            </scroller>
+            <tableHeaderView key="headerView" wantsLayer="YES" id="222">
+                <rect key="frame" x="0.0" y="0.0" width="480" height="25"/>
+                <autoresizingMask key="autoresizingMask"/>
+            </tableHeaderView>
+            <point key="canvasLocation" x="4" y="-285"/>
+        </scrollView>
+        <arrayController editable="NO" selectsInsertedObjects="NO" id="14" userLabel="resultsArrayController" customClass="BDSKSelectionPreservingArrayController">
+            <declaredKeys>
+                <string>score</string>
+                <string>content.@count</string>
+                <string>contentArray.@count</string>
+                <string>@count</string>
+            </declaredKeys>
+            <connections>
+                <binding destination="-2" name="contentArray" keyPath="filteredResults" id="190">
+                    <dictionary key="options">
+                        <integer key="NSConditionallySetsEditable" value="0"/>
+                    </dictionary>
+                </binding>
+            </connections>
+        </arrayController>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="192" userLabel="ControlView" customClass="BDSKEdgeView">
+            <rect key="frame" x="0.0" y="0.0" width="480" height="28"/>
+            <subviews>
+                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="198">
+                    <rect key="frame" x="8" y="7" width="277" height="14"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Starting Index…" id="219">
+                        <font key="font" metaFont="message" size="11"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <progressIndicator wantsLayer="YES" verticalHuggingPriority="750" maxValue="100" bezeled="NO" controlSize="small" style="bar" translatesAutoresizingMaskIntoConstraints="NO" id="199">
+                    <rect key="frame" x="289" y="8" width="171" height="12"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="171" id="lUN-Hp-QiF"/>
+                    </constraints>
+                </progressIndicator>
+            </subviews>
+            <constraints>
+                <constraint firstItem="198" firstAttribute="centerY" secondItem="192" secondAttribute="centerY" id="CSp-pJ-rG4"/>
+                <constraint firstItem="198" firstAttribute="leading" secondItem="192" secondAttribute="leading" constant="10" id="EgV-Qg-BvG"/>
+                <constraint firstAttribute="trailing" secondItem="199" secondAttribute="trailing" priority="751" constant="20" id="F5x-nr-UfB"/>
+                <constraint firstItem="199" firstAttribute="leading" secondItem="198" secondAttribute="trailing" constant="6" id="PG7-OU-A1F"/>
+                <constraint firstItem="199" firstAttribute="centerY" secondItem="192" secondAttribute="centerY" id="dBF-2l-pD7"/>
+                <constraint firstItem="199" firstAttribute="top" secondItem="192" secondAttribute="top" constant="8" id="e2d-2u-aUv"/>
+            </constraints>
+            <point key="canvasLocation" x="139" y="421"/>
+        </customView>
+        <menu id="1bq-h0-laX">
+            <point key="canvasLocation" x="-197" y="-28"/>
+        </menu>
+    </objects>
+    <resources>
+        <image name="NSActionTemplate" width="15" height="15"/>
+    </resources>
+</document>

@@ -1,0 +1,93 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+	<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+	<meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="icon" href="bibdesk:image:bibdesk16.png" sizes="16x16" />
+    <link rel="icon" href="bibdesk:image:bibdesk32.png" sizes="32x32" />
+<!-- Localize title -->
+	<title>Downloads</title>
+	<style type="text/css">
+		* { margin: 0px; padding: 0px; }
+        body { font-family: "<$fontFamilyName/>", sans-serif; font-size: 13px; padding: 0px; }
+		h1 { font-size: 16px; margin: 10px; color: #999; }
+		.downloads { width: 100%; border-width: 0px 0px 1px 0px; border-spacing: 0px; border-style: solid; border-color: #999; }
+		.icon { margin: 2px; width: 32px; height: 32px; }
+		.source { font-size: 12px; margin-left: 1em; }
+		.status { font-size: 11px; }
+		.button { margin-right: 10px; float: right; }
+		.clear { margin: 10px; }
+        .option { margin: 0.5em 0.5em 0.5em 10px; }
+		.prefs { font-size: 12px; }
+        tr:nth-of-type(odd) { background-color: #f5f5f5; }
+		a { text-decoration: none; }
+		a:hover { text-decoration: underline; }
+		a:active { color: #900; }
+		a:visited { color: #909; }
+	</style>
+    <script language="javascript">
+window.addEventListener( "pageshow", function (e) {
+    if(performance.navigation.type == 2){
+        location.reload();
+    }
+});
+    </script>
+	</head>
+    <body>
+        
+		<$downloads?>
+        <form>
+            <table class="downloads" id="downloads">
+                <$downloads>
+                <tr>
+                    <td width="36">
+                        <img class="icon" src="bibdesk:fileicon:<$fileURL?><$fileURL.pathExtension/><?$fileURL?><$URL.pathExtension/></$fileURL?>" />
+                    </td>
+                    <td>
+                        <$fileURL?>
+                        <a href="<$fileURL/>"><$fileName/></a>
+                        <?$fileURL?>
+                        <$fileName/>
+                        </$fileURL?>
+<!-- Localize text -->
+                        <a class="source" href="<$URL/>">(Quelle)</a>
+                        <br />
+                        <span class="status">
+<!-- Localize text -->
+                        <$status=0?>Herunterladen <?$status=1?>abgeschlossen<?$status=2?>fehlgeschlagen</$status?>
+                            &mdash; <$dateDescription/>
+                        </span>
+                    </td>
+                    <td>
+						<$status=0?>
+<!-- Localize value and title -->
+						<input class="button" type="button" value="Abbrechen" title="Herunterladen abbrechen" onclick="downloads.cancel(<$uniqueID/>)" />
+						<?$status?>
+<!-- Localize value and title -->
+						<input class="button" type="button" value="Entfernen" title="Download entfernen" onclick="downloads.remove(<$uniqueID/>)" />
+                            </$status?>
+                    </td>
+                </tr>
+                </$downloads>
+            </table>
+<!-- Localize value and title -->
+			<input class="clear" type="button" value="Löschen" title="Entfernen Sie alle abgeschlossenen und fehlgeschlagenen Downloads" onclick="downloads.clear()" />
+		</form>
+		<?$downloads?>
+<!-- Localize text -->
+		<h1>Keine Downloads</h1>
+		</$downloads?>
+        <form class="prefs">
+            <input class="option" id="finished" type="checkbox" onclick="downloads.removeFinishedDownloads = this.checked" <$removeFinishedDownloads?>checked</$removeFinishedDownloads?> />
+<!-- Localize text -->
+            <label for="finished">Fertige Downloads automatisch entfernen</label>
+            <br />
+            <input class="option" id="failed" type="checkbox" onclick="downloads.removeFailedDownloads = this.checked" <$removeFailedDownloads?>checked</$removeFailedDownloads?> />
+<!-- Localize text -->
+            <label for="failed">Fehlgeschlagene Downloads automatisch entfernen</label>
+		</form>
+		
+	</body>
+</html>

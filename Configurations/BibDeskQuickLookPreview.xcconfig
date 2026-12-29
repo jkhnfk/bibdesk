@@ -1,0 +1,14 @@
+MACOSX_DEPLOYMENT_TARGET = 12.0
+
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks
+
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_FILE = BibDeskQuickLookPreview/Info.plist
+
+PRODUCT_BUNDLE_IDENTIFIER = edu.ucsd.cs.mmccrack.bibdesk.quicklook-preview
+PRODUCT_NAME = $(TARGET_NAME)
+
+CODE_SIGN_ENTITLEMENTS = BibDeskQuickLookPreview/BibDeskQuickLookPreview.entitlements
+ENABLE_HARDENED_RUNTIME = YES
+
+CLANG_ENABLE_MODULES = YES

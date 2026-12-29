@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="19529" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+    <dependencies>
+        <deployment identifier="macosx"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="19529"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="BibPref_CiteKey">
+            <connections>
+                <outlet property="citeKeyAutogenerateCheckButton" destination="209" id="213"/>
+                <outlet property="citeKeyLine" destination="220" id="221"/>
+                <outlet property="citeKeyLowercaseCheckButton" destination="270" id="290"/>
+                <outlet property="cleanBracesRadioButton" destination="o1O-51-Xrt" id="GtF-gZ-xRT"/>
+                <outlet property="cleanNothingRadioButton" destination="3aV-ee-hxp" id="wbm-FM-Ugb"/>
+                <outlet property="cleanTeXRadioButton" destination="f17-94-izx" id="vqh-pK-0Vr"/>
+                <outlet property="formatField" destination="251" id="p8q-UA-9Ji"/>
+                <outlet property="formatPresetPopUp" destination="140" id="286"/>
+                <outlet property="formatRepositoryPopUp" destination="254" id="289"/>
+                <outlet property="formatWarningButton" destination="284" id="292"/>
+                <outlet property="previewDisplay" destination="146" id="331"/>
+                <outlet property="view" destination="5" id="376"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView translatesAutoresizingMaskIntoConstraints="NO" id="5" userLabel="View">
+            <rect key="frame" x="0.0" y="0.0" width="539" height="468"/>
+            <subviews>
+                <textField toolTip="This is the cite key that would be generated with the current settings for the item below" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="220">
+                    <rect key="frame" x="52" y="120" width="8" height="21"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" drawsBackground="YES" id="412">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="127" id="349"/>
+                    </connections>
+                </textField>
+                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="210">
+                    <rect key="frame" x="18" y="432" width="161" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Cite Key Autogeneration" id="411">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button toolTip="Choose to automatically generate a cite key string when all the fields used in the format string are set" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="209">
+                    <rect key="frame" x="30" y="407" width="381" height="18"/>
+                    <buttonCell key="cell" type="check" title="Autogenerate the cite key when enough fields are supplied" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="410">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="MHB-P7-ZeL" name="value" keyPath="values.Cite Key Autogenerate" id="ir9-hX-ZYE"/>
+                        <outlet property="nextKeyView" destination="129" id="328"/>
+                    </connections>
+                </button>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="158">
+                    <rect key="frame" x="30" y="317" width="94" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Preset Format:" id="409">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <box boxType="oldStyle" borderType="line" title="Title" titlePosition="noTitle" translatesAutoresizingMaskIntoConstraints="NO" id="151">
+                    <rect key="frame" x="52" y="20" width="467" height="80"/>
+                    <view key="contentView" id="89b-oQ-KyT">
+                        <rect key="frame" x="1" y="1" width="465" height="78"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" setsMaxLayoutWidthAtFirstLayout="YES" translatesAutoresizingMaskIntoConstraints="NO" id="146">
+                                <rect key="frame" x="10" y="12" width="397" height="54"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="54" id="9V6-7n-EOq"/>
+                                </constraints>
+                                <textFieldCell key="cell" sendsActionOnEndEditing="YES" alignment="left" id="408">
+                                    <font key="font" metaFont="system" size="10"/>
+                                    <string key="title">M. McCracken, A. Maxwell, J. Howison, M. Routley, S. Spiegel, S. S. Porst, and C. M. Hofman, 
+Bibdesk, great application to manage your bibliographies,
+SourceForge, 1:96, 11 2004.</string>
+                                    <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                                </textFieldCell>
+                            </textField>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="146" firstAttribute="top" secondItem="89b-oQ-KyT" secondAttribute="top" constant="12" id="CJs-VQ-k2G"/>
+                            <constraint firstAttribute="bottom" secondItem="146" secondAttribute="bottom" constant="12" id="Myw-he-obz"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="146" secondAttribute="trailing" constant="12" id="VWA-rt-lbB"/>
+                            <constraint firstItem="146" firstAttribute="leading" secondItem="89b-oQ-KyT" secondAttribute="leading" constant="12" id="orB-MC-XGm"/>
+                        </constraints>
+                    </view>
+                </box>
+                <popUpButton toolTip="Select a preset format for automatically generated cite keys" horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="140">
+                    <rect key="frame" x="127" y="310" width="396" height="25"/>
+                    <popUpButtonCell key="cell" type="push" title="First Author + : + Year + 2 Unique Letters" bezelStyle="rounded" alignment="left" lineBreakMode="clipping" state="on" borderStyle="borderAndBezel" tag="1" inset="2" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="141" id="407">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" id="142">
+                            <items>
+                                <menuItem title="First Author + : + Year + 2 Unique Letters" state="on" tag="1" id="141"/>
+                                <menuItem title="First Author + : + Year + Sufficient Unique Letters" tag="2" id="144"/>
+                                <menuItem title="First 3 Short Authors + Short Year + Month" tag="3" id="139"/>
+                                <menuItem title="First Author + Year + Short Title" tag="4" id="143"/>
+                                <menuItem isSeparatorItem="YES" tag="-1" id="206">
+                                    <modifierMask key="keyEquivalentModifierMask" command="YES"/>
+                                </menuItem>
+                                <menuItem title="Custom" id="145"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="158" id="346"/>
+                        <action selector="citeKeyFormatChanged:" target="-2" id="150"/>
+                    </connections>
+                </popUpButton>
+                <button toolTip="Go to the online help for more information on the format syntax" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="129">
+                    <rect key="frame" x="496" y="404" width="25" height="25"/>
+                    <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" inset="2" id="406">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="citeKeyHelp:" target="-2" id="298"/>
+                        <outlet property="nextKeyView" destination="140" id="329"/>
+                    </connections>
+                </button>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="127">
+                    <rect key="frame" x="30" y="149" width="56" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Preview:" id="405">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" translatesAutoresizingMaskIntoConstraints="NO" id="6">
+                    <rect key="frame" x="18" y="342" width="107" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Cite Key Format" id="404">
+                        <font key="font" metaFont="systemBold"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField toolTip="This is the format string used for automatically generated cite key strings" horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="251" customClass="BDSKFormatTextField">
+                    <rect key="frame" x="130" y="273" width="389" height="21"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" state="on" borderStyle="bezel" alignment="left" drawsBackground="YES" id="417">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="278" id="341"/>
+                        <action selector="citeKeyFormatChanged:" target="-2" id="303"/>
+                        <binding destination="MHB-P7-ZeL" name="enabled" keyPath="values.Cite Key Format Preset" id="56H-qn-Dlk">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">NSNegateBoolean</string>
+                            </dictionary>
+                        </binding>
+                        <outlet property="delegate" destination="-2" id="429"/>
+                        <outlet property="nextKeyView" destination="254" id="313"/>
+                    </connections>
+                </textField>
+                <popUpButton toolTip="Select a format specifier to add to the custom format string. This replaces the current selection." horizontalHuggingPriority="99" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="254">
+                    <rect key="frame" x="127" y="241" width="364" height="25"/>
+                    <popUpButtonCell key="cell" type="push" title="Choose a format specifier to add" bezelStyle="rounded" alignment="left" lineBreakMode="clipping" borderStyle="borderAndBezel" inset="2" pullsDown="YES" arrowPosition="arrowAtCenter" preferredEdge="maxY" selectedItem="276" id="419">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="menu"/>
+                        <menu key="menu" id="245">
+                            <items>
+                                <menuItem title="Choose a format specifier to add" hidden="YES" id="276"/>
+                                <menuItem title="Authors [number of authors and characters]" tag="1" id="268"/>
+                                <menuItem title="Authors with initials [number of authors]" tag="2" id="269"/>
+                                <menuItem title="Authors or Editors [number of authors and characters]" tag="3" id="334"/>
+                                <menuItem title="Authors or Editors with initials [number of authors]" tag="4" id="333"/>
+                                <menuItem title="Title [length]" tag="5" id="265"/>
+                                <menuItem title="Title [number of words]" tag="6" id="274"/>
+                                <menuItem title="Year with century" tag="7" id="250"/>
+                                <menuItem title="Year without century" tag="8" id="264"/>
+                                <menuItem title="Month" tag="9" id="256"/>
+                                <menuItem title="Keywords [number]" tag="10" id="246"/>
+                                <menuItem title="Arbitrary field [length]" tag="11" id="260"/>
+                                <menuItem title="Arbitrary field words [number]" tag="12" id="332"/>
+                                <menuItem title="Arbitrary field switch [length]" tag="13" id="402"/>
+                                <menuItem title="Acronym for arbitrary field" tag="14" id="242"/>
+                                <menuItem title="BibTeX Type" tag="15" id="428"/>
+                                <menuItem title="Arbitrary document info [length]" tag="16" id="335"/>
+                                <menuItem title="Unique lowercase letters [length]" tag="17" id="253"/>
+                                <menuItem title="Unique uppercase letters [length]" tag="18" id="261"/>
+                                <menuItem title="Unique number [length]" tag="19" id="243"/>
+                                <menuItem title="Escaped digit (0-9)" tag="20" id="247"/>
+                                <menuItem title="Escaped percent character (also [ or ])" tag="21" id="339"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="278" id="342"/>
+                        <action selector="citeKeyFormatAdd:" target="-2" id="300"/>
+                        <binding destination="MHB-P7-ZeL" name="hidden" keyPath="values.Cite Key Format Preset" id="56r-Zu-trN"/>
+                        <outlet property="nextKeyView" destination="270" id="314"/>
+                    </connections>
+                </popUpButton>
+                <button toolTip="Choose this to always generate cite keys using lowercase characters" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="270">
+                    <rect key="frame" x="30" y="208" width="203" height="18"/>
+                    <buttonCell key="cell" type="check" title="Generate lowercase cite keys" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="420">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="MHB-P7-ZeL" name="value" keyPath="values.Cite Key Generate Lowercase" id="tT3-IS-8D3"/>
+                    </connections>
+                </button>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="272">
+                    <rect key="frame" x="30" y="185" width="121" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="left" title="Clean by removing:" id="421">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="278">
+                    <rect key="frame" x="33" y="276" width="91" height="16"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" sendsActionOnEndEditing="YES" alignment="right" title="Format String:" id="422">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <button hidden="YES" translatesAutoresizingMaskIntoConstraints="NO" id="284">
+                    <rect key="frame" x="519" y="276" width="16" height="16"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="16" id="HEm-y6-Tk2"/>
+                        <constraint firstAttribute="height" constant="16" id="wAN-2o-WBz"/>
+                    </constraints>
+                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="BDSKCautionIcon" imagePosition="only" alignment="left" imageScaling="proportionallyDown" id="424">
+                        <behavior key="behavior" lightByContents="YES"/>
+                        <font key="font" metaFont="system" size="10"/>
+                    </buttonCell>
+                    <connections>
+                        <accessibilityConnection property="title" destination="278" id="350"/>
+                        <action selector="showCiteKeyFormatWarning:" target="-2" id="307"/>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="750" verticalHuggingPriority="750" tag="1" translatesAutoresizingMaskIntoConstraints="NO" id="o1O-51-Xrt">
+                    <rect key="frame" x="153" y="184" width="68" height="18"/>
+                    <buttonCell key="cell" type="radio" title="Braces" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="d8h-YW-OJs">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="MHB-P7-ZeL" name="value" keyPath="values.Cite Key Clean Braces or TeX" id="Cz7-mW-MqP">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsOne</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="750" verticalHuggingPriority="750" tag="2" translatesAutoresizingMaskIntoConstraints="NO" id="f17-94-izx">
+                    <rect key="frame" x="227" y="184" width="68" height="18"/>
+                    <buttonCell key="cell" type="radio" title="TeX" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="3xg-cq-ySU">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="MHB-P7-ZeL" name="value" keyPath="values.Cite Key Clean Braces or TeX" id="s4t-RY-4cd">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsTwo</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="3aV-ee-hxp">
+                    <rect key="frame" x="301" y="184" width="68" height="18"/>
+                    <buttonCell key="cell" type="radio" title="Neither" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="rLt-N4-2Yg">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="MHB-P7-ZeL" name="value" keyPath="values.Cite Key Clean Braces or TeX" id="kxX-4U-gGl">
+                            <dictionary key="options">
+                                <string key="NSValueTransformerName">BDSKIsZero</string>
+                            </dictionary>
+                        </binding>
+                    </connections>
+                </button>
+                <button toolTip="Go to the online help for more information on the format syntax" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="W4a-DM-o9P">
+                    <rect key="frame" x="496" y="241" width="25" height="25"/>
+                    <buttonCell key="cell" type="help" bezelStyle="helpButton" alignment="center" borderStyle="border" inset="2" id="kdV-Xe-cgM">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="formatHelp:" target="-2" id="dZj-G6-0kM"/>
+                        <binding destination="MHB-P7-ZeL" name="hidden" keyPath="values.Cite Key Format Preset" id="V3u-UN-QnA"/>
+                        <outlet property="nextKeyView" destination="140" id="GCT-cg-h24"/>
+                    </connections>
+                </button>
+                <button toolTip="Choose to overwrite existing cite keys by automatically generate ones" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="SjW-Y0-MJq">
+                    <rect key="frame" x="50" y="385" width="186" height="18"/>
+                    <buttonCell key="cell" type="check" title="Overwrite existing cite key" bezelStyle="regularSquare" imagePosition="left" alignment="left" inset="2" id="gOj-Wl-9Ek">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <binding destination="MHB-P7-ZeL" name="enabled" keyPath="values.Cite Key Autogenerate" id="crm-E8-Sy6"/>
+                        <binding destination="MHB-P7-ZeL" name="value" keyPath="values.Cite Key Autogenerate Existing" id="4Ix-ju-4Op"/>
+                        <outlet property="nextKeyView" destination="129" id="iMf-7u-ceJ"/>
+                    </connections>
+                </button>
+            </subviews>
+            <constraints>
+                <constraint firstItem="SjW-Y0-MJq" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="52" id="17b-7k-gvZ"/>
+                <constraint firstAttribute="bottom" secondItem="151" secondAttribute="bottom" constant="20" symbolic="YES" id="1fQ-FY-XkK"/>
+                <constraint firstAttribute="trailing" secondItem="129" secondAttribute="trailing" constant="20" symbolic="YES" id="2cA-bW-s4o"/>
+                <constraint firstItem="3aV-ee-hxp" firstAttribute="leading" secondItem="f17-94-izx" secondAttribute="trailing" constant="8" symbolic="YES" id="530-pj-KoF"/>
+                <constraint firstItem="f17-94-izx" firstAttribute="firstBaseline" secondItem="272" secondAttribute="firstBaseline" id="5CW-AH-aeu"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="3aV-ee-hxp" secondAttribute="trailing" constant="20" symbolic="YES" id="5Yt-BI-Fq3"/>
+                <constraint firstItem="220" firstAttribute="top" secondItem="127" secondAttribute="bottom" constant="8" symbolic="YES" id="79O-4p-icc"/>
+                <constraint firstItem="3aV-ee-hxp" firstAttribute="firstBaseline" secondItem="272" secondAttribute="firstBaseline" id="9Hh-rc-nsj"/>
+                <constraint firstItem="W4a-DM-o9P" firstAttribute="centerY" secondItem="254" secondAttribute="centerY" id="9sY-QX-VID"/>
+                <constraint firstItem="254" firstAttribute="top" secondItem="251" secondAttribute="bottom" constant="8" id="ABL-T1-90I"/>
+                <constraint firstItem="129" firstAttribute="trailing" secondItem="151" secondAttribute="trailing" id="ApC-jd-HAT"/>
+                <constraint firstItem="210" firstAttribute="top" secondItem="5" secondAttribute="top" constant="20" symbolic="YES" id="C55-GP-FHn"/>
+                <constraint firstItem="251" firstAttribute="top" secondItem="140" secondAttribute="bottom" constant="20" id="DdU-AB-JQW"/>
+                <constraint firstItem="SjW-Y0-MJq" firstAttribute="top" secondItem="209" secondAttribute="bottom" constant="6" symbolic="YES" id="Doj-gp-UJs"/>
+                <constraint firstItem="3aV-ee-hxp" firstAttribute="width" secondItem="o1O-51-Xrt" secondAttribute="width" id="F5Q-n7-H0N"/>
+                <constraint firstItem="151" firstAttribute="top" secondItem="220" secondAttribute="bottom" constant="20" id="FdD-YX-NRJ"/>
+                <constraint firstItem="278" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="GHh-cv-9lV"/>
+                <constraint firstItem="129" firstAttribute="trailing" secondItem="140" secondAttribute="trailing" id="Hmq-So-DFF"/>
+                <constraint firstItem="251" firstAttribute="leading" secondItem="278" secondAttribute="trailing" constant="8" symbolic="YES" id="JyS-gg-DjT"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="127" secondAttribute="trailing" constant="20" symbolic="YES" id="K3c-OY-xqm"/>
+                <constraint firstItem="W4a-DM-o9P" firstAttribute="leading" secondItem="254" secondAttribute="trailing" constant="12" symbolic="YES" id="MTl-XL-SSW"/>
+                <constraint firstItem="209" firstAttribute="top" secondItem="210" secondAttribute="bottom" constant="8" symbolic="YES" id="NzA-Um-Lpm"/>
+                <constraint firstItem="251" firstAttribute="leading" secondItem="140" secondAttribute="leading" id="QUh-PP-UPw"/>
+                <constraint firstItem="o1O-51-Xrt" firstAttribute="leading" secondItem="272" secondAttribute="trailing" constant="6" symbolic="YES" id="Rgh-oA-rxG"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="210" secondAttribute="trailing" constant="20" symbolic="YES" id="S6b-4b-eXV"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="SjW-Y0-MJq" secondAttribute="trailing" constant="20" symbolic="YES" id="SM9-sm-Tjs"/>
+                <constraint firstItem="220" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="52" id="SN0-uS-PxX"/>
+                <constraint firstItem="140" firstAttribute="firstBaseline" secondItem="158" secondAttribute="firstBaseline" id="Tg2-I8-fej"/>
+                <constraint firstItem="254" firstAttribute="leading" secondItem="140" secondAttribute="leading" id="VhI-7F-f8C"/>
+                <constraint firstItem="o1O-51-Xrt" firstAttribute="top" secondItem="270" secondAttribute="bottom" constant="8" id="WSC-eO-Vio"/>
+                <constraint firstItem="272" firstAttribute="leading" secondItem="270" secondAttribute="leading" id="WVs-rR-4th"/>
+                <constraint firstItem="f17-94-izx" firstAttribute="width" secondItem="o1O-51-Xrt" secondAttribute="width" id="WaX-HX-0TR"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="220" secondAttribute="trailing" constant="20" symbolic="YES" id="Wad-22-CAQ"/>
+                <constraint firstItem="129" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="209" secondAttribute="trailing" constant="12" symbolic="YES" id="Y1Y-6z-x8I"/>
+                <constraint firstItem="o1O-51-Xrt" firstAttribute="firstBaseline" secondItem="272" secondAttribute="firstBaseline" id="ZD4-bZ-hRM"/>
+                <constraint firstItem="140" firstAttribute="top" secondItem="6" secondAttribute="bottom" constant="8" symbolic="YES" id="aSj-kj-oqd"/>
+                <constraint firstItem="127" firstAttribute="top" secondItem="o1O-51-Xrt" secondAttribute="bottom" constant="20" id="aUY-rj-7mP"/>
+                <constraint firstItem="270" firstAttribute="top" secondItem="254" secondAttribute="bottom" constant="20" id="b42-kf-77D"/>
+                <constraint firstItem="251" firstAttribute="trailing" secondItem="140" secondAttribute="trailing" id="dpd-Ar-hTV"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="270" secondAttribute="trailing" constant="20" symbolic="YES" id="eXq-BT-Wbi"/>
+                <constraint firstItem="158" firstAttribute="leading" secondItem="209" secondAttribute="leading" id="gzF-Jd-zvH"/>
+                <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="6" secondAttribute="trailing" constant="20" symbolic="YES" id="hdu-s6-dW7"/>
+                <constraint firstItem="f17-94-izx" firstAttribute="leading" secondItem="o1O-51-Xrt" secondAttribute="trailing" constant="8" symbolic="YES" id="l0N-x8-vfh"/>
+                <constraint firstItem="251" firstAttribute="firstBaseline" secondItem="278" secondAttribute="firstBaseline" id="lJV-Yu-yi2"/>
+                <constraint firstItem="6" firstAttribute="leading" secondItem="210" secondAttribute="leading" id="nfL-sw-aXa"/>
+                <constraint firstItem="270" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="32" id="o4N-f5-Eyh"/>
+                <constraint firstItem="210" firstAttribute="leading" secondItem="5" secondAttribute="leading" constant="20" symbolic="YES" id="o6B-vP-JAQ"/>
+                <constraint firstItem="151" firstAttribute="leading" secondItem="220" secondAttribute="leading" id="oIJ-8x-0p6"/>
+                <constraint firstItem="6" firstAttribute="top" secondItem="SjW-Y0-MJq" secondAttribute="bottom" constant="28" id="pAU-wB-isN"/>
+                <constraint firstItem="127" firstAttribute="leading" secondItem="270" secondAttribute="leading" id="pAa-Oi-ddU"/>
+                <constraint firstItem="158" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="5" secondAttribute="leading" constant="32" id="qYl-ud-A5a"/>
+                <constraint firstItem="129" firstAttribute="firstBaseline" secondItem="209" secondAttribute="firstBaseline" id="tSr-o8-gPe"/>
+                <constraint firstItem="158" firstAttribute="leading" secondItem="5" secondAttribute="leading" priority="749" constant="32" id="tht-jc-9Mh"/>
+                <constraint firstItem="284" firstAttribute="leading" secondItem="251" secondAttribute="trailing" id="vAv-9i-kcT"/>
+                <constraint firstItem="140" firstAttribute="leading" secondItem="158" secondAttribute="trailing" constant="8" symbolic="YES" id="ydD-Ub-20R"/>
+                <constraint firstItem="284" firstAttribute="centerY" secondItem="251" secondAttribute="centerY" id="ykm-5Y-zdR"/>
+                <constraint firstItem="W4a-DM-o9P" firstAttribute="trailing" secondItem="140" secondAttribute="trailing" id="zS6-Bz-ep4"/>
+            </constraints>
+            <connections>
+                <outlet property="nextKeyView" destination="209" id="311"/>
+            </connections>
+            <point key="canvasLocation" x="139" y="154"/>
+        </customView>
+        <userDefaultsController representsSharedInstance="YES" id="MHB-P7-ZeL"/>
+    </objects>
+    <resources>
+        <image name="BDSKCautionIcon" width="128" height="128"/>
+    </resources>
+</document>
