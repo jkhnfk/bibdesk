@@ -219,11 +219,18 @@ static const NSUInteger BDSKCNKIMaxDOMPollAttempts = 24; // 12 seconds max for A
                     continue;
                 NSString *cls = [[(DOMElement *)child getAttribute:@"class"] lowercaseString] ?: @"";
                 NSString *childText = [[child textString] stringByRemovingSurroundingWhitespaceAndNewlines] ?: @"";
-                // Skip CNKI title badges such as 网络首发 / 增强出版 / 优先出版
+                // Skip CNKI title badges such as 网络首发 / 增强出版 / 优先出版 / 附视频 / 附数据
                 if ([childText isEqualToString:@"网络首发"] ||
                     [childText isEqualToString:@"增强出版"] ||
                     [childText isEqualToString:@"优先出版"] ||
-                    [cls containsString:@"marktip"])
+                    [childText isEqualToString:@"附视频"] ||
+                    [childText isEqualToString:@"附数据"] ||
+                    [childText isEqualToString:@"录用定稿"] ||
+                    [childText isEqualToString:@"开放获取"] ||
+                    [childText isEqualToString:@"OA"] ||
+                    [cls containsString:@"marktip"] ||
+                    [cls containsString:@"video"] ||
+                    [cls containsString:@"badge"])
                     continue;
                 [buffer appendString:[self cleanTextFromHeadingOrAuthorNode:child strippingTrailingNumbers:NO] ?: @""];
             }
@@ -237,6 +244,23 @@ static const NSUInteger BDSKCNKIMaxDOMPollAttempts = 24; // 12 seconds max for A
             result = stripped;
     }
     return [result length] > 0 ? result : nil;
+}
+
++ (nullable NSString *)cleanCNKITitle:(nullable NSString *)rawTitle {
+    if ([NSString isEmptyString:rawTitle])
+        return nil;
+    NSString *title = [[rawTitle stringByCollapsingWhitespaceAndNewlines] stringByRemovingSurroundingWhitespaceAndNewlines];
+    static NSRegularExpression *trailingBadgeRe = nil;
+    static NSRegularExpression *leadingBadgeRe = nil;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        trailingBadgeRe = [NSRegularExpression regularExpressionWithPattern:@"(?:\\s*[（(\\[【]?\\s*(?:附视频|附数据|网络首发|增强出版|优先出版|录用定稿|开放获取)\\s*[）)\\]】]?)+$" options:0 error:NULL];
+        leadingBadgeRe = [NSRegularExpression regularExpressionWithPattern:@"^(?:[（(\\[【]?\\s*(?:网络首发|增强出版|优先出版|附视频|附数据|录用定稿|开放获取)\\s*[）)\\]】]?\\s*)+" options:0 error:NULL];
+    });
+    title = [trailingBadgeRe stringByReplacingMatchesInString:title options:0 range:NSMakeRange(0, [title length]) withTemplate:@""];
+    title = [leadingBadgeRe stringByReplacingMatchesInString:title options:0 range:NSMakeRange(0, [title length]) withTemplate:@""];
+    title = [title stringByRemovingSurroundingWhitespaceAndNewlines];
+    return [title length] > 0 ? title : nil;
 }
 
 #pragma mark - Jasminum CNKI Pages & Citation Helpers
@@ -452,6 +476,7 @@ static const NSUInteger BDSKCNKIMaxDOMPollAttempts = 24; // 12 seconds max for A
         DOMNode *h1Node = [root singleNodeForXPath:@".//*[contains(concat(' ',normalize-space(@class),' '),' wx-tit ')]//h1"];
         title = [[self class] cleanTextFromHeadingOrAuthorNode:h1Node strippingTrailingNumbers:NO];
     }
+    title = [[self class] cleanCNKITitle:title];
     if ([NSString isEmptyString:title])
         return nil;
     
@@ -625,7 +650,7 @@ static const NSUInteger BDSKCNKIMaxDOMPollAttempts = 24; // 12 seconds max for A
         }
         
         DOMNode *titleLink = [row singleNodeForXPath:@".//a[contains(@class,'fz14')]"] ?: [row singleNodeForXPath:@".//td[contains(@class,'name')]//a[1]"];
-        NSString *title = [[self class] cleanTextFromHeadingOrAuthorNode:titleLink strippingTrailingNumbers:NO];
+        NSString *title = [[self class] cleanCNKITitle:[[self class] cleanTextFromHeadingOrAuthorNode:titleLink strippingTrailingNumbers:NO]];
         NSString *href = [[titleLink stringValueOfAttribute:@"href"] stringByRemovingSurroundingWhitespaceAndNewlines];
         NSString *itemURLString = nil;
         if ([NSString isEmptyString:href] == NO)
@@ -1145,7 +1170,7 @@ static const NSUInteger BDSKCNKIMaxDOMPollAttempts = 24; // 12 seconds max for A
     
     NSMutableDictionary<NSString *, NSString *> *pubFields = [NSMutableDictionary dictionary];
     
-    NSString *title = [rawByTag objectForKey:@"T"];
+    NSString *title = [self cleanCNKITitle:[rawByTag objectForKey:@"T"]];
     if ([NSString isEmptyString:title] == NO)
         [pubFields setObject:title forKey:BDSKTitleString];
     
