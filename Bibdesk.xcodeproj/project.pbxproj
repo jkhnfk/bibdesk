@@ -52,6 +52,12 @@
 		3DD300F6075C054D003FD2D7 /* BDSKField.m in Sources */ = {isa = PBXBuildFile; fileRef = 3DD300F5075C054D003FD2D7 /* BDSKField.m */; };
 		454AC23E1086E07B00F2890A /* BDSKIEEEXploreParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 454AC23C1086E07B00F2890A /* BDSKIEEEXploreParser.m */; };
 		C9A1B2C3D4E5F60718293A4C /* BDSKCNKIParser.m in Sources */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A4B /* BDSKCNKIParser.m */; };
+		C9A1B2C3D4E5F60718293A52 /* BDSKChineseWebParserHelper.m in Sources */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A51 /* BDSKChineseWebParserHelper.m */; };
+		C9A1B2C3D4E5F60718293A56 /* BDSKBaiduScholarParser.m in Sources */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A55 /* BDSKBaiduScholarParser.m */; };
+		C9A1B2C3D4E5F60718293A5A /* BDSKWanfangParser.m in Sources */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A59 /* BDSKWanfangParser.m */; };
+		C9A1B2C3D4E5F60718293A5E /* BDSKDoubanParser.m in Sources */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A5D /* BDSKDoubanParser.m */; };
+		C9A1B2C3D4E5F60718293A62 /* BDSKDuxiuParser.m in Sources */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A61 /* BDSKDuxiuParser.m */; };
+		C9A1B2C3D4E5F60718293A66 /* BDSKJDParser.m in Sources */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A65 /* BDSKJDParser.m */; };
 		4575382F0B70170D00C0E49B /* BDSKHCiteParser.m in Sources */ = {isa = PBXBuildFile; fileRef = 457538290B70170D00C0E49B /* BDSKHCiteParser.m */; };
 		457538310B70170D00C0E49B /* BDSKWebGroup.m in Sources */ = {isa = PBXBuildFile; fileRef = 4575382B0B70170D00C0E49B /* BDSKWebGroup.m */; };
 		457538330B70170D00C0E49B /* BDSKWebGroupViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 4575382D0B70170D00C0E49B /* BDSKWebGroupViewController.m */; };
@@ -239,6 +245,12 @@
 		CE2A0A16224599EF00A8F31C /* BDSKIACRParser.h in Headers */ = {isa = PBXBuildFile; fileRef = CD6295331140DE03002E4751 /* BDSKIACRParser.h */; };
 		CE2A0A17224599EF00A8F31C /* BDSKIEEEXploreParser.h in Headers */ = {isa = PBXBuildFile; fileRef = 454AC23B1086E07B00F2890A /* BDSKIEEEXploreParser.h */; };
 		C9A1B2C3D4E5F60718293A4D /* BDSKCNKIParser.h in Headers */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A4A /* BDSKCNKIParser.h */; };
+		C9A1B2C3D4E5F60718293A53 /* BDSKChineseWebParserHelper.h in Headers */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A50 /* BDSKChineseWebParserHelper.h */; };
+		C9A1B2C3D4E5F60718293A57 /* BDSKBaiduScholarParser.h in Headers */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A54 /* BDSKBaiduScholarParser.h */; };
+		C9A1B2C3D4E5F60718293A5B /* BDSKWanfangParser.h in Headers */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A58 /* BDSKWanfangParser.h */; };
+		C9A1B2C3D4E5F60718293A5F /* BDSKDoubanParser.h in Headers */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A5C /* BDSKDoubanParser.h */; };
+		C9A1B2C3D4E5F60718293A63 /* BDSKDuxiuParser.h in Headers */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A60 /* BDSKDuxiuParser.h */; };
+		C9A1B2C3D4E5F60718293A67 /* BDSKJDParser.h in Headers */ = {isa = PBXBuildFile; fileRef = C9A1B2C3D4E5F60718293A64 /* BDSKJDParser.h */; };
 		CE2A0A18224599EF00A8F31C /* BDSKImagePopUpButton.h in Headers */ = {isa = PBXBuildFile; fileRef = CE3B682609D1B0190017D339 /* BDSKImagePopUpButton.h */; };
 		CE2A0A19224599EF00A8F31C /* BDSKImagePopUpButtonCell.h in Headers */ = {isa = PBXBuildFile; fileRef = CE3B682809D1B0190017D339 /* BDSKImagePopUpButtonCell.h */; };
 		CE2A0A1A224599EF00A8F31C /* BDSKImportTextView.h in Headers */ = {isa = PBXBuildFile; fileRef = CE33D619136AB8A700ACE924 /* BDSKImportTextView.h */; };
@@ -1335,6 +1347,18 @@
 		454AC23C1086E07B00F2890A /* BDSKIEEEXploreParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKIEEEXploreParser.m; sourceTree = "<group>"; };
 		C9A1B2C3D4E5F60718293A4A /* BDSKCNKIParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKCNKIParser.h; sourceTree = "<group>"; };
 		C9A1B2C3D4E5F60718293A4B /* BDSKCNKIParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKCNKIParser.m; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A50 /* BDSKChineseWebParserHelper.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKChineseWebParserHelper.h; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A51 /* BDSKChineseWebParserHelper.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKChineseWebParserHelper.m; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A54 /* BDSKBaiduScholarParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKBaiduScholarParser.h; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A55 /* BDSKBaiduScholarParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKBaiduScholarParser.m; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A58 /* BDSKWanfangParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKWanfangParser.h; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A59 /* BDSKWanfangParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKWanfangParser.m; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A5C /* BDSKDoubanParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKDoubanParser.h; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A5D /* BDSKDoubanParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKDoubanParser.m; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A60 /* BDSKDuxiuParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKDuxiuParser.h; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A61 /* BDSKDuxiuParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKDuxiuParser.m; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A64 /* BDSKJDParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKJDParser.h; sourceTree = "<group>"; };
+		C9A1B2C3D4E5F60718293A65 /* BDSKJDParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKJDParser.m; sourceTree = "<group>"; };
 		457538280B70170D00C0E49B /* BDSKHCiteParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKHCiteParser.h; sourceTree = "<group>"; };
 		457538290B70170D00C0E49B /* BDSKHCiteParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BDSKHCiteParser.m; sourceTree = "<group>"; };
 		4575382A0B70170D00C0E49B /* BDSKWebGroup.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BDSKWebGroup.h; sourceTree = "<group>"; };
@@ -2734,6 +2758,12 @@
 				CD86BA391141C023005EEFDA /* BDSKBibTeXWebParser.m */,
 				45DB3E4A0CAADFC3001EACDA /* BDSKCiteULikeParser.m */,
 				C9A1B2C3D4E5F60718293A4B /* BDSKCNKIParser.m */,
+				C9A1B2C3D4E5F60718293A51 /* BDSKChineseWebParserHelper.m */,
+				C9A1B2C3D4E5F60718293A55 /* BDSKBaiduScholarParser.m */,
+				C9A1B2C3D4E5F60718293A59 /* BDSKWanfangParser.m */,
+				C9A1B2C3D4E5F60718293A5D /* BDSKDoubanParser.m */,
+				C9A1B2C3D4E5F60718293A61 /* BDSKDuxiuParser.m */,
+				C9A1B2C3D4E5F60718293A65 /* BDSKJDParser.m */,
 				6CAEE4CB0F98EC63009EA5FE /* BDSKCOinSParser.m */,
 				CE7B88912045664200D6A648 /* BDSKDOIWebParser.m */,
 				45BB77520CAC74AE00F6299B /* BDSKGoogleScholarParser.m */,
@@ -3356,6 +3386,12 @@
 				F9022C380758027800C3F701 /* BDSKCiteKeyFormatter.h */,
 				45DB3E490CAADFC3001EACDA /* BDSKCiteULikeParser.h */,
 				C9A1B2C3D4E5F60718293A4A /* BDSKCNKIParser.h */,
+				C9A1B2C3D4E5F60718293A50 /* BDSKChineseWebParserHelper.h */,
+				C9A1B2C3D4E5F60718293A54 /* BDSKBaiduScholarParser.h */,
+				C9A1B2C3D4E5F60718293A58 /* BDSKWanfangParser.h */,
+				C9A1B2C3D4E5F60718293A5C /* BDSKDoubanParser.h */,
+				C9A1B2C3D4E5F60718293A60 /* BDSKDuxiuParser.h */,
+				C9A1B2C3D4E5F60718293A64 /* BDSKJDParser.h */,
 				6CAEE4CA0F98EC63009EA5FE /* BDSKCOinSParser.h */,
 				CE60FF8C26CFE56F0077AF87 /* BDSKColorCell.h */,
 				CE6003260AF3E465000B5680 /* BDSKColoredView.h */,
@@ -4027,6 +4063,12 @@
 				CE2A0A0F224599E900A8F31C /* BDSKGroup+Scripting.h in Headers */,
 				CE2A0A17224599EF00A8F31C /* BDSKIEEEXploreParser.h in Headers */,
 				C9A1B2C3D4E5F60718293A4D /* BDSKCNKIParser.h in Headers */,
+				C9A1B2C3D4E5F60718293A53 /* BDSKChineseWebParserHelper.h in Headers */,
+				C9A1B2C3D4E5F60718293A57 /* BDSKBaiduScholarParser.h in Headers */,
+				C9A1B2C3D4E5F60718293A5B /* BDSKWanfangParser.h in Headers */,
+				C9A1B2C3D4E5F60718293A5F /* BDSKDoubanParser.h in Headers */,
+				C9A1B2C3D4E5F60718293A63 /* BDSKDuxiuParser.h in Headers */,
+				C9A1B2C3D4E5F60718293A67 /* BDSKJDParser.h in Headers */,
 				CE2A0AB822459A4500A8F31C /* BibPref_Defaults.h in Headers */,
 				CE2A0A4D224599F600A8F31C /* BDSKRatingButton.h in Headers */,
 				CE2A0A2B224599EF00A8F31C /* BDSKMacroWindowController.h in Headers */,
@@ -5091,6 +5133,12 @@
 				CEE50487104D662500636237 /* BDSKNotesSearchIndex.m in Sources */,
 				454AC23E1086E07B00F2890A /* BDSKIEEEXploreParser.m in Sources */,
 				C9A1B2C3D4E5F60718293A4C /* BDSKCNKIParser.m in Sources */,
+				C9A1B2C3D4E5F60718293A52 /* BDSKChineseWebParserHelper.m in Sources */,
+				C9A1B2C3D4E5F60718293A56 /* BDSKBaiduScholarParser.m in Sources */,
+				C9A1B2C3D4E5F60718293A5A /* BDSKWanfangParser.m in Sources */,
+				C9A1B2C3D4E5F60718293A5E /* BDSKDoubanParser.m in Sources */,
+				C9A1B2C3D4E5F60718293A62 /* BDSKDuxiuParser.m in Sources */,
+				C9A1B2C3D4E5F60718293A66 /* BDSKJDParser.m in Sources */,
 				CEB596C2263C5029000798F9 /* BDSKRadioTransformer.m in Sources */,
 				CEEC1A331091F31600530207 /* NSEvent_BDSKExtensions.m in Sources */,
 				CE8DAD901098976400896F69 /* BDSKMetadataCacheOperation.m in Sources */,

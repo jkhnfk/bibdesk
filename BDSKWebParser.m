@@ -56,6 +56,11 @@
 #import "BDSKCOinSParser.h"
 #import "BDSKIEEEXploreParser.h"
 #import "BDSKCNKIParser.h"
+#import "BDSKWanfangParser.h"
+#import "BDSKBaiduScholarParser.h"
+#import "BDSKDoubanParser.h"
+#import "BDSKDuxiuParser.h"
+#import "BDSKJDParser.h"
 #import "BDSKDOIWebParser.h"
 #import "BDSKGoogleScholarParser.h"
 #import "BibItem.h"
@@ -91,6 +96,11 @@
                           [BDSKNumdamParser class],
                           [BDSKIEEEXploreParser class],
                           [BDSKCNKIParser class],
+                          [BDSKWanfangParser class],
+                          [BDSKBaiduScholarParser class],
+                          [BDSKDoubanParser class],
+                          [BDSKDuxiuParser class],
+                          [BDSKJDParser class],
                           [BDSKHCiteParser class],
                           [BDSKCOinSParser class],
                           [BDSKBibTeXWebParser class],
@@ -113,6 +123,11 @@
                           [BDSKNumdamParser class],
                           [BDSKIEEEXploreParser class],
                           [BDSKCNKIParser class],
+                          [BDSKWanfangParser class],
+                          [BDSKBaiduScholarParser class],
+                          [BDSKDoubanParser class],
+                          [BDSKDuxiuParser class],
+                          [BDSKJDParser class],
                           [BDSKHCiteParser class],
                           [BDSKCOinSParser class],
                           [BDSKBibTeXWebParser class],
